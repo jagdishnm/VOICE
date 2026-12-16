@@ -448,3 +448,4 @@
 .r4-chip-ico { width: 20px; height: 16px; margin-left: 6px; color: var(--muted); }
 .r4-letter footer.r4-chips > span.r4-chip { flex-direction: row; gap: 10px; font-weight: 500; }
 .r4-letter footer.r4-chips { padding-left: 0; }
+.r4a.is-morning .r4-hint { display: none; }
