@@ -1,0 +1,120 @@
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap");
+
+/*
+  C · Envoy. Almost no interface: the whole field is one flat colour that changes with the state
+  (contextual colour, like a sleep app at night), one paper slip carries the object, and captions are
+  always on. Centred by design: the one direction that is a presence rather than a page.
+*/
+.vx.vx-c {
+  --text: #f1f0ee;
+  --muted: #cbbfb2;
+  --faint: #a39686;
+  --raised: rgba(246, 238, 229, 0.12);
+  --control: rgba(246, 238, 229, 0.22);
+  --accent: #ffc58a;
+  --negative: #ff7a6b;
+  --paper: #ebeae6;
+  --paper-ink: #1f1915;
+  --paper-faint: #65584d;
+  --ui: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --read: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  transition: background-color 900ms var(--ease-out);
+}
+.vx-c .vx-cmd.is-primary { background: var(--text); color: #1c1418; }
+.vx-c .vx-cmd.is-primary .vx-say-mark { color: #b0662a; }
+.vx-c.vx-ceil { align-items: center; text-align: center; }
+.vx-c .vx-top { width: 100%; text-align: left; }
+.vc-stage { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 32px; }
+
+/* The presence: a flat disc one tone lighter than the field, breathing slowly */
+.vc-lamp { width: 132px; height: 132px; border-radius: 50%; background: rgba(255, 197, 138, 0.16); display: grid; place-items: center; }
+.vc-lamp i { width: 56px; height: 56px; border-radius: 50%; background: var(--accent); animation: vx-breathe 3.2s var(--ease-io) infinite; }
+.vc-lamp.is-quiet i { background: rgba(255, 197, 138, 0.55); }
+
+/* Captions: the sound-off channel, always present */
+.vc-caption { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 1248px; }
+.vc-who { font-size: var(--fs-meta); font-weight: 600; color: var(--accent); }
+.vc-line { font-family: var(--read); font-size: var(--fs-spoken-m); line-height: 1.22; letter-spacing: -0.01em; text-wrap: balance; }
+.vc-line.is-big { font-size: var(--fs-spoken); line-height: 1.08; }
+.vc-line .vc-tentative { color: var(--faint); }
+.vc-sub { font-size: var(--fs-body); color: var(--muted); max-width: 900px; line-height: 1.45; }
+
+/* The slip: the one solid object, like paper held up to you */
+.vc-slip { position: relative; flex: none; width: 1040px; background: var(--paper); color: var(--paper-ink); border-radius: 22px; padding: 32px 40px; text-align: left; display: flex; flex-direction: column; gap: 14px; }
+.vc-slip-row { display: grid; grid-template-columns: 140px 1fr; gap: 24px; align-items: baseline; }
+.vc-slip-k { font-size: var(--fs-meta); color: var(--paper-faint); }
+.vc-slip-v { font-size: var(--fs-body); font-weight: 500; }
+.vc-slip-q { font-family: var(--read); font-size: var(--fs-spoken-m); line-height: 1.2; letter-spacing: -0.01em; display: flex; flex-direction: column; gap: 2px; }
+.vc-slip-q .vc-now { text-decoration: underline; text-decoration-color: #c8772f; text-decoration-thickness: 4px; text-underline-offset: 10px; }
+.vc-slip-q .vc-later { color: var(--paper-faint); }
+.vc-seal { position: absolute; right: -36px; bottom: -36px; width: 112px; height: 112px; display: grid; place-items: center; }
+.vc-seal b { width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-spoken-m); font-weight: 600; }
+.vc-seal.is-open b { border: 3px dashed var(--paper-ink); color: var(--paper-faint); font-size: var(--fs-meta); font-weight: 500; background: var(--paper); text-align: center; line-height: 1.1; }
+.vc-seal.is-sealed b { background: #b64a32; color: var(--paper); }
+.vc-seal svg { position: absolute; inset: 0; }
+.vc-stamp-returned { position: absolute; right: 32px; top: 24px; border: 3px solid #b64a32; color: #b64a32; border-radius: 10px; padding: 6px 14px; font-size: var(--fs-meta); font-weight: 600; transform: rotate(-4deg); }
+
+/* Delivered: four stamps, honest about the unknown one */
+.vc-stamps { display: flex; gap: 48px; }
+.vc-stamp { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 180px; }
+.vc-stamp i { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-style: normal; background: var(--text); color: #0e1713; }
+.vc-stamp.is-unknown i { background: none; border: 3px dashed var(--faint); color: var(--faint); font-size: var(--fs-body); }
+.vc-stamp.is-fail i { background: var(--negative); color: #251012; }
+.vc-stamp b { font-size: var(--fs-body); font-weight: 500; }
+.vc-stamp span { font-size: var(--fs-meta); color: var(--faint); line-height: 1.3; }
+
+/* Cross-check: two readers as two discs; what they agree on sits in the overlap */
+.vc-venn { position: relative; flex: none; width: 820px; height: 330px; }
+.vc-disc { position: absolute; top: 0; width: 330px; height: 330px; border-radius: 50%; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 0 56px; }
+.vc-disc.is-claude { left: 120px; background: rgba(255, 197, 138, 0.2); align-items: flex-start; text-align: left; }
+.vc-disc.is-gemini { right: 120px; background: rgba(246, 238, 229, 0.14); align-items: flex-end; text-align: right; }
+.vc-disc b { font-size: var(--fs-meta); font-weight: 600; }
+.vc-disc span { font-size: var(--fs-body); max-width: 140px; line-height: 1.3; }
+.vc-overlap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 200px; display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-meta); }
+.vc-overlap b { font-size: var(--fs-body); font-weight: 600; }
+
+.vc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 1100px; }
+.vc-card { background: var(--paper); color: var(--paper-ink); border-radius: 22px; padding: 26px 30px; text-align: left; display: flex; flex-direction: column; gap: 8px; }
+.vc-card b { font-size: var(--fs-body); font-weight: 600; }
+.vc-card span { font-size: var(--fs-meta); color: var(--paper-faint); }
+.vc-card em { font-style: normal; font-size: var(--fs-meta); color: #8a4a1c; margin-top: 4px; }
+
+.vc-keys { display: flex; gap: 40px; justify-content: center; }
+.vc-key { display: flex; gap: 14px; align-items: center; font-size: var(--fs-body); }
+.vc-key i { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-style: normal; background: var(--text); color: #1c1418; }
+.vc-key i.is-wait { background: none; border: 4px solid var(--accent); }
+
+.vc-ver { margin-left: 16px; font-size: var(--fs-meta); font-weight: 500; color: #8a4a1c; background: #dcd7cc; border-radius: 999px; padding: 4px 12px; }
+.vc-slip ins { color: var(--paper); background: #b0662a; }
+.vc-slip del { color: var(--paper-faint); }
+.vc-card .vx-avatar { width: 48px; height: 48px; margin-bottom: 4px; }
+
+/* Refinement: a wider sheet with a slimmer key column, so the letter keeps its sentences whole
+   (no "office." widow) and the slip reads like paper, not a form. */
+.vc-slip { width: 1120px; padding: 36px 44px 34px; }
+.vc-slip-row { grid-template-columns: 92px 1fr; gap: 28px; }
+.vc-slip-q p { text-wrap: pretty; }
+
+/* Palette from the subject, not the category: C is a paper slip sealed with Brent's initial.
+   On the paper, the one accent is sealing-wax oxblood (the seal, the changed word, the line being read).
+   On the dark field, the presence is paper-white light, so nothing reads as terracotta-on-cream. */
+.vx.vx-c { --accent: #ebe4d8; --wax: #8e2620; --wax-soft: rgba(235, 228, 216, 0.14); --muted: #c4c0b9; --faint: #9c978f; }
+.vc-lamp { background: var(--wax-soft); }
+.vc-lamp.is-quiet i { background: rgba(235, 228, 216, 0.5); }
+.vc-who { color: var(--muted); }
+.vx-c .vx-cmd.is-primary { color: #141313; }
+.vx-c .vx-cmd.is-primary .vx-say-mark { color: var(--wax); }
+.vc-slip-q .vc-now { text-decoration-color: var(--wax); }
+.vc-seal.is-sealed b { background: var(--wax); }
+.vc-stamp-returned { border-color: var(--wax); color: var(--wax); }
+.vc-slip ins { background: var(--wax); }
+.vc-ver, .vc-card em { color: var(--wax); }
+.vc-disc.is-claude { background: rgba(235, 228, 216, 0.2); }
+.vc-disc.is-gemini { background: rgba(235, 228, 216, 0.1); }
+.vc-disc { padding: 0 44px; }
+.vc-disc span { max-width: 170px; }
+.vc-sub { text-wrap: balance; }
+.vc-lamp.vc-horizon { width: auto; height: auto; background: none; box-shadow: none; border: 0; border-radius: 0; color: currentColor; animation: none; }
+.vc-lamp.vc-horizon::before, .vc-lamp.vc-horizon::after { display: none; }
+.vc-lamp.vc-horizon.is-quiet { opacity: 0.55; }
+.vc-horizon { color: var(--accent); }

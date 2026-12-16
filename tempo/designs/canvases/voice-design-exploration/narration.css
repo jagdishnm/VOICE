@@ -1,0 +1,17 @@
+/* Canvas narration only, scoped under .vxn. Same tokens and type scale as the product.
+   Editorial, not dashboard: no boxed cards. Points are held on a three-column grid by whitespace
+   alone; order is shown by position, never by index numbers. */
+.vxn { position: relative; overflow: hidden; width: 1440px; height: 900px; padding: 88px 96px 80px; background: var(--ground); display: flex; flex-direction: column; gap: 28px; }
+.vxn-h { position: relative; font-family: var(--read); font-weight: 400; font-size: 72px; line-height: 1.04; letter-spacing: -0.02em; max-width: 1060px; text-wrap: balance; }
+.vxn-p { position: relative; font-size: 26px; line-height: 1.45; color: var(--muted); max-width: 820px; text-wrap: pretty; }
+.vxn-cols { position: relative; margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 64px; }
+.vxn-col { display: flex; flex-direction: column; gap: 10px; }
+.vxn-col b { font-size: 22px; font-weight: 500; line-height: 1.25; }
+.vxn-col span { font-size: 18px; line-height: 1.5; color: var(--faint); text-wrap: pretty; }
+.vxn-col em { font-style: normal; font-size: 18px; color: var(--text); }
+.vxn-rows { position: relative; margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.vxn-row { display: grid; grid-template-columns: 360px 1fr; gap: 48px; align-items: center; padding: 16px 0 4px; }
+.vxn-row b { display: block; font-size: 22px; font-weight: 500; }
+.vxn-row span { font-size: 17px; color: var(--faint); }
+/* Signature: the direction's letter as architecture, set in the reading face, bleeding off the top-right. */
+.vxn-letter { position: absolute; right: 40px; top: -150px; font-family: var(--read); font-size: 760px; line-height: 1; letter-spacing: -0.04em; color: var(--surface); pointer-events: none; user-select: none; }
