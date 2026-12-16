@@ -45,7 +45,7 @@ function VoiceFlow({ voice, step }: { voice: Voice; step: "vListen" | "vSend" | 
         <p className="dv-va-who">VOICE · listening</p>
         <h2 className="dv-va-heard">“Reply to Sam. Tuesday works. <span>Send him the signed letter…</span>”</h2>
         <div className="dv-va-presence" aria-hidden="true">{presence("listen")}</div>
-        <div className="dv-va-act"><span className="dv-va-act-say"><i aria-hidden="true" />Listening · say</span><b>“stop”</b><span className="dv-va-act-alt">Any time, while I listen</span></div>
+        <div className="dv-va-act"><span className="dv-va-act-say"><i aria-hidden="true" />say</span><b>“stop”</b></div>
       </div>
     );
   if (step === "vSend")
@@ -55,7 +55,7 @@ function VoiceFlow({ voice, step }: { voice: Voice; step: "vListen" | "vSend" | 
         <h2 className="dv-va-say">Sending to Sam.</h2>
         <p className="dv-va-count"><b>4</b><span>seconds to stop</span></p>
         <div className="dv-va-presence" aria-hidden="true">{presence("think")}</div>
-        <div className="dv-va-act"><span className="dv-va-act-say"><i aria-hidden="true" />Listening · say</span><b>“stop”</b><span className="dv-va-act-alt">Anyone nearby can say it</span></div>
+        <div className="dv-va-act"><span className="dv-va-act-say"><i aria-hidden="true" />say</span><b>“stop”</b></div>
       </div>
     );
   return (
@@ -86,7 +86,7 @@ function ThemedApproval({ voice }: { voice: Voice }) {
       <div className="dv-va-presence" aria-hidden="true">
         {voice === "sig" ? <SignMark /> : voice === "day" ? <Tide width={300} height={130} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={120} rings={11} phase="rest" />}
       </div>
-      <div className="dv-va-act"><span className="dv-va-act-say"><i aria-hidden="true" />Listening · say</span><b>“send it”</b><span className="dv-va-act-alt">or “change” · “cancel”</span></div>
+      <div className="dv-va-act"><span className="dv-va-act-say"><i aria-hidden="true" />say</span><b>“send it”</b><span className="dv-va-act-alt">or “change”</span></div>
     </div>
   );
 }

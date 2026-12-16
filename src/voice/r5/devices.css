@@ -828,3 +828,20 @@
 .dv-va.is-emb.is-send .dv-va-count { top: 48% !important; }
 .dv-va.is-emb.is-send .dv-va-count b { display: grid; place-items: center; width: 96px; height: 96px; margin: 0 auto; border-radius: 50%; background: #0c0806; font-size: 64px !important; }
 .dv-wv-presence { height: 40px !important; margin-bottom: 10px; } .dv-wv-presence svg.vf-halo { width: 40px !important; height: 40px !important; } .dv-wv-presence .dv-signmark.is-watch { height: 34px !important; } .dv-wv-presence svg.vf-tide { height: 50px !important; }
+
+/* =====================================================================================
+   Very minimal: only what VOICE says, its presence, and the word to say.
+   ===================================================================================== */
+.dv-va-who, .dv-va-meta { display: none !important; }
+.dv-va.is-sig .dv-va-presence, .dv-va.is-sig .dv-va-act, .dv-va.is-sig.is-done .dv-va-alt { border: 0 !important; }
+.dv-va.is-sig .dv-va-act { padding-top: 0 !important; margin-top: 36px !important; }
+.dv-va .dv-va-letter { margin-top: 18px !important; }
+.dv-va-act-say { font-weight: 500 !important; letter-spacing: 0.02em; }
+.dv-va-act b { font-size: 44px !important; }
+.dv-va-act-alt { font-size: 15px !important; opacity: 0.8; }
+.dv-va .dv-va-count span { display: none !important; }
+.dv-va .dv-va-facts li.is-unknown { display: none !important; }
+.dv-va .dv-va-facts { gap: 14px !important; }
+.dv-va.is-done .dv-va-alt { font-size: 15px !important; }
+.dv-va.is-day .dv-va-heard span, .dv-va.is-sig .dv-va-heard span, .dv-va.is-emb .dv-va-heard span { opacity: 0.5 !important; }
+.dv-wv-sub { display: none !important; }
