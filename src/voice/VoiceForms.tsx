@@ -106,8 +106,8 @@ export function ContourHalo({ size = 260, rings = 14, calm, phase, face }: { siz
       ) : null}
       {ph === "done" ? (
         <>
-          <circle cx={c} cy={c} r={c * 0.36} style={{ fill: `url(#${uid}gold)`, filter: `drop-shadow(0 0 ${size * 0.04}px rgba(246,196,83,0.45))` }} />
-          <path d={`M${c - c * 0.15} ${c + c * 0.005} L${c - c * 0.045} ${c + c * 0.11} L${c + c * 0.16} ${c - c * 0.1}`} style={{ fill: "none", stroke: "#1a1006", strokeWidth: Math.max(2.2, size * 0.028), strokeLinecap: "round", strokeLinejoin: "round" }} />
+          <circle cx={c} cy={c} r={c * 0.36} style={{ fill: "none", stroke: `url(#${uid}gold)`, strokeWidth: Math.max(1.6, size * 0.016), filter: `drop-shadow(0 0 ${size * 0.03}px rgba(246,196,83,0.45))` }} />
+          <path d={`M${c - c * 0.15} ${c + c * 0.005} L${c - c * 0.045} ${c + c * 0.11} L${c + c * 0.16} ${c - c * 0.1}`} style={{ fill: "none", stroke: "#f6c453", strokeWidth: Math.max(2.2, size * 0.028), strokeLinecap: "round", strokeLinejoin: "round" }} />
         </>
       ) : null}
     </svg>
