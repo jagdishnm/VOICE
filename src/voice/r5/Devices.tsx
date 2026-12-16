@@ -36,6 +36,15 @@ const TURN_TIDE = ["#3f97d6", "#4fc0b8", "#f0a24a", "#e2668c"];
 /** Reference-led voice screens: one soft gradient card, calm type, the presence glowing inside,
     and beneath it a single listening puck with the word to say. */
 type VStep = "vListen" | "approve" | "auth" | "vSend" | "vDone";
+/** Face ID glyph: four corner brackets and a face, drawn in the direction's own line. */
+function FaceGlyph() {
+  return (
+    <svg className="dv-face" viewBox="0 0 100 100" aria-hidden="true">
+      <path className="f-br" d="M6 30 V14 Q6 6 14 6 H30 M70 6 H86 Q94 6 94 14 V30 M94 70 V86 Q94 94 86 94 H70 M30 94 H14 Q6 94 6 86 V70" />
+      <path className="f-in" d="M34 36 V42 M66 36 V42 M50 38 V56 Q50 60 46 60 M38 70 Q50 78 62 70" />
+    </svg>
+  );
+}
 /** Email read-back after Notion Mail and Outlook: who it goes to, the words themselves, the file as a chip. */
 function MailRows() {
   return (
@@ -74,7 +83,7 @@ function PayRows() {
 /** The payment to Kestrel: a second request, read back in full, then proof it is Brent before anything moves. */
 const PAY: Record<Exclude<VStep, "vListen">, { t: string; s: string; say: string; quiet?: string }> = {
   approve: { t: "Pay Kestrel?", s: "Kestrel Studio LLC · invoice 2291, March retainer, paid in full. Today, from checking ··4410 to their saved account ··7781. No fees. Read to you in full.", say: "pay it" },
-  auth: { t: "Your bank asks: is this Brent?", s: "Face ID on the iPhone stand, no hands needed. A voice or an unlocked Watch isn’t proof. Nothing is paid yet.", say: "", quiet: "Nothing moves until the bank confirms it’s you." },
+  auth: { t: "Is this Brent?", s: "Your bank asks. Look at the iPhone on its stand.", say: "", quiet: "A voice or an unlocked Watch isn’t proof. Nothing is paid yet." },
   vSend: { t: "Paying Kestrel", s: "Not paid yet. Say “stop” to hold it.", say: "stop" },
   vDone: { t: "Paid Kestrel", s: "Accepted by the bank at 9:44. Receipt filed to Kestrel · Invoices.", say: "", quiet: "It usually arrives in one business day." },
 };
@@ -86,7 +95,7 @@ function VoiceCard({ voice, step, task = "sam" }: { voice: Voice; step: VStep; t
         step === "vDone" ? <svg className="dv-day-tick" viewBox="0 0 56 56"><path d="M16 29l8 8 16-18" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         : <Tide width={280} height={110} phase={phase === "rest" ? "listen" : phase} colors={TURN_TIDE} />
       )
-    : <ContourHalo size={150} rings={11} phase={phase} />;
+    : <ContourHalo size={150} rings={11} phase={step === "auth" ? "rest" : phase} face={step === "auth"} />;
   const samCopy: Record<VStep, { t: string; s: string; say: string; alt: string }> = {
     auth: { t: "", s: "", say: "", alt: "" },
     vListen: { t: "“Reply to Sam. Tuesday works…”", s: "Listening", say: "stop", alt: "" },
@@ -109,7 +118,7 @@ function VoiceCard({ voice, step, task = "sam" }: { voice: Voice; step: VStep; t
           {step === "vSend" ? <span className="dv-sm-bar" aria-label="Sending, still possible to hold"><i /></span> : null}
         </div>
         <div className="dv-sm-mark" aria-hidden="true">
-          {step === "vListen" ? <div className="dv-sm-sign dv-sm-thread"><Thread state="listen" /><span className="dv-sm-base is-hidden" /></div> : <div className="dv-sm-sign"><SignMark /><span className="dv-sm-base" /></div>}
+          {step === "vListen" ? <div className="dv-sm-sign dv-sm-thread"><Thread state="listen" /><span className="dv-sm-base is-hidden" /></div> : step === "auth" ? <div className="dv-sm-face"><FaceGlyph /><div className="dv-sm-face-sign"><SignMark /></div></div> : <div className="dv-sm-sign"><SignMark /><span className="dv-sm-base" /></div>}
         </div>
         <div className="dv-sm-say">
           {say ? <p>Say <b>“{say}”</b></p> : <p className="is-quiet">{quiet}</p>}
@@ -127,6 +136,7 @@ function VoiceCard({ voice, step, task = "sam" }: { voice: Voice; step: VStep; t
           {pay && step === "approve" ? <PayRows /> : step === "approve" ? <MailRows /> : copy.s && step !== "vListen" ? <p className="dv-vr-sub">{copy.s}</p> : null}
         </div>
         <div className="dv-vr-orb" aria-hidden="true">
+          {step === "auth" && voice !== "emb" ? <span className={`dv-auth-frame is-${voice}`}><FaceGlyph /></span> : null}
           {voice === "sig" ? (
             <div className={`dv-ring is-${step}`}>
               <svg className="dv-ring-svg" viewBox="0 0 260 260">

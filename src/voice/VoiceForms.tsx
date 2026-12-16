@@ -53,7 +53,7 @@ export function DotField({ cols = 48, rows = 9, width = 960, height = 180, quiet
 /** Ember · Contour Halo, a gold ribbon after the reference: many hairlines form one band that loops
     around an open centre and twists, so it folds into light and opens again.
     listen: the ribbon breathes wide. think: it turns and tightens. done: it settles into a ring with a seal. */
-export function ContourHalo({ size = 260, rings = 14, calm, phase }: { size?: number; rings?: number; calm?: boolean; phase?: Phase }) {
+export function ContourHalo({ size = 260, rings = 14, calm, phase, face }: { size?: number; rings?: number; calm?: boolean; phase?: Phase; face?: boolean }) {
   const ph: Phase = phase ?? (calm ? "rest" : "listen");
   const uid = useId().replace(/:/g, "");
   const c = size / 2;
@@ -101,6 +101,9 @@ export function ContourHalo({ size = 260, rings = 14, calm, phase }: { size?: nu
       </defs>
       <g filter={`url(#${uid}glow)`} opacity={ph === "rest" ? 0.15 : ph === "done" ? 0.2 : 0.3}>{paths}</g>
       <g opacity={ph === "rest" ? 0.55 : 1}>{paths}</g>
+      {face ? (
+        <path d={`M${c - c * 0.2} ${c - c * 0.16} v${c * 0.1} M${c + c * 0.2} ${c - c * 0.16} v${c * 0.1} M${c} ${c - c * 0.12} v${c * 0.22} q0 ${c * 0.06} ${-c * 0.06} ${c * 0.06} M${c - c * 0.18} ${c + c * 0.22} q${c * 0.18} ${c * 0.12} ${c * 0.36} 0`} style={{ fill: "none", stroke: "#f6c453", strokeWidth: Math.max(2, size * 0.022), strokeLinecap: "round", strokeLinejoin: "round", filter: `drop-shadow(0 0 ${size * 0.03}px rgba(246,196,83,0.55))` }} />
+      ) : null}
       {ph === "done" ? (
         <>
           <circle cx={c} cy={c} r={c * 0.36} style={{ fill: `url(#${uid}gold)`, filter: `drop-shadow(0 0 ${size * 0.04}px rgba(246,196,83,0.45))` }} />

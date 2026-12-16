@@ -1360,3 +1360,33 @@
 .dv-pay-ok { margin-left: 0 !important; }
 .dv-pay-note { text-align: center; margin-top: 12px !important; }
 .dv-mail-to { border-top: 0 !important; }
+
+/* ---------- Bank identity check: one Face ID glyph, three materials ---------- */
+.dv-face { display: block; width: 100%; height: 100%; overflow: visible; }
+.dv-face path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+/* Signature: fine vermilion brackets closing over the faint signature, a check before the ink */
+.dv-sm-face { position: relative; width: 170px; height: 170px; margin: 0 auto; }
+.dv-sm-face .dv-face .f-br { stroke: #ff5c39; stroke-width: 2.4; }
+.dv-sm-face .dv-face .f-in { stroke: #f2eee6; stroke-width: 2.6; opacity: 0.85; }
+.dv-sm-face-sign { position: absolute; left: -40px; right: -40px; bottom: -64px; opacity: 0.32; }
+.dv-sm-face-sign .dv-signmark { width: 100% !important; height: 60px !important; }
+.dv-sm.is-auth .dv-sm-mark { align-items: center !important; }
+.dv-sm.is-auth .dv-sm-sub { color: #f2eee6 !important; font-size: 19px !important; }
+/* Daylight: a rose scan frame around the glass sphere */
+.dv-auth-frame { position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, -50%); }
+.dv-auth-frame.is-day { width: 250px; height: 250px; }
+.dv-auth-frame.is-day .f-br { stroke: #c0266d; stroke-width: 1.6; }
+.dv-auth-frame.is-day .f-in { stroke: #fff; stroke-width: 2.4; filter: drop-shadow(0 1px 4px rgba(120,60,160,0.4)); }
+.dv-vr.is-day.is-auth .dv-vr-orb svg.vf-tide { opacity: 0; }
+/* Ember: the gold ribbon frames a gold face, like a seal waiting to be pressed */
+.dv-auth-frame.is-emb { width: 84px; height: 84px; }
+.dv-auth-frame.is-emb .f-br { stroke: none; }
+.dv-auth-frame.is-emb .f-in { stroke: #f6c453; stroke-width: 3.2; filter: drop-shadow(0 0 6px rgba(246,196,83,0.5)); }
+.dv-vr.is-auth .dv-vr-sub { font-size: 18px !important; }
+.dv-vr.is-auth .dv-vr-say.is-quiet { white-space: normal !important; text-align: center; max-width: 300px; margin-left: auto; margin-right: auto; font-size: 15px !important; line-height: 1.35; }
+.dv-vr.is-emb .dv-vr-orb:has(.dv-auth-frame) { position: relative; display: grid !important; place-items: center; }
+.dv-vr.is-emb .dv-vr-orb:has(.dv-auth-frame) > svg { grid-area: 1 / 1; }
+.dv-auth-frame.is-emb { position: static !important; transform: none !important; grid-area: 1 / 1; width: 70px; height: 70px; z-index: 2; }
+.dv-vr.is-emb .dv-vr-orb:has(.dv-auth-frame) { display: block !important; position: relative !important; }
+.dv-vr.is-emb .dv-vr-orb:has(.dv-auth-frame) > svg.vf-ribbon { display: block; margin: 0 auto; }
+.dv-auth-frame.is-emb { position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; width: 64px; height: 64px; }
