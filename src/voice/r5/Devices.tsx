@@ -288,7 +288,7 @@ export function R5Watch({ screen, scale = 1, look = "signature", voice }: { scre
           {screen === "approve" && voice ? (
             <div className={`dv-wv is-${voice}`}>
               <h3>Send to Sam?</h3>
-              <p className="dv-wv-sub">Tuesday at 10 · signed letter</p>
+              <p className="dv-wv-sub">Tuesday, 10 am</p>
               <div className="dv-wv-presence" aria-hidden="true">
                 {voice === "sig" ? <SignMark className="is-watch" /> : voice === "day" ? <Tide width={160} height={70} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={64} rings={9} phase="rest" />}
               </div>

@@ -753,3 +753,46 @@
 .dv-va.is-emb.is-done .dv-va-presence { top: 40%; }
 .dv-va.is-emb .dv-va-prompt { margin-top: auto !important; }
 .dv-screen .dv-va.is-emb .dv-va-say, .dv-screen .dv-va.is-emb .dv-va-heard { font-size: 30px !important; }
+
+/* =====================================================================================
+   Polish: legible secondary text, calmer rhythm, contrast on Daylight's light, tidy Ember
+   ===================================================================================== */
+/* minimum legible sizes everywhere */
+.dv-screen .dv-va .dv-va-letter { font-size: 21px !important; line-height: 1.42 !important; }
+.dv-screen .dv-va .dv-va-meta, .dv-screen .dv-va .dv-va-alt, .dv-va .dv-va-count span { font-size: 17px !important; }
+.dv-screen .dv-va .dv-va-prompt { font-size: 24px !important; }
+.dv-va .dv-va-facts { font-size: 19px !important; gap: 18px !important; }
+.dv-va .dv-va-facts i { width: 26px !important; height: 26px !important; }
+
+/* Signature: balanced foot, prompt with breathing room */
+.dv-va.is-sig .dv-va-letter { margin-top: 20px !important; }
+.dv-va.is-sig .dv-va-alt { margin-top: 8px !important; }
+.dv-va.is-sig .dv-va-prompt { margin-top: 32px !important; padding-top: 22px !important; }
+.dv-va.is-sig.is-listen .dv-va-alt { margin-top: 24px !important; }
+.dv-va.is-sig .dv-va-count { top: 180px !important; }
+.dv-va.is-sig .dv-va-count span { margin-top: 10px; font-size: 17px !important; }
+.dv-va.is-sig.is-done .dv-va-facts { margin-top: 28px !important; }
+.dv-va.is-sig.is-done .dv-va-alt { margin-top: 28px !important; padding-top: 18px; border-top: 1px solid rgba(242,238,230,0.12); align-self: stretch; }
+
+/* Daylight: deeper light so white text reads at AA */
+.dv-va.is-day::after { background:
+  radial-gradient(70% 40% at 50% 84%, rgba(255,255,255,0.5), rgba(255,255,255,0) 70%),
+  radial-gradient(90% 60% at 18% 12%, #4f93d8 0%, rgba(79,147,216,0) 72%),
+  radial-gradient(90% 70% at 88% 42%, #d8689a 0%, rgba(216,104,154,0) 72%),
+  radial-gradient(90% 60% at 50% 100%, #ec9c5c 0%, rgba(236,156,92,0) 72%), #7f8fd6 !important; }
+.dv-va.is-day .dv-va-letter, .dv-va.is-day .dv-va-meta, .dv-va.is-day .dv-va-count span, .dv-va.is-day .dv-va-heard span { color: rgba(255,255,255,0.9) !important; }
+.dv-va.is-day .dv-va-facts li.is-unknown { opacity: 0.8 !important; }
+.dv-va.is-day .dv-va-facts li.is-unknown i { box-shadow: inset 0 0 0 1.5px #fff !important; background: none !important; color: #fff !important; }
+.dv-va.is-day .dv-va-who { margin-top: 48px !important; }
+.dv-va.is-day .dv-va-letter { margin-top: 20px !important; }
+.dv-va.is-day .dv-va-alt { color: rgba(60,60,67,0.7) !important; }
+
+/* Ember: clearer hierarchy above the hearth */
+.dv-va.is-emb { padding-top: 100px !important; }
+.dv-screen .dv-va.is-emb .dv-va-say, .dv-screen .dv-va.is-emb .dv-va-heard { font-size: 32px !important; font-weight: 600 !important; line-height: 1.18 !important; }
+.dv-va.is-emb .dv-va-letter { margin-top: 14px !important; color: rgba(247,238,230,0.6) !important; font-size: 19px !important; }
+.dv-va.is-emb.is-listen .dv-va-alt { margin-top: 14px !important; }
+.dv-va.is-emb .dv-va-presence { top: 54% !important; }
+.dv-va.is-emb.is-done .dv-va-presence { top: 42% !important; }
+.dv-va.is-emb .dv-va-facts { bottom: 130px !important; }
+.dv-va.is-emb.is-done .dv-va-alt { margin-top: 12px !important; }
