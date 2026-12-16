@@ -201,3 +201,20 @@
 .vcr-acc-sig .dv-watch.is-ios { --signal: #ff5c39; --on-signal: #1a0a04; }
 .vcr-acc-day .dv-watch.is-ios { --signal: #ff5c9a; --on-signal: #ffffff; }
 .vcr-acc-emb .dv-watch.is-ios { --signal: #ff9f45; --on-signal: #1b0d04; }
+
+/* ---------- Product inside iOS: the VOICE app, its icon and the Watch app wear the direction's theme ---------- */
+/* Signature: night, Atkinson, vermilion */
+.vcr-acc-sig .dv-phone.is-ios .dv-screen.is-approve { --app: "Atkinson Hyperlegible Next", -apple-system, system-ui, sans-serif; --ground: #0e0e0d; --text: #f2eee6; --muted: #a39e94; --card: #1d1c19; --hair: rgba(242, 238, 230, 0.1); --signal-text: #ff7a59; background: var(--ground); }
+.vcr-acc-sig .dv-appicon { background: #0e0e0d; color: #f2eee6; }
+.vcr-acc-sig .dv-watch.is-ios { --app: "Atkinson Hyperlegible Next", -apple-system, system-ui, sans-serif; }
+/* Daylight: paper, Hanken Grotesk, rose */
+.vcr-acc-day .dv-phone.is-ios .dv-screen.is-approve { --app: "Hanken Grotesk", -apple-system, system-ui, sans-serif; --ground: #f6f1ea; --text: #14161b; --muted: #5b606a; --card: #ffffff; --hair: #e7e2da; background: var(--ground); }
+.vcr-acc-day .dv-appicon { background: #f6f1ea; color: #14161b; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.08); }
+.vcr-acc-day .dv-watch.is-ios { --app: "Hanken Grotesk", -apple-system, system-ui, sans-serif; }
+/* Ember: warm room, Instrument Sans, amber */
+.vcr-acc-emb .dv-phone.is-ios .dv-screen.is-approve { --app: "Instrument Sans", -apple-system, system-ui, sans-serif; --ground: #0c0806; --text: #f7eee6; --muted: #c9b6a5; --card: #1f150e; --hair: rgba(255, 214, 178, 0.12); --signal-text: #ffb066; background: var(--ground); }
+.vcr-acc-emb .dv-appicon { background: #19100a; color: #f7eee6; }
+.vcr-acc-emb .dv-watch.is-ios { --app: "Instrument Sans", -apple-system, system-ui, sans-serif; }
+/* the Watch's system clock stays San Francisco */
+.dv-watch.is-ios .dv-wbar { font-family: var(--sys); }
+.dv-watch.is-ios .dv-wbar > :first-child { font-family: var(--app); }

@@ -17,7 +17,7 @@ export function VoiceMark({ size = 40, tick }: { size?: number; tick?: string })
   return (
     <svg className="r5-mark" width={size} height={size} viewBox="0 0 48 48" aria-hidden="true">
       <path d="M5 31 H27" fill="none" stroke="currentColor" strokeWidth="4.2" strokeLinecap="round" />
-      <path d="M27 31 L33 37 L44 15" fill="none" stroke={tick ?? "currentColor"} strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M27 31 L33 37 L44 15" fill="none" style={{ stroke: tick ?? "currentColor" }} strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

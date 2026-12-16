@@ -589,7 +589,7 @@ function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "a
         </div>
         <div>
           <b>Same rules</b>
-          <span>iOS and watchOS system; VOICE’s own controls in this direction’s colour. Same version rule.</span>
+          <span>iOS and watchOS around it; the VOICE app, its icon and its Watch app in this direction’s theme.</span>
         </div>
       </div>
     </Board>
