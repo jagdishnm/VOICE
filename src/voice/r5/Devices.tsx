@@ -52,6 +52,27 @@ function VoiceCard({ voice, step }: { voice: Voice; step: VStep }) {
     vSend: { t: "Sending to Sam", s: "", say: "stop", alt: "" },
     vDone: { t: "Sent to Sam", s: "Delivered and filed. Opened: email can’t tell.", say: "", alt: "" },
   }[step];
+  if (voice === "sig") {
+    const say = step === "approve" ? "send it" : step === "vDone" ? "" : "stop";
+    return (
+      <div className={`dv-sw is-${step}`}>
+        <div className="dv-sw-top">
+          <p className="dv-sw-kick">{step === "vListen" ? "Listening" : step === "approve" ? "Ready for your yes" : step === "vSend" ? "Sending to Sam" : "Sent to Sam"}</p>
+          {step === "vListen" ? <h2 className="dv-sw-words">Reply to Sam. Tuesday works, <span>with the signed letter…</span></h2> : null}
+          {step === "approve" ? <><h2 className="dv-sw-title">Send to Sam?</h2><p className="dv-sw-sub">Tuesday at 10, with the signed letter.</p></> : null}
+          {step === "vSend" ? <p className="dv-sw-n">4<span className="dv-sw-bar"><i /></span></p> : null}
+          {step === "vDone" ? <><h2 className="dv-sw-title">Delivered and filed.</h2><p className="dv-sw-sub">Opened: email can’t tell.</p></> : null}
+        </div>
+        <div className="dv-sw-mid" aria-hidden="true">
+          {step === "vListen" ? <Thread state="listen" /> : step === "vSend" ? null : <SignMark />}
+        </div>
+        <div className="dv-sw-say">
+          {say ? (<><span className="dv-sw-lab">say</span><b>“{say}”</b>{step === "approve" ? <span className="dv-sw-alt">or “change” · “cancel”</span> : null}</>)
+            : <span className="dv-sw-quiet">I’ll tell you when Sam replies.</span>}
+        </div>
+      </div>
+    );
+  }
   return (
     <div className={`dv-vr is-${voice} is-${step}`}>
       <div className="dv-vr-card">

@@ -1149,3 +1149,29 @@
 .dv-vr.is-emb .dv-vr-count span { font-size: 16px !important; color: rgba(255,176,102,0.75); margin-top: 6px; }
 .dv-vr.is-emb .dv-vr-card { box-shadow: inset 0 0 0 1px rgba(255,214,178,0.06); }
 .dv-vr.is-emb.is-vDone .dv-vr-say.is-quiet { margin-top: 82px !important; }
+
+/* =====================================================================================
+   Signature rethink: the word. Type is the interface; left-aligned like the Watch.
+   The thing to say is the largest thing on the screen, always on the same line.
+   ===================================================================================== */
+.dv-sw { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 112px 32px 0; background: #0b0b0c; color: #f2eee6; text-align: left; }
+.dv-sw-top { flex: 0 0 auto; min-height: 250px; }
+.dv-sw-kick { margin: 0 0 14px; font-size: 16px; font-weight: 600; letter-spacing: 0.01em; color: #ff5c39; }
+.dv-sw-title { margin: 0; font-size: 40px; line-height: 1.08; font-weight: 600; letter-spacing: -0.03em; }
+.dv-sw-sub { margin: 12px 0 0; font-size: 19px; line-height: 1.4; color: rgba(242,238,230,0.62); }
+.dv-sw-words { margin: 0; font-size: 36px; line-height: 1.15; font-weight: 600; letter-spacing: -0.025em; }
+.dv-sw-words span { color: rgba(242,238,230,0.38); }
+.dv-sw-n { margin: -16px 0 0; font-size: 180px; line-height: 1; font-weight: 600; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+.dv-sw-bar { display: block; margin-top: 18px; height: 3px; border-radius: 2px; background: rgba(242,238,230,0.14); overflow: hidden; }
+.dv-sw-bar i { display: block; width: 72%; height: 100%; background: #ff5c39; }
+.dv-sw-mid { flex: 1 1 auto; display: flex; align-items: center; color: #f2eee6; }
+.dv-sw-mid .r5-thread { width: 100% !important; height: 80px !important; }
+.dv-sw-mid .r5-thread svg { width: 100% !important; height: 80px !important; }
+.dv-sw-mid .dv-signmark { width: 230px !important; height: 72px !important; margin: 0 !important; }
+.dv-sw-say { flex: 0 0 auto; height: 230px; display: flex; flex-direction: column; align-items: flex-start; }
+.dv-sw-lab { font-size: 18px; font-weight: 500; color: rgba(242,238,230,0.55); }
+.dv-sw-say b { margin-top: 2px; font-size: 64px; line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; color: #ff5c39; white-space: nowrap; }
+.dv-sw-alt { margin-top: 12px; font-size: 18px; color: rgba(242,238,230,0.55); }
+.dv-sw-quiet { margin-top: 28px; font-size: 20px; line-height: 1.35; color: rgba(242,238,230,0.62); }
+.dv-sw.is-vDone .dv-sw-mid { border-bottom: 0; }
+.dv-sw.is-vDone .dv-sw-mid .dv-signmark { color: #f2eee6; }
