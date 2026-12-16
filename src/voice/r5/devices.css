@@ -1348,3 +1348,15 @@
 .dv-mail-file small { font-size: 13px; opacity: 0.6; }
 .dv-vr.is-day .dv-mail-file { background: rgba(0,0,0,0.05); }
 .dv-vr.is-day:has(.dv-mail) .dv-vr-orb, .dv-vr.is-emb:has(.dv-mail) .dv-vr-orb { transform: scale(0.72) translateY(36px); }
+
+/* Ledger refine: one inset grouped card, quiet labels, firm values, centred note */
+.dv-pay-amt { margin: 6px 0 16px !important; font-size: 56px !important; }
+.dv-pay dl { border-top: 0 !important; border-radius: 16px; padding: 2px 16px; background: rgba(127,127,127,0.1); }
+.dv-vr.is-day .dv-pay dl { background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 8px 24px rgba(30,30,60,0.06); }
+.dv-pay dl div { padding: 12px 0 !important; border-bottom: 1px solid rgba(127,127,127,0.16) !important; }
+.dv-pay dl div:last-child { border-bottom: 0 !important; }
+.dv-pay dt { font-size: 15px !important; opacity: 0.55; }
+.dv-pay dd { font-size: 16px !important; font-weight: 600 !important; display: flex; align-items: center; gap: 6px; }
+.dv-pay-ok { margin-left: 0 !important; }
+.dv-pay-note { text-align: center; margin-top: 12px !important; }
+.dv-mail-to { border-top: 0 !important; }
