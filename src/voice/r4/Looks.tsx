@@ -131,6 +131,7 @@ export function Ember({ screen }: { screen: R4Screen }) {
             <h1 className="r4-say">{s.sayShort ?? s.say}</h1>
             {s.short ?? s.more ? <p className="r4-more">{s.short ?? s.more}</p> : null}
             <Commands cmds={s.cmds} hint={s.hint} />
+            {!s.cmds?.length && s.hint ? <p className="r4a-next">{s.hint}</p> : null}
           </section>
           <section className="r4a-card">
             <Body screen={screen} s={s} />

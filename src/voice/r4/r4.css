@@ -470,3 +470,6 @@
 .r4a .r4-cmd:not(.is-primary) { background: none; box-shadow: inset 0 0 0 1.5px rgba(255, 224, 196, 0.2); }
 .r4a .r4a-voice .r4-cmds { flex-wrap: wrap; gap: 10px; }
 .r4a.is-morning .r4-hint, .r4a.is-crossCheck .r4-hint { display: block; }
+
+/* Ember: with nothing to say, VOICE still says what happens next */
+.r4a-next { margin: 18px 0 0; font-size: 22px; color: var(--accent); font-weight: 500; }
