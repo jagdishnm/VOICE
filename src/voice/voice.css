@@ -1,0 +1,230 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap");
+
+/*
+  VOICE · true-black-flat, warm.
+  One data hue (lamp amber) for the Thread; done is ink, unknown is a dashed faint line, failed is red.
+  Elevation is a lightness step only: ground → surface → raised. No shadows, glows, gradients or hairlines.
+  Spoken words and everything else are set in Instrument Sans; no serif anywhere.
+  Ceiling scale, read from ~2 m lying down: 112 statement · 72 spoken · 44 compact · 26 body · 20 meta.
+*/
+.vx {
+  --ground: #0e0d0c;
+  --surface: #181716;
+  --raised: #24221f;
+  --control: #3a3733;
+  --text: #f2f1ee;
+  --muted: #bab5ac;
+  --faint: #97928a;
+  --accent: #f2b33d;
+  --negative: #e5484d;
+  --ui: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --read: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --fs-hero: 112px;
+  --fs-spoken: 72px;
+  --fs-spoken-m: 44px;
+  --fs-body: 26px;
+  --fs-meta: 20px;
+  --radius-card: 20px;
+  font-family: var(--ui);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+}
+.vx *, .vx *::before, .vx *::after { box-sizing: border-box; }
+/* Resets use :where() so every component class below outranks them. */
+:where(.vx) :where(p, h1, h2) { margin: 0; }
+:where(.vx) :where(button) { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.vx button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+/* ---------- Ceiling: 1440 × 900, 96px frame, content on one left edge ---------- */
+.vx-ceil { position: relative; width: 1440px; height: 900px; overflow: hidden; background: var(--ground); padding: 64px 96px 80px; display: flex; flex-direction: column; gap: 48px; }
+.vx-top { display: flex; justify-content: space-between; align-items: center; min-height: 32px; }
+.vx-state { display: flex; align-items: center; gap: 14px; font-size: var(--fs-body); font-weight: 500; }
+.vx-mark { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); flex: none; }
+.vx-mark.is-ring { background: none; border: 3px solid var(--accent); }
+.vx-mark.is-diamond { border-radius: 2px; transform: rotate(45deg); }
+.vx-mark.is-negative { background: var(--negative); }
+.vx-mark.is-ink { background: var(--text); }
+.vx-top-r { font-size: var(--fs-meta); color: var(--muted); }
+
+.vx-main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.vx-main.is-top { justify-content: flex-start; }
+.vx-hero { font-family: var(--read); font-weight: 400; font-size: var(--fs-hero); line-height: 0.98; letter-spacing: -0.035em; max-width: 1220px; text-wrap: balance; }
+.vx-spoken { font-family: var(--read); font-weight: 400; font-size: var(--fs-spoken); line-height: 1.06; letter-spacing: -0.02em; max-width: 1180px; text-wrap: balance; }
+.vx-spoken-m { font-family: var(--read); font-weight: 400; font-size: var(--fs-spoken-m); line-height: 1.24; letter-spacing: -0.01em; max-width: 1180px; }
+.vx-body { font-size: var(--fs-body); line-height: 1.45; color: var(--muted); max-width: 940px; }
+.vx-meta { font-size: var(--fs-meta); color: var(--faint); }
+
+/* The letter being read: a quotation, sized for reading at ceiling distance (defended: ~2 m, reclined) */
+.vx-letter { display: flex; flex-direction: column; gap: 6px; font-family: var(--read); font-weight: 400; font-size: var(--fs-spoken); line-height: 1.12; letter-spacing: -0.02em; }
+
+/* Read-back: the Thread is the underline of the phrase being spoken */
+.vx-now { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 4px; text-underline-offset: 14px; text-decoration-skip-ink: none; }
+.vx-later { color: var(--faint); }
+/* Lyric-style fill: the spoken part of the line is ink with the Thread under it; the rest waits. */
+.vx-now-rest { color: var(--muted); }
+
+/* Facts sit on one surface step, never behind a rule */
+.vx-facts { display: flex; gap: 64px; background: var(--surface); border-radius: var(--radius-card); padding: 24px 28px; }
+.vx-facts span { font-size: var(--fs-meta); color: var(--faint); display: flex; flex-direction: column; gap: 6px; }
+.vx-facts b { font-size: var(--fs-body); font-weight: 500; color: var(--text); }
+
+/* Commands: label = the spoken word. Primary by inversion. */
+.vx-cmds { display: flex; gap: 16px; align-items: center; }
+.vx-cmd { flex: none; white-space: nowrap; height: 104px; min-width: 220px; padding: 0 48px; border-radius: 999px; background: var(--raised); font-size: var(--fs-spoken-m); font-weight: 500; letter-spacing: -0.01em; transition: transform 320ms var(--ease-out), background-color 240ms var(--ease-out); }
+.vx-cmd:hover { background: var(--control); }
+.vx-cmd:hover { transform: translateY(-2px); }
+.vx-cmd:active { transform: scale(0.97); transition-duration: 90ms; }
+.vx-cmd.is-primary { min-width: 360px; background: var(--text); color: var(--ground); }
+.vx-cmd.is-primary:hover { background: #ffffff; }
+.vx-cmds-say { flex: 1 1 0; min-width: 0; margin-left: auto; text-align: right; font-size: var(--fs-meta); color: var(--faint); max-width: 340px; line-height: 1.35; text-wrap: balance; }
+
+.vx-count { position: absolute; right: 96px; top: 136px; font-size: 240px; font-weight: 300; line-height: 1; letter-spacing: -0.05em; color: var(--accent); }
+
+.vx-needs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.vx-need { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; background: var(--surface); border-radius: var(--radius-card); padding: 24px 28px; }
+.vx-need-t { font-size: var(--fs-body); font-weight: 600; letter-spacing: -0.005em; }
+.vx-need-s { font-size: var(--fs-meta); color: var(--faint); margin-top: 6px; }
+.vx-need-k { font-size: var(--fs-meta); color: var(--muted); background: var(--raised); border-radius: 999px; padding: 10px 18px; white-space: nowrap; }
+
+.vx-keys { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.vx-key { display: flex; gap: 22px; align-items: center; background: var(--surface); border-radius: var(--radius-card); padding: 24px 28px; }
+.vx-key-mark { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; font-weight: 600; flex: none; }
+.vx-key-mark.is-done { background: var(--text); color: var(--ground); }
+.vx-key-mark.is-wait { border: 4px solid var(--accent); }
+.vx-key-t { font-size: var(--fs-body); font-weight: 500; }
+.vx-key-s { font-size: var(--fs-meta); color: var(--faint); margin-top: 4px; line-height: 1.35; }
+
+/* Rest */
+.vx-rest { align-items: center; text-align: center; }
+.vx-rest-time { font-family: var(--read); font-size: 240px; font-weight: 400; letter-spacing: 0; font-variant-numeric: lining-nums proportional-nums; line-height: 0.9; color: var(--muted); }
+.vx-ember { width: 160px; height: 4px; border-radius: 4px; background: var(--accent); }
+
+/* ---------- Thread ---------- */
+.vx-thread { position: relative; }
+.vx-thread svg { display: block; overflow: visible; }
+.vx-seg { stroke-width: 4; stroke-linecap: round; fill: none; }
+.vx-seg-done { stroke: var(--text); }
+.vx-seg-active { stroke: var(--accent); }
+.vx-seg-pending { stroke: var(--control); }
+.vx-seg-unknown { stroke: var(--faint); stroke-dasharray: 1 12; }
+.vx-seg-fail { stroke: var(--negative); stroke-dasharray: 24 14; }
+.vx-stops { position: relative; height: 88px; margin-top: 20px; }
+.vx-stop { position: absolute; top: 0; width: 300px; transform: translateX(-50%); text-align: center; }
+.vx-stop.is-first { transform: none; text-align: left; }
+.vx-stop.is-last { transform: translateX(-100%); text-align: right; }
+.vx-stop-l { font-size: var(--fs-body); font-weight: 500; }
+.vx-stop-s { font-size: var(--fs-meta); color: var(--faint); margin-top: 6px; line-height: 1.35; }
+.vx-stop.is-pending .vx-stop-l { color: var(--faint); }
+.vx-stop.is-unknown .vx-stop-l { color: var(--muted); }
+.vx-stop.is-active .vx-stop-l { color: var(--accent); }
+.vx-stop.is-fail .vx-stop-l { color: var(--negative); }
+.vx-thread.is-sm .vx-seg { stroke-width: 3; }
+.vx-thread.is-sm .vx-stops { height: 40px; margin-top: 8px; }
+.vx-thread.is-sm .vx-stop { width: 100px; }
+.vx-thread.is-sm .vx-stop-l { font-size: 14px; }
+.vx-thread.is-sm .vx-stop-s { font-size: 12px; margin-top: 2px; }
+
+/* ---------- iPhone ---------- */
+.vx-phone { width: 393px; height: 852px; border-radius: 60px; padding: 12px; background: #1f1d1a; }
+.vx-phone-scr { position: relative; width: 100%; height: 100%; border-radius: 48px; overflow: hidden; background: var(--ground); }
+.vx-island { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); height: 36px; min-width: 124px; border-radius: 20px; background: #000; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 14px; font-size: 13px; font-weight: 600; z-index: 2; }
+.vx-island i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.vx-lock-date { position: absolute; top: 84px; width: 100%; text-align: center; font-size: 19px; font-weight: 500; color: var(--muted); }
+.vx-lock-time { position: absolute; top: 108px; width: 100%; text-align: center; font-size: 96px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+.vx-la { position: absolute; left: 12px; right: 12px; bottom: 112px; border-radius: 26px; padding: 18px 20px 12px; background: var(--raised); display: flex; flex-direction: column; gap: 10px; }
+.vx-la-h { display: flex; justify-content: space-between; font-size: 14px; font-weight: 500; color: var(--faint); }
+.vx-la-t { font-size: 21px; font-weight: 600; line-height: 1.2; }
+.vx-la-q { font-family: var(--read); font-size: 19px; color: var(--muted); line-height: 1.35; }
+.vx-lock-foot { position: absolute; bottom: 40px; left: 24px; right: 24px; text-align: center; font-size: 14px; color: var(--faint); }
+.vx-app { position: absolute; inset: 0; padding: 72px 24px 28px; display: flex; flex-direction: column; gap: 16px; }
+.vx-app-state { display: flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 500; }
+.vx-app-state .vx-mark { width: 10px; height: 10px; }
+.vx-app-to { font-size: 15px; color: var(--faint); }
+.vx-app-letter { font-family: var(--read); font-size: 28px; line-height: 1.3; letter-spacing: -0.01em; }
+.vx-app-facts { font-size: 14px; color: var(--faint); display: flex; flex-direction: column; gap: 8px; background: var(--surface); border-radius: 16px; padding: 14px 16px; }
+.vx-app-facts b { display: block; color: var(--text); font-weight: 500; margin-top: 2px; }
+.vx-app-cmds { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.vx-app-send { height: 68px; border-radius: 999px; background: var(--text); color: var(--ground); font-size: 22px; font-weight: 600; }
+.vx-app-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vx-app-row button { height: 60px; border-radius: 999px; background: var(--raised); font-size: 19px; font-weight: 500; }
+
+/* ---------- Watch ---------- */
+.vx-watch { position: relative; width: 224px; height: 272px; border-radius: 64px; padding: 12px; background: #1f1d1a; }
+.vx-watch::after { content: ""; position: absolute; right: -6px; top: 74px; width: 6px; height: 46px; border-radius: 0 5px 5px 0; background: #2c2a26; }
+.vx-watch-scr { position: relative; width: 100%; height: 100%; border-radius: 52px; overflow: hidden; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 22px 18px; gap: 5px; }
+.vx-ring { position: absolute; inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); }
+.vx-ring rect { fill: none; stroke-width: 4; stroke-linecap: round; }
+.vx-watch-k { font-size: 14px; font-weight: 500; }
+.vx-watch-t { font-size: 23px; font-weight: 600; line-height: 1.12; letter-spacing: -0.01em; }
+.vx-watch-s { font-size: 14px; color: var(--faint); line-height: 1.3; }
+.vx-watch-btn { margin-top: 6px; width: 100%; height: 46px; border-radius: 999px; font-size: 18px; font-weight: 600; background: var(--text); color: #000; }
+.vx-watch-alt { width: 100%; height: 34px; border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--muted); background: var(--raised); }
+.vx-watch-rows { width: 100%; display: flex; flex-direction: column; gap: 6px; font-size: 15px; margin-top: 6px; }
+.vx-watch-rows div { display: flex; justify-content: space-between; }
+
+/* ---------- Motion: one calm signal, transform and opacity only ---------- */
+@keyframes vx-breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes vx-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes vx-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes vx-pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+@keyframes vx-fade { from { opacity: 0; } to { opacity: 1; } }
+/* Signature: on arrival the words rise line by line, then the Thread draws itself stop by stop. */
+.vx-rise { animation: vx-rise 900ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
+.vx-draw { stroke-dasharray: 1; animation: vx-draw 700ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 160ms + 420ms); }
+.vx-pop { transform-box: fill-box; transform-origin: center; animation: vx-pop 520ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 160ms + 380ms); }
+.vx-fadein { animation: vx-fade 600ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 160ms + 520ms); }
+.vx ::selection { background: var(--accent); color: var(--ground); }
+@keyframes vx-listen { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.72); } }
+.vx-mark { animation: vx-breathe 2.4s var(--ease-io) infinite; }
+.vx-mark.is-ink, .vx-mark.is-negative { animation: none; }
+.vx-thread .vx-seg-active.vx-live { animation: vx-breathe 2.4s var(--ease-io) 1.4s infinite; }
+.vx-ceil svg path.vx-seg-active { transform-origin: 50% 50%; animation: vx-listen 1.6s var(--ease-io) infinite; }
+.vx-ember { animation: vx-breathe 4s var(--ease-io) infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .vx *, .vx { animation: none !important; transition: none !important; }
+  .vx-draw { stroke-dasharray: none; }
+}
+
+/* Arrival order: header, then the main block line by line, then the bottom band. */
+.vx-top { animation: vx-fade 600ms var(--ease-out) both; }
+.vx-main > * { animation: vx-rise 900ms var(--ease-out) both; }
+.vx-main > :nth-child(1) { animation-delay: 80ms; }
+.vx-main > :nth-child(2) { animation-delay: 170ms; }
+.vx-main > :nth-child(3) { animation-delay: 260ms; }
+.vx-facts, .vx-cmds, .vx-keys, .vx-ceil > .vx-meta { animation: vx-rise 900ms var(--ease-out) 340ms both; }
+.vx-count { animation: vx-rise 1100ms var(--ease-out) 200ms both; }
+
+/* Spoken prompts: same place and size as buttons, but clearly said rather than pressed. */
+.vx-cmd.is-spoken { display: inline-flex; align-items: center; justify-content: center; gap: 16px; cursor: default; }
+.vx-cmd.is-spoken:hover { transform: none; }
+.vx-cmd.is-primary.is-spoken:hover { background: var(--text); }
+.vx-say-mark { flex: none; color: var(--accent); }
+.vx-cmd.is-primary .vx-say-mark { color: #8a5a00; }
+.vx-cmds.is-end { flex-direction: row-reverse; }
+.vx-cmds.is-center { justify-content: center; }
+.vx-cmds.is-center .vx-cmds-say { flex: none; margin: 0 0 0 8px; text-align: left; }
+.vx-cmds.is-end .vx-cmds-say { margin-left: 0; margin-right: auto; text-align: left; }
+
+/* "Say" inside a spoken prompt, and the inline edit used by every direction when Brent changes something. */
+.vx-say-word { font-size: var(--fs-meta); font-weight: 500; opacity: 0.6; margin-right: -4px; }
+.vx del { color: var(--faint); text-decoration-thickness: 3px; text-decoration-color: currentColor; }
+.vx ins { text-decoration: none; color: var(--ground); background: var(--accent); border-radius: 8px; padding: 0 10px; margin-left: 6px; }
+.vx-versions { display: flex; gap: 12px; flex-wrap: wrap; }
+.vx-version { font-size: var(--fs-meta); color: var(--muted); background: var(--raised); border-radius: 999px; padding: 8px 16px; }
+.vx-version.is-current { color: var(--ground); background: var(--accent); }
+.vx-avatar { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: var(--fs-meta); font-weight: 600; background: var(--raised); color: var(--text); flex: none; }
+
+/* Direction A refinement: the reply is set as a letter, facts sit on the ground (no box),
+   and only the spoken approval carries weight; tappable fallbacks sit one tone step above the ground. */
+.vx-letter.is-m { font-size: var(--fs-spoken-m); line-height: 1.24; letter-spacing: -0.01em; gap: 4px; max-width: 1120px; }
+.vx-letter.is-m p:last-child { margin-top: 10px; color: var(--muted); }
+.vx-ceil:not(.vx-b):not(.vx-c) .vx-facts { background: none; padding: 0; gap: 96px; }
+.vx-ceil:not(.vx-b):not(.vx-c) .vx-cmd:not(.is-primary) { background: var(--surface); color: var(--muted); min-width: 0; padding: 0 44px; }
+.vx-ceil:not(.vx-b):not(.vx-c) .vx-cmd:not(.is-primary):hover { background: var(--raised); color: var(--text); }
+/* A: the two keys of a payment are status, not objects, so they sit on the ground like the facts. */
+.vx-ceil:not(.vx-b):not(.vx-c) .vx-key { background: none; padding: 0; }
+.vx-ceil:not(.vx-b):not(.vx-c) .vx-keys { margin-bottom: 56px; }

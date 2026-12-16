@@ -1,0 +1,95 @@
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;700&display=swap");
+/* Figures only (0-9) from Public Sans: Atkinson slashes its zero, which reads as code on an amount like £2,400.00. */
+@font-face {
+  font-family: "VB Figures";
+  src: url(https://fonts.gstatic.com/l/font?kit=ijwRs572Xtc6ZYQws9YVwkNEdpnywtM_Hhic7e6s9RAVbg&skey=d896b51311bb3f4e&v=v21) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+  size-adjust: 92%;
+}
+
+/*
+  B · Runbook. Linear's clarity for a reclined reader: every request is a numbered checklist Brent can
+  speak to ("change two"), state marks read by shape, and a properties panel holds the evidence.
+  Cool graphite; one data hue (signal blue) for "now". Same type scale and rules as A.
+*/
+.vx.vx-b {
+  --ground: #0c0d0f;
+  --surface: #15171a;
+  --raised: #20242a;
+  --control: #343a42;
+  --text: #eef1f4;
+  --muted: #b3bac3;
+  --faint: #8b939d;
+  --accent: #8ab4ff;
+  --negative: #f2555a;
+  --ui: "VB Figures", "Atkinson Hyperlegible Next", "Helvetica Neue", Arial, sans-serif;
+  --read: "VB Figures", "Atkinson Hyperlegible Next", "Helvetica Neue", Arial, sans-serif;
+}
+.vx-b .vx-cmd.is-primary .vx-say-mark { color: #2f5ea8; }
+.vb-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 392px; gap: 24px; }
+.vb-main { display: flex; flex-direction: column; justify-content: center; gap: 20px; min-width: 0; }
+.vb-title { font-size: var(--fs-spoken-m); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+.vb-statement { font-size: var(--fs-spoken); font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+.vb-said { font-size: var(--fs-spoken-m); line-height: 1.25; }
+.vb-said .vb-tentative { color: var(--faint); }
+
+.vb-lines { display: flex; flex-direction: column; gap: 2px; }
+.vb-line { display: grid; grid-template-columns: 56px 1fr 32px; gap: 18px; align-items: center; padding: 11px 20px; border-radius: 16px; }
+.vb-line.is-now { background: var(--raised); }
+.vb-n { font-size: var(--fs-spoken-m); font-weight: 700; color: var(--faint); line-height: 1; }
+.vb-line.is-now .vb-n { color: var(--accent); }
+.vb-k { font-size: var(--fs-meta); color: var(--faint); }
+.vb-v { font-size: var(--fs-body); line-height: 1.35; margin-top: 2px; }
+.vb-v.is-letter { font-size: var(--fs-body); line-height: 1.4; }
+
+.vb-panel { background: var(--surface); border-radius: var(--radius-card); padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; align-self: center; }
+.vb-panel .vb-ptitle { font-size: var(--fs-meta); font-weight: 400; color: var(--muted); }
+.vb-prop { display: flex; flex-direction: column; gap: 4px; }
+.vb-prop .vb-pk { font-size: var(--fs-meta); color: var(--faint); }
+.vb-prop .vb-pv { font-size: var(--fs-body); line-height: 1.3; }
+.vb-prop .vb-pv.is-accent { color: var(--accent); }
+.vb-prop .vb-pv.is-negative { color: var(--negative); }
+
+.vb-group { display: flex; flex-direction: column; gap: 4px; }
+.vb-group h2 { display: flex; gap: 12px; align-items: center; font-size: var(--fs-meta); font-weight: 700; color: var(--muted); padding: 0 20px 6px; }
+.vb-group h2 em { font-style: normal; color: var(--faint); font-weight: 400; }
+.vb-row { display: grid; grid-template-columns: 32px 1fr auto; gap: 16px; align-items: center; padding: 12px 20px; border-radius: 14px; font-size: var(--fs-body); }
+.vb-row small { font-size: var(--fs-meta); color: var(--faint); }
+.vb-row .vb-say { font-size: var(--fs-meta); color: var(--muted); background: var(--raised); border-radius: 999px; padding: 6px 14px; }
+
+.vb-log { display: flex; flex-direction: column; gap: 2px; }
+.vb-log li { display: grid; grid-template-columns: 96px 32px 1fr; gap: 16px; align-items: center; padding: 10px 20px; font-size: var(--fs-body); list-style: none; }
+.vb-log time { font-size: var(--fs-meta); color: var(--faint); }
+.vb-log li.is-new { background: var(--raised); border-radius: 14px; }
+.vb-log ol, .vb-log { padding: 0; margin: 0; }
+
+.vb-count { font-size: 160px; font-weight: 700; letter-spacing: -0.04em; line-height: 0.9; color: var(--accent); }
+
+.vb-table { width: 100%; border-collapse: collapse; font-size: var(--fs-meta); }
+.vb-table th { text-align: left; font-weight: 700; color: var(--faint); padding: 0 16px 10px; }
+.vb-table td { padding: 14px 16px; vertical-align: top; color: var(--muted); }
+.vb-table td:first-child { color: var(--text); font-size: var(--fs-body); }
+.vb-table tr.is-now td { background: var(--raised); }
+.vb-table tr.is-now td:first-child { border-radius: 14px 0 0 14px; }
+.vb-table tr.is-now td:last-child { border-radius: 0 14px 14px 0; }
+.vb-verdict { display: inline-flex; gap: 10px; align-items: center; color: var(--text); }
+
+.vb-titlebar { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.vb-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 18px; font-size: var(--fs-meta); color: var(--faint); }
+.vb-steps li { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.vb-steps li.is-done { color: var(--muted); }
+.vb-steps li.is-now { color: var(--accent); font-weight: 700; }
+.vb-turns { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.vb-turns li { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: baseline; padding: 18px 20px; border-radius: 16px; }
+.vb-turns li span { font-size: var(--fs-meta); color: var(--faint); }
+.vb-turns li p { font-size: var(--fs-body); color: var(--muted); }
+.vb-turns li.is-now { background: var(--raised); }
+.vb-turns li.is-now span { color: var(--accent); }
+.vb-turns li.is-now p { font-size: var(--fs-spoken-m); font-weight: 700; color: var(--text); line-height: 1.15; }
+
+/* Refinement: a slightly tighter checklist so the command row has room to breathe. */
+.vb-line { padding: 7px 20px; }
+.vb-dial { display: flex; align-items: center; gap: 22px; margin-bottom: 28px; color: var(--accent, #3d7bff); }
+.vb-dial span { font-size: 22px; color: var(--muted, #8a8a8a); }
