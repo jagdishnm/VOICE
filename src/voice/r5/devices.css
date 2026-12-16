@@ -543,3 +543,11 @@
 /* Signature Watch: no pill outline, no background, the thread floats */
 .dv-wlisten-thread { box-shadow: none; background: none; }
 .dv-wlisten-thread::after { background: linear-gradient(90deg, #000, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 75%, #000); }
+/* Signature listening: no panel, a floating centred silk ribbon that fades at both ends */
+.dv-ov-listen { position: relative; height: 88px; margin: 0 0 8px; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%); }
+.dv-ov-listen::after { display: none; }
+.dv-ov-listen .r5-thread { position: absolute; top: 4px; left: 50%; right: auto; width: 172%; transform: translateX(-38%); height: 54px; color: rgba(242, 238, 230, 0.85); }
+.dv-ov-listen .r5-thread svg { height: 54px; }
+.dv-ov-listen .r5-thread path { stroke-width: 0.9px !important; }
+.dv-ov-listen > span { position: absolute; top: auto; bottom: 4px; left: 0; right: 0; justify-content: center; font-size: 13px; font-weight: 500; color: rgba(242, 238, 230, 0.6); }
