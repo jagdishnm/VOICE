@@ -77,7 +77,7 @@ export function Ember({ screen }: { screen: R4Screen }) {
             </div>
             <p className="r4-who">VOICE</p>
             <h1 className="r4-say">{s.say}</h1>
-            {s.more ? <p className="r4-more">{s.more}</p> : null}
+            {s.short ?? s.more ? <p className="r4-more">{s.short ?? s.more}</p> : null}
             <Commands cmds={s.cmds} hint={s.hint} />
           </section>
           <section className="r4a-card">
