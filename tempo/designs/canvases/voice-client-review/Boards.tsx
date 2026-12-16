@@ -5,6 +5,10 @@ import { Signature, StatusMark, TheLine, Thread, type Look, type ThreadState } f
 import { CoreJourney } from "../../../../src/voice/r5/Prototype";
 import { R5Phone, R5Watch } from "../../../../src/voice/r5/Devices";
 import "../../../../src/voice/r5/r5.css";
+import { Ceiling } from "../../../../src/voice/Ceiling";
+import { CeilingB } from "../../../../src/voice/CeilingB";
+import { CeilingC } from "../../../../src/voice/CeilingC";
+import { Ember, Daylight } from "../../../../src/voice/r4/Looks";
 import "./client.css";
 
 type P = { className?: string; style?: CSSProperties };
@@ -700,6 +704,34 @@ export function VoiceTests(p: P) {
           ))}
         </tbody>
       </table>
+    </Board>
+  );
+}
+
+/* ---------- 02 Alternatives we considered ---------- */
+const ALTS: { name: string; round: string; shot: ReactNode; kept: string; lost: string }[] = [
+  { name: "Read-back", round: "Round 1", shot: <Ceiling screen="yourTurn" />, kept: "Line-by-line read-back, now in Signature.", lost: "Dark and line-led like Signature, so it isn’t a real second choice." },
+  { name: "Runbook", round: "Round 2", shot: <CeilingB screen="yourTurn" />, kept: "Honest stops per task, now Console’s progress bar.", lost: "A numbered checklist is too much to read lying down." },
+  { name: "Envoy", round: "Round 3", shot: <CeilingC screen="yourTurn" />, kept: "Approval as a seal, now Signature’s signature line.", lost: "Its dot horizon is weaker than the thread as a voice object." },
+  { name: "Ember", round: "Round 4", shot: <Ember screen="listening" />, kept: "Warmth at night, now Signature’s night and bone.", lost: "The contour halo still reads as an orb, the category default." },
+  { name: "Daylight", round: "Round 4", shot: <Daylight screen="listening" />, kept: "A light screen for the day, now Console.", lost: "The multicolour tide is the most generic-looking voice object." },
+];
+export function Alternatives(p: P) {
+  return (
+    <Board {...p} wide="is-xwide" n="02 — Alternatives we considered" title="Five other directions. Their best ideas live on in these two." lede="Every round was built in full before this recommendation. Nothing was discarded without keeping what worked; the full rounds are in the exploration file.">
+      <div className="vcr-alts">
+        {ALTS.map((a) => (
+          <figure key={a.name}>
+            <Thumb scale={0.255}>{a.shot}</Thumb>
+            <figcaption>
+              <span>{a.round}</span>
+              <b>{a.name}</b>
+              <p><em>Kept</em>{a.kept}</p>
+              <p><em>Not chosen</em>{a.lost}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
     </Board>
   );
 }

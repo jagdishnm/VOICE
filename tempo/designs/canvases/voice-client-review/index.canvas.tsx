@@ -31,6 +31,7 @@ import {
   Recommendation,
   LivingThread,
   VoicePair,
+  Alternatives,
   Presence,
   Recovery,
   VoiceTests,
@@ -56,6 +57,7 @@ export default function VoiceClientReviewCanvas() {
       <Storyboard id="Comparison" name="02 — Two directions, one product" component={Comparison} layout={{ x: 1600, y: 0 }} />
       <Storyboard id="LivingThread" name="02 — The visual idea · The Living Thread" component={LivingThread} layout={{ x: 3920, y: 0 }} />
       <Storyboard id="VoicePair" name="02 — How each direction hears Brent" component={VoicePair} layout={{ x: 6240, y: 0 }} />
+      <Storyboard id="Alternatives" name="02 — Alternatives we considered" component={Alternatives} layout={{ x: 7840, y: 0 }} />
 
       <Storyboard id="Identity" name="03 — Signature identity" component={Identity} layout={{ x: 0, y: 1652 }} />
       <Storyboard id="Foundations" name="03 — Foundations" component={Foundations} layout={{ x: 1600, y: 1652 }} />

@@ -174,3 +174,13 @@
 .vcr-demo.r5 { width: auto !important; height: auto !important; min-height: 0 !important; padding: 0 !important; display: flex !important; flex-direction: row; background: none !important; overflow: visible; }
 .vcr-next { border-top: 0; padding-top: 0; margin-top: 64px; }
 .vcr .r4-dec { background: none !important; border-radius: 0; padding: 16px 0; border-bottom: 1px solid rgba(242, 238, 230, 0.12); }
+
+/* Alternatives we considered */
+.vcr-alts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+.vcr-alts > figure { margin: 0; display: flex; flex-direction: column; gap: 22px; }
+.vcr-alts > figure > .vcr-thumb { border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(242, 238, 230, 0.1); }
+.vcr-alts > figure > figcaption { display: flex; flex-direction: column; gap: 10px; }
+.vcr-alts > figure > figcaption > span { font-size: 15px; font-weight: 600; color: #a39e94; }
+.vcr-alts > figure > figcaption > b { font-size: 26px; font-weight: 600; letter-spacing: -0.015em; color: #f2eee6; }
+.vcr-alts > figure > figcaption > p { margin: 0; font-size: 17px; line-height: 1.45; color: #a39e94; }
+.vcr-alts > figure > figcaption > p > em { display: block; font-style: normal; font-size: 14px; font-weight: 700; color: #f2eee6; margin-bottom: 2px; }
