@@ -43,7 +43,7 @@ function VoiceFlow({ voice, step }: { voice: Voice; step: "vListen" | "vSend" | 
     return (
       <div className={`dv-va is-${voice} is-listen`}>
         <p className="dv-va-who">VOICE · listening</p>
-        <h2 className="dv-va-heard">“Reply to Sam. Tuesday works. <span>Send him the signed letter…</span>”</h2>
+        <h2 className="dv-va-heard">“Reply to Sam. <span>Tuesday works…</span>”</h2>
         <div className="dv-va-presence" aria-hidden="true">{presence("listen")}</div>
         <div className="dv-va-act"><span className="dv-va-act-say"><i aria-hidden="true" />say</span><b>“stop”</b></div>
       </div>
@@ -61,15 +61,10 @@ function VoiceFlow({ voice, step }: { voice: Voice; step: "vListen" | "vSend" | 
   return (
     <div className={`dv-va is-${voice} is-done`}>
       <p className="dv-va-who">VOICE</p>
-      <h2 className="dv-va-say">Sent, delivered and filed.</h2>
-      <ul className="dv-va-facts">
-        <li><i>✓</i>Sent by your mail service</li>
-        <li><i>✓</i>Delivered to Sam</li>
-        <li><i>✓</i>Filed in Correspondence</li>
-        <li className="is-unknown"><i>?</i>Opened · email can’t tell</li>
-      </ul>
+      <h2 className="dv-va-say">Sent to Sam.</h2>
+      <p className="dv-va-letter">Delivered and filed. Opened: email can’t tell.</p>
       <div className="dv-va-presence" aria-hidden="true">{presence("done")}</div>
-      <p className="dv-va-alt">I’ll tell you when Sam replies</p>
+      
     </div>
   );
 }
@@ -78,10 +73,8 @@ function ThemedApproval({ voice }: { voice: Voice }) {
   return (
     <div className={`dv-va is-${voice}`}>
       <p className="dv-va-who">VOICE</p>
-      <h2 className="dv-va-say">Your reply to Sam is ready.</h2>
-      <blockquote className="dv-va-letter">
-        “Tuesday works. Let’s meet at 10 in my office. I’ve attached the signed letter.”
-      </blockquote>
+      <h2 className="dv-va-say">Send to Sam?</h2>
+      <p className="dv-va-letter">Tuesday at 10, with the signed letter.</p>
       <p className="dv-va-meta">To Sam Whitfield · files to Correspondence</p>
       <div className="dv-va-presence" aria-hidden="true">
         {voice === "sig" ? <SignMark /> : voice === "day" ? <Tide width={300} height={130} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={120} rings={11} phase="rest" />}

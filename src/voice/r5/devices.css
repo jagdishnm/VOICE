@@ -846,3 +846,9 @@
 .dv-va.is-day .dv-va-heard span, .dv-va.is-sig .dv-va-heard span, .dv-va.is-emb .dv-va-heard span { opacity: 0.5 !important; }
 .dv-wv-sub { display: none !important; }
 .dv-va .dv-va-facts li.is-unknown { display: flex !important; opacity: 0.5 !important; }
+
+/* One idea per screen */
+.dv-screen .dv-va .dv-va-say, .dv-screen .dv-va .dv-va-heard { font-size: 40px !important; }
+.dv-screen .dv-va.is-emb .dv-va-say, .dv-screen .dv-va.is-emb .dv-va-heard { font-size: 34px !important; }
+.dv-screen .dv-va .dv-va-letter { font-size: 20px !important; }
+.dv-va.is-emb.is-done .dv-va-presence { top: 50% !important; }
