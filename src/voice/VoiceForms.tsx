@@ -50,34 +50,58 @@ export function DotField({ cols = 48, rows = 9, width = 960, height = 180, quiet
   );
 }
 
-/** Ember · Contour Halo. listen: contours ripple. think: they twist into a slow vortex. done: they press into a wax seal. */
+/** Ember · Contour Halo, a gold ribbon after the reference: many hairlines form one band that loops
+    around an open centre and twists, so it folds into light and opens again.
+    listen: the ribbon breathes wide. think: it turns and tightens. done: it settles into a ring with a seal. */
 export function ContourHalo({ size = 260, rings = 14, calm, phase }: { size?: number; rings?: number; calm?: boolean; phase?: Phase }) {
   const ph: Phase = phase ?? (calm ? "rest" : "listen");
+  const uid = useId().replace(/:/g, "");
   const c = size / 2;
-  const n = ph === "done" ? Math.max(5, Math.round(rings * 0.45)) : rings;
-  const paths = Array.from({ length: n }, (_, i) => {
-    const base = ph === "done" ? c * (0.34 + (0.36 * i) / n) : c * (0.22 + (0.74 * i) / n);
-    const amp = ph === "rest" || ph === "done" ? 0.4 : ph === "think" ? 1.5 + i * 0.5 : 2 + i * 0.9;
-    let d = "";
-    for (let a = 0; a <= 360; a += 6) {
-      const th = (a * Math.PI) / 180;
-      const twist = ph === "think" ? i * 0.42 : 0;
-      const rr = base + amp * (Math.sin(th * 3 + i * 0.5 + twist) * 0.6 + Math.sin(th * 5 - i * 0.3) * 0.4);
-      d += `${a ? "L" : "M"}${(c + rr * Math.cos(th + twist * 0.3)).toFixed(1)} ${(c + rr * Math.sin(th + twist * 0.3)).toFixed(1)}`;
-    }
-    return <path key={i} d={d + "Z"} style={{ opacity: 0.95 - (0.75 * i) / n }} />;
-  });
+  const small = size < 160;
+  const lines = small ? 9 : Math.max(16, Math.round(rings * 1.4));
+  const W0 = c * (ph === "listen" ? 0.44 : ph === "think" ? 0.3 : ph === "done" ? 0.07 : 0.12);
+  const wob = ph === "listen" ? 0.1 : ph === "think" ? 0.06 : 0.015;
+  const turn = ph === "think" ? 0.9 : 0;
+  /* two ribbons, offset in phase, so they cross and interlace like the reference */
+  const RIBBONS = ph === "done" || ph === "rest" ? [{ R: 0.66, ph0: 0, W: 1 }] : [{ R: 0.62, ph0: 0, W: 1 }, { R: 0.58, ph0: 2.1, W: 0.75 }];
+  const paths = RIBBONS.flatMap((rb, ri) =>
+    Array.from({ length: lines }, (_, i) => {
+      const u = i / (lines - 1) - 0.5;
+      const W = W0 * rb.W;
+      let d = "";
+      for (let a = 0; a <= 360; a += 3) {
+        const th = (a * Math.PI) / 180;
+        const tw = 3 * th + turn + rb.ph0;
+        const base = c * rb.R * (1 + wob * Math.sin(2 * th + 0.6 + turn + rb.ph0) + wob * 0.4 * Math.sin(3 * th - 1.1 + rb.ph0));
+        const rr = base + W * u * Math.cos(tw);
+        const lift = W * u * Math.sin(tw) * 0.5;
+        d += `${a ? "L" : "M"}${(c + rr * Math.cos(th)).toFixed(2)} ${(c + rr * Math.sin(th) * 0.92 + lift).toFixed(2)}`;
+      }
+      const edge = 1 - Math.abs(u) * 1.3;
+      return <path key={`${ri}-${i}`} d={d + "Z"} style={{ fill: "none", stroke: `url(#${uid}gold)`, strokeWidth: small ? 0.6 : 0.8, opacity: (ri ? 0.6 : 0.95) * (0.45 + 0.55 * edge) }} />;
+    }),
+  );
   return (
-    <svg className={`vf vf-halo is-${ph}`} viewBox={`0 0 ${size} ${size}`} width={size} height={size} aria-hidden="true">
-      {paths}
+    <svg className={`vf vf-halo vf-ribbon is-${ph}`} viewBox={`0 0 ${size} ${size}`} width={size} height={size} aria-hidden="true" style={{ overflow: "visible" }}>
+      <defs>
+        <linearGradient id={`${uid}gold`} x1="0" y1="0" x2={size} y2={size} gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#fff1c2" />
+          <stop offset="0.35" stopColor="#f6c453" />
+          <stop offset="0.7" stopColor="#e0902a" />
+          <stop offset="1" stopColor="#ffd98a" />
+        </linearGradient>
+        <filter id={`${uid}glow`} x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation={size * 0.02} />
+        </filter>
+      </defs>
+      <g filter={`url(#${uid}glow)`} opacity={ph === "rest" ? 0.15 : 0.3}>{paths}</g>
+      <g opacity={ph === "rest" ? 0.55 : 1}>{paths}</g>
       {ph === "done" ? (
         <>
-          <circle cx={c} cy={c} r={c * 0.3} className="f-core" />
-          <path d={`M${c - c * 0.13} ${c + 1} l${c * 0.09} ${c * 0.09} l${c * 0.18} ${-c * 0.2}`} className="f-tick" />
+          <circle cx={c} cy={c} r={c * 0.26} className="f-core" style={{ fill: `url(#${uid}gold)` }} />
+          <path d={`M${c - c * 0.11} ${c + 1} l${c * 0.08} ${c * 0.08} l${c * 0.15} ${-c * 0.17}`} className="f-tick" />
         </>
-      ) : (
-        <circle cx={c} cy={c} r={c * 0.1} className="f-core" />
-      )}
+      ) : null}
     </svg>
   );
 }
