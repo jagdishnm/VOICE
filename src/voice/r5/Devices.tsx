@@ -105,10 +105,6 @@ export function R5Phone({ screen, scale = 1, look = "signature" }: { screen: Pho
                     Signed letter, PDF
                   </b>
                 </li>
-                <li>
-                  <span>Files to</span>
-                  <b>Correspondence</b>
-                </li>
               </ul>
               <div className="dv-ios-group dv-ios-msg">
                 <p>{SAM.greeting}</p>
@@ -116,7 +112,7 @@ export function R5Phone({ screen, scale = 1, look = "signature" }: { screen: Pho
                 <p>{SAM.attachLine}</p>
                 <p>{SAM.signoff}</p>
               </div>
-              <p className="dv-ios-foot">Version 1. Your yes covers this version only.</p>
+              <p className="dv-ios-foot">Version 1 · files to Correspondence after it sends.</p>
               <div className="dv-ios-actions">
                 <span className="dv-ios-listen">
                   <i aria-hidden="true" />

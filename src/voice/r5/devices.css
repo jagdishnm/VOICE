@@ -218,3 +218,12 @@
 /* the Watch's system clock stays San Francisco */
 .dv-watch.is-ios .dv-wbar { font-family: var(--sys); }
 .dv-watch.is-ios .dv-wbar > :first-child { font-family: var(--app); }
+
+/* Calmer letter and list */
+.dv-ios-msg { padding: 18px 18px 16px; font-size: 20px; line-height: 1.42; }
+.dv-ios-msg p { margin: 0 0 12px; }
+.dv-ios-msg p:last-child { margin: 0; }
+.dv-ios-group { margin-bottom: 22px; }
+.dv-ios-group > li { padding: 0 16px; }
+.dv-ios-foot { margin: -12px 8px 0; }
+.dv-phone .dv-screen .dv-ios-msg p { margin: 0 0 12px; } .dv-phone .dv-screen .dv-ios-msg p:last-child { margin: 0; }
