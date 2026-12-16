@@ -136,3 +136,37 @@
 .r4c .dv-phone.is-auto, .vcr-fin-day .dv-phone.is-auto { --app: "Hanken Grotesk", system-ui, sans-serif; --frame: #e2ded7; --frame-hi: #f6f4f0; --ground: #f6f1ea; --wall: #efe8de; --text: #14161b; --muted: #464b55; --signal: #c0266d; --on-signal: #ffffff; --card: #ffffff; --hair: #e4ded4; --paper: #ffffff; --paper-ink: #14161b; --paper-muted: #686d77; }
 .r4c .dv-watch.is-auto, .vcr-fin-day .dv-watch.is-auto { --app: "Hanken Grotesk", system-ui, sans-serif; --case: #e2ded7; --case-hi: #f6f4f0; --band: #e9e2d8; --band-hi: #f3eee6; --signal: #ff5c9a; --on-signal: #ffffff; }
 .dv-phone.is-auto .dv-appicon { background: #0e0e0d; }
+
+/* ---------- iPhone approval, native iOS: large title, inset grouped list, filled primary, plain secondaries ---------- */
+.dv-ios { height: 100%; display: flex; flex-direction: column; padding: 62px 18px 40px; font-family: var(--app, inherit); color: var(--text); }
+.dv-ios-head { padding: 6px 4px 14px; }
+.dv-ios-kicker { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--signal); }
+.dv-ios-kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); }
+.dv-ios-head h2 { margin: 4px 0 0; font-size: 32px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+.dv-ios-group { margin: 0 0 14px; padding: 0; list-style: none; border-radius: 12px; background: var(--card); }
+.dv-ios-group > li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 14px; font-size: 16px; }
+.dv-ios-group > li + li { box-shadow: inset 0 1px 0 var(--hair); }
+.dv-ios-group > li > span { color: var(--muted); }
+.dv-ios-group > li > b { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; text-align: right; }
+.dv-ios-group > li > b svg { color: var(--muted); }
+.dv-ios-msg { padding: 14px 14px 12px; font-size: 17px; line-height: 1.38; }
+.dv-ios-msg p { margin: 0 0 6px; }
+.dv-ios-msg p:last-child { margin: 0; }
+.dv-ios-foot { margin: -6px 6px 0; font-size: 13px; line-height: 1.35; color: var(--muted); }
+.dv-ios-actions { margin-top: auto; display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.dv-ios-listen { align-self: center; display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--muted); }
+.dv-ios-listen i { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--signal) 22%, transparent); }
+.dv-ios-yes { height: 52px; border: 0; border-radius: 14px; background: var(--signal); color: var(--on-signal); font: inherit; font-size: 17px; font-weight: 600; }
+.dv-ios-plain { display: flex; justify-content: space-around; }
+.dv-ios-plain button { height: 44px; padding: 0 20px; border: 0; background: none; color: var(--signal); font: inherit; font-size: 17px; font-weight: 500; }
+/* Large Dynamic Type for Brent */
+.dv-ios-head h2 { font-size: 34px; }
+.dv-ios-kicker { font-size: 15px; }
+.dv-ios-group > li { min-height: 50px; font-size: 17px; }
+.dv-ios-msg { padding: 16px 16px 14px; font-size: 20px; line-height: 1.4; }
+.dv-ios-msg p { margin: 0 0 8px; }
+.dv-ios-foot { font-size: 14px; margin-top: -4px; }
+.dv-ios-listen { font-size: 15px; }
+.dv-ios-yes { height: 56px; font-size: 19px; }
+.dv-ios-plain button { font-size: 19px; height: 48px; }
+.dv-ios-group { margin-bottom: 20px; } .dv-ios-foot { margin-top: -10px; }

@@ -85,47 +85,45 @@ export function R5Phone({ screen, scale = 1, look = "signature" }: { screen: Pho
               </div>
             </div>
           ) : screen === "approve" ? (
-            <div className="dv-app">
-              <p className="dv-kicker">
-                <i aria-hidden="true" />
-                Your turn
-              </p>
-              <h2 className="dv-title">Reply to Sam</h2>
-              <p className="dv-sub">
-                To <b>{SAM.name}</b> · by email
-              </p>
-              <div className="dv-letter">
+            <div className="dv-ios">
+              <header className="dv-ios-head">
+                <span className="dv-ios-kicker">
+                  <i aria-hidden="true" />
+                  Your turn
+                </span>
+                <h2>Reply to Sam</h2>
+              </header>
+              <ul className="dv-ios-group">
+                <li>
+                  <span>To</span>
+                  <b>{SAM.name}</b>
+                </li>
+                <li>
+                  <span>Attached</span>
+                  <b>
+                    <svg width="12" height="15" viewBox="0 0 12 15" aria-hidden="true"><path d="M1.5 1h6l3 3v9.5a.5.5 0 0 1-.5.5h-8.5a.5.5 0 0 1-.5-.5v-12a.5.5 0 0 1 .5-.5zM7.5 1v3h3" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" /></svg>
+                    Signed letter, PDF
+                  </b>
+                </li>
+                <li>
+                  <span>Files to</span>
+                  <b>Correspondence</b>
+                </li>
+              </ul>
+              <div className="dv-ios-group dv-ios-msg">
                 <p>{SAM.greeting}</p>
                 <p>{SAM.body}</p>
                 <p>{SAM.attachLine}</p>
                 <p>{SAM.signoff}</p>
-                <footer>
-                  <span className="dv-pdf" aria-hidden="true">PDF</span>
-                  <span>
-                    <small>Attached</small>
-                    Signed letter to the board · 2 pages
-                  </span>
-                </footer>
               </div>
-              <dl className="dv-facts">
-                <div>
-                  <dt>Version 1</dt>
-                  <dd>Your yes covers this version only</dd>
-                </div>
-                <div>
-                  <dt>Then files a copy in</dt>
-                  <dd>01 Executive Office / Correspondence</dd>
-                </div>
-              </dl>
-              <div className="dv-actions">
-                <p className="dv-listen">
+              <p className="dv-ios-foot">Version 1. Your yes covers this version only.</p>
+              <div className="dv-ios-actions">
+                <span className="dv-ios-listen">
                   <i aria-hidden="true" />
-                  Listening for your answer
-                </p>
-                <button type="button" className="dv-yes">
-                  Send it
-                </button>
-                <div>
+                  Listening · say “send it”
+                </span>
+                <button type="button" className="dv-ios-yes">Send it</button>
+                <div className="dv-ios-plain">
                   <button type="button">Change</button>
                   <button type="button">Cancel</button>
                 </div>
