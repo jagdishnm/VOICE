@@ -553,3 +553,19 @@
 .dv-ov-listen > span { position: absolute; top: auto; bottom: 4px; left: 0; right: 0; justify-content: center; font-size: 13px; font-weight: 500; color: rgba(242, 238, 230, 0.6); }
 .dv-minisilk { flex: none; width: 48px; height: 18px; }
 .dv-minisilk path { fill: none; stroke: #f2eee6; stroke-width: 0.9; stroke-linecap: round; }
+
+/* VOICE FIRST on iPhone and Watch: spoken words, never buttons */
+.dv-ta-cmds { gap: 0; align-items: baseline; justify-content: center; flex-wrap: wrap; }
+.dv-ta-cmds > span:not(.dv-ta-say) { flex: none; font-size: 20px; font-weight: 600; color: var(--muted, rgba(127,127,127,0.9)); }
+.dv-ta-cmds > span:not(.dv-ta-say) + span::before { content: "·"; margin: 0 10px; font-weight: 400; opacity: 0.6; }
+.dv-ta-cmds > span.is-yes { color: var(--signal); }
+.dv-ta.is-sig .dv-ta-cmds > span:not(.dv-ta-say):not(.is-yes) { color: rgba(242,238,230,0.6); }
+.dv-ta.is-emb .dv-ta-cmds > span:not(.dv-ta-say):not(.is-yes) { color: #c9b6a5; }
+.dv-ta.is-day .dv-ta-cmds > span:not(.dv-ta-say):not(.is-yes) { color: #5b606a; }
+.dv-ta.is-day .dv-ta-cmds > span.is-yes { color: #c0266d; }
+.dv-ta-say { margin-right: 10px !important; }
+.dv-wsay { margin: auto 0 0 !important; text-align: center; font-size: 26px !important; font-weight: 700; line-height: 1.1; color: var(--signal) !important; }
+.vcr-acc-day .dv-wsay { color: #ff5c9a !important; }
+.dv-wlisten { background: none !important; box-shadow: none !important; border: 0 !important; justify-content: center; font-size: 22px !important; font-weight: 700; color: var(--signal) !important; }
+.dv-wsiri small { display: none !important; }
+.dv-wsay { margin-bottom: 4px !important; }

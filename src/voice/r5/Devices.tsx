@@ -68,9 +68,9 @@ function ThemedApproval({ voice }: { voice: Voice }) {
       </article>
       <div className="dv-ta-cmds">
         <span className="dv-ta-say">Say</span>
-        <button type="button" className="is-yes">“Send it”</button>
-        <button type="button">“Change”</button>
-        <button type="button">“Cancel”</button>
+        <span className="is-yes">“Send it”</span>
+        <span>“Change”</span>
+        <span>“Cancel”</span>
       </div>
       {sig ? (
         <div className="dv-ov dv-ov-sig" aria-label="Signature overlay: your yes signs it">
@@ -298,9 +298,7 @@ export function R5Watch({ screen, scale = 1, look = "signature", voice }: { scre
               <h3>Send to Sam?</h3>
               <p className="dv-wplat">“Tuesday works. 10, in my office.”</p>
               <p className="dv-wmeta">+ signed letter, PDF</p>
-              <button type="button" className="dv-wyes">
-                Send it
-              </button>
+              <p className="dv-wsay">“Send it”</p>
               {voice ? (
                 <div className="dv-wsiri">
                   {voice === "sig" ? <SignMark className="is-watch" /> : <VoiceObject voice={voice} size="watch" />}

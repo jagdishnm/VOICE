@@ -851,3 +851,16 @@
 .r5-folio-exec dt { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 600; color: #7a756c; }
 .r5 .r5-say, .r5 h1, .r5 h2 { text-wrap: balance; }
 .r5 .r5-more, .r5 p { text-wrap: pretty; }
+
+/* =====================================================================================
+   VOICE FIRST: commands are words to say, never buttons. No fills, outlines or pill shapes.
+   ===================================================================================== */
+.r4-cmds { gap: 0 !important; align-items: baseline !important; flex-wrap: wrap !important; }
+.r4-cmds-say { margin-right: 14px; }
+.r4-cmd, .r4-cmd.is-primary, .r4-cmd.is-spoken, .r4-cmd.is-spoken.is-primary, .r4-cmd:not(.is-primary) {
+  height: auto !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+  font-size: 30px !important; font-weight: 600 !important; letter-spacing: -0.01em; color: var(--muted) !important; transform: none !important; cursor: default; }
+.r4-cmd + .r4-cmd::before { content: "·"; margin: 0 16px; font-weight: 400; color: var(--faint, var(--muted)); }
+.r5 .r4-cmd.is-primary { color: var(--signal) !important; }
+.r5p .r4-cmd { cursor: pointer; }
+.r5 .r4-cmd.is-spoken.is-primary { color: var(--signal) !important; }

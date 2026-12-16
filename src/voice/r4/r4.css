@@ -503,3 +503,18 @@
 .r4a .r4a-split .r4-more, .r4c .r4c-split .r4-more { max-width: 470px; }
 .r4c .r4c-dock .r4c-caption b, .r4a .r4-who { letter-spacing: 0.02em; }
 .r4c .r4-letter-body { font-size: 30px; line-height: 1.34; }
+
+/* =====================================================================================
+   VOICE FIRST: commands are words to say, never buttons. No fills, outlines or pill shapes.
+   ===================================================================================== */
+.r4-cmds { gap: 0 !important; align-items: baseline !important; flex-wrap: wrap !important; }
+.r4-cmds-say { margin-right: 14px; }
+.r4-cmd, .r4-cmd.is-primary, .r4-cmd.is-spoken, .r4-cmd.is-spoken.is-primary, .r4-cmd:not(.is-primary) {
+  height: auto !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+  font-size: 30px !important; font-weight: 600 !important; letter-spacing: -0.01em; color: var(--muted) !important; transform: none !important; cursor: default; }
+.r4-cmd + .r4-cmd::before { content: "·"; margin: 0 16px; font-weight: 400; color: var(--faint, var(--muted)); }
+.r4a .r4-cmd.is-primary { color: #ff9f45 !important; }
+.r4c .r4-cmd.is-primary { color: #c0266d !important; }
+.r4a-foot .r4-cmd, .r4c .r4c-dock .r4-cmd { font-size: 26px !important; }
+.r4a .r4-cmd.is-spoken.is-primary { color: #ff9f45 !important; }
+.r4c .r4-cmd.is-spoken.is-primary { color: #c0266d !important; }

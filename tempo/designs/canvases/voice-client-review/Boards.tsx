@@ -561,14 +561,14 @@ function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "a
           <R5Phone screen="approve" scale={0.76} look="ios" voice={voice} />
           <figcaption className="vcr-cap">
             <b>iPhone · read and approve</b>
-            <span>The whole letter, one clear yes.</span>
+            <span>The whole letter; Brent says “send it”.</span>
           </figcaption>
         </figure>
         <figure>
           <R5Watch screen="approve" scale={1.0} look="ios" voice={voice} />
           <figcaption className="vcr-cap">
             <b>Watch · one decision</b>
-            <span>One large target. Shown above true size.</span>
+            <span>One decision, said aloud. Shown above true size.</span>
           </figcaption>
         </figure>
         <figure>
@@ -581,8 +581,8 @@ function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "a
       </div>
       <div className="vcr-rules">
         <div>
-          <b>Voice first</b>
-          <span>Every tap can also be spoken.</span>
+          <b>Voice only</b>
+          <span>Nothing to tap. Every action is spoken.</span>
         </div>
         <div>
           <b>Built to spec</b>
