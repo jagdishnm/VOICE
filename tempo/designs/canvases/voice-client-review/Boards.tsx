@@ -461,31 +461,31 @@ function DeviceBoard({ look, n, ...p }: P & { look: Look; n: string }) {
     <Board {...p} wide="is-wide" n={n} title="The same approval on iPhone and Apple Watch." lede="Native adaptations for when Brent is away from the ceiling: the phone carries the whole letter, the Watch carries one decision. Nothing sends without his yes, and every action can be said instead of tapped.">
       <div className="vcr-dev">
         <figure>
-          <R5Phone screen="lock" scale={0.72} look={look} />
+          <R5Phone screen="lock" scale={0.7} look={look} />
           <figcaption className="vcr-cap">
             <b>iPhone · a quiet notice</b>
-            <span>No private content on the lock screen.</span>
+            <span>Private by default: no names or words until Face ID sees it’s Brent.</span>
           </figcaption>
         </figure>
         <figure>
-          <R5Phone screen="approve" scale={0.72} look={look} />
+          <R5Phone screen="approve" scale={0.7} look={look} />
           <figcaption className="vcr-cap">
             <b>iPhone · read and approve</b>
-            <span>The whole letter; one large yes, or say it.</span>
+            <span>The whole letter at 19 pt; one 56 pt yes, or just say it.</span>
           </figcaption>
         </figure>
         <figure>
-          <R5Watch screen="approve" scale={1.35} look={look} />
+          <R5Watch screen="approve" scale={1.3} look={look} />
           <figcaption className="vcr-cap">
             <b>Watch · one decision</b>
-            <span>Whole-width target, one tap. No double tap.</span>
+            <span>One 52 pt, full-width target. No double tap. Shown larger than true scale.</span>
           </figcaption>
         </figure>
         <figure>
-          <R5Watch screen="wasThatYou" scale={1.35} look={look} />
+          <R5Watch screen="wasThatYou" scale={1.3} look={look} />
           <figcaption className="vcr-cap">
             <b>Watch · was that you?</b>
-            <span>Checks it’s you by the unlocked Watch, then you say “pay it”. Locked? Your iPhone checks instead.</span>
+            <span>The unlocked Watch proves it’s Brent; the payment still waits for his spoken “pay it”.</span>
           </figcaption>
         </figure>
       </div>
@@ -495,8 +495,8 @@ function DeviceBoard({ look, n, ...p }: P & { look: Look; n: string }) {
           <span>Every action on phone and Watch can also be spoken. No precise gesture is ever the only way to approve.</span>
         </div>
         <div>
-          <b>Big, forgiving targets</b>
-          <span>Primary actions are at least 56px tall and the full width of the Watch. No timed gestures.</span>
+          <b>Built to the hardware</b>
+          <span>iPhone 16 Pro (402 × 874 pt, Dynamic Island, 34 pt home area) and Apple Watch Series 10, 46 mm (208 × 248 pt). Body 17 pt+ on iPhone, 16 pt+ on Watch; every target 44 pt+; body text above 7:1 contrast; layouts reflow with Dynamic Type.</span>
         </div>
         <div>
           <b>Same rules as the ceiling</b>

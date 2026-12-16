@@ -1,0 +1,120 @@
+/* =====================================================================================
+   VOICE device mockups, built to the hardware.
+   iPhone 16 Pro: 402 × 874 pt screen · Dynamic Island 126 × 37 pt at 11 pt · status bar 54 pt ·
+   home indicator 139 × 5 pt, 8 pt from the bottom · safe areas 62 pt top, 34 pt bottom.
+   Apple Watch Series 10, 46 mm: 208 × 248 pt screen · watchOS bar (title left, time right).
+   Signature wears black titanium and a jet-black Watch; Console wears natural titanium and silver.
+   ===================================================================================== */
+.dv-phone, .dv-phone *, .dv-watch, .dv-watch * { box-sizing: border-box; }
+.dv-phone, .dv-watch {
+  --sys: -apple-system, "SF Pro Text", "SF Pro", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --app: "VB Figures", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; flex: none; font-family: var(--app);
+}
+.dv-phone p, .dv-phone h2, .dv-phone ol, .dv-watch p, .dv-watch h3 { margin: 0; }
+
+/* ---------- iPhone 16 Pro hardware ---------- */
+.dv-phone.is-signature { --frame: #2d2c2a; --frame-hi: #57544f; --ground: #0e0e0d; --wall: #15120e; --text: #f2eee6; --muted: #a39e94; --signal: #ff5c39; --on-signal: #1a0a04; --card: #262420; --hair: rgba(242, 238, 230, 0.14); --paper: #f2eee6; --paper-ink: #161512; --paper-muted: #6b665d; }
+.dv-phone.is-console { --frame: #c3bdb3; --frame-hi: #ebe6dd; --ground: #f2f4f7; --wall: #e3e7ed; --text: #0a0a0a; --muted: #474c55; --signal: #1d5fbf; --on-signal: #fdfdfc; --card: #fdfdfc; --hair: #dde1e7; --paper: #fdfdfc; --paper-ink: #0a0a0a; --paper-muted: #5a5f68; }
+.dv-phone { position: relative; width: 430px; height: 902px; padding: 5px; border-radius: 76px; background: var(--frame); box-shadow: inset 0 0 0 1px var(--frame-hi), 0 30px 60px rgba(0, 0, 0, 0.45); }
+.dv-glass { width: 100%; height: 100%; padding: 9px; border-radius: 71px; background: #000; }
+.dv-screen { position: relative; width: 402px; height: 874px; border-radius: 62px; overflow: hidden; background: var(--ground); color: var(--text); }
+.dv-btn { position: absolute; width: 4px; background: var(--frame); box-shadow: inset 0 0 0 1px var(--frame-hi); }
+.dv-btn.is-action { left: -3px; top: 176px; height: 36px; border-radius: 3px 0 0 3px; }
+.dv-btn.is-volup { left: -3px; top: 240px; height: 64px; border-radius: 3px 0 0 3px; }
+.dv-btn.is-voldown { left: -3px; top: 318px; height: 64px; border-radius: 3px 0 0 3px; }
+.dv-btn.is-power { right: -3px; top: 266px; height: 104px; border-radius: 0 3px 3px 0; }
+.dv-btn.is-camera { right: -2px; top: 560px; width: 3px; height: 62px; border-radius: 0 2px 2px 0; background: #1b1b1c; }
+
+/* ---------- iOS system chrome (system face) ---------- */
+.dv-status { position: absolute; z-index: 3; inset: 0 0 auto 0; height: 54px; display: flex; align-items: center; justify-content: space-between; padding: 0 0 2px; font-family: var(--sys); color: var(--text); }
+.dv-status-time { width: 138px; text-align: center; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.dv-status-icons { width: 138px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.dv-status-icons svg { fill: currentColor; }
+.dv-batt { position: relative; width: 27px; height: 13px; border-radius: 4px; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 40%, transparent); padding: 2px; }
+.dv-batt::after { content: ""; position: absolute; right: -3px; top: 4.5px; width: 1.5px; height: 4px; border-radius: 0 1px 1px 0; background: color-mix(in srgb, currentColor 40%, transparent); }
+.dv-batt i { display: block; width: 80%; height: 100%; border-radius: 2px; background: currentColor; }
+.dv-island { position: absolute; z-index: 4; top: 11px; left: 50%; width: 126px; height: 37px; margin-left: -63px; border-radius: 19px; background: #000; }
+.dv-home { position: absolute; z-index: 3; bottom: 8px; left: 50%; width: 139px; height: 5px; margin-left: -69.5px; border-radius: 3px; background: var(--text); }
+
+/* ---------- Lock screen: private by default ---------- */
+.dv-screen.is-lock { background: var(--wall); }
+.dv-lock { height: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 72px; font-family: var(--sys); }
+.dv-lock-date { font-size: 21px; font-weight: 600; opacity: 0.86; }
+.dv-lock-time { margin-top: -2px; font-size: 106px; font-weight: 700; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.dv-notif { position: absolute; left: 12px; right: 12px; bottom: 124px; display: grid; grid-template-columns: 38px 1fr; gap: 12px; padding: 14px 16px 15px 14px; border-radius: 24px; background: var(--card); box-shadow: inset 0 0 0 1px var(--hair); }
+.dv-notif header { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; }
+.dv-notif header b { font-weight: 600; letter-spacing: 0.01em; }
+.dv-notif header span { color: var(--muted); font-size: 15px; }
+.dv-notif p { font-size: 15px; line-height: 1.33; color: var(--text); }
+.dv-notif p.dv-notif-title { margin-top: 2px; font-weight: 600; }
+.dv-notif p:last-child { color: var(--muted); }
+.dv-appicon { width: 38px; height: 38px; border-radius: 9px; display: grid; place-items: center; background: #0e0e0d; color: #f2eee6; box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.12); }
+.dv-lock-quick { position: absolute; left: 46px; right: 46px; bottom: 46px; display: flex; justify-content: space-between; }
+.dv-lock-quick span { width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--text) 14%, transparent); color: var(--text); }
+
+/* ---------- VOICE app on iPhone (Atkinson, Dynamic Type sizes) ---------- */
+.dv-app { height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 66px 20px 42px; }
+.dv-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--signal); }
+.dv-kicker i { width: 9px; height: 9px; border-radius: 2px; background: currentColor; transform: rotate(45deg); }
+.dv-kicker.is-done { color: var(--text); }
+.dv-kicker.is-done i { border-radius: 50%; transform: none; }
+.dv-title { font-size: 34px; font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
+.dv-sub { font-size: 17px; color: var(--muted); }
+.dv-sub b { color: var(--text); font-weight: 600; }
+.dv-letter { margin-top: 6px; display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 14px; border-radius: 16px; background: var(--paper); color: var(--paper-ink); box-shadow: inset 0 0 0 1px var(--hair); font-size: 19px; line-height: 1.38; }
+.dv-letter footer { display: flex; align-items: center; gap: 12px; margin-top: 6px; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--paper-ink) 12%, transparent); font-size: 15px; line-height: 1.3; }
+.dv-letter footer > span:last-child { display: flex; flex-direction: column; }
+.dv-letter small { font-size: 15px; color: var(--paper-muted); }
+.dv-pdf { flex: none; width: 32px; height: 40px; border-radius: 5px; display: grid; place-items: center; background: #c4242a; color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; }
+.dv-phone.is-console .dv-pdf { background: #0a0a0a; }
+.dv-actions { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
+.dv-actions > div { display: flex; gap: 10px; }
+.dv-actions button { flex: 1; height: 50px; border-radius: 25px; border: 1px solid color-mix(in srgb, var(--text) 30%, transparent); background: transparent; color: var(--text); font: inherit; font-size: 17px; font-weight: 600; }
+.dv-actions button.dv-yes { flex: none; height: 56px; border-radius: 28px; border: 0; background: var(--signal); color: var(--on-signal); font-size: 19px; font-weight: 700; }
+.dv-phone.is-console .dv-actions button.dv-yes { background: #0a0a0a; color: #fdfdfc; }
+.dv-listen { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.dv-listen i { width: 8px; height: 8px; border-radius: 50%; background: var(--text); box-shadow: 0 0 0 4px color-mix(in srgb, var(--text) 16%, transparent); }
+.dv-phone.is-console .dv-listen i { background: var(--signal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 18%, transparent); }
+.dv-steps { list-style: none; padding: 0; margin-top: 10px; display: flex; flex-direction: column; gap: 14px; font-size: 19px; }
+.dv-steps li { display: flex; align-items: center; gap: 12px; }
+.dv-steps li::before { content: ""; flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--text); }
+.dv-steps li.is-unknown { color: var(--muted); }
+.dv-steps li.is-unknown::before { background: none; outline: 2px dashed var(--muted); outline-offset: -2px; }
+
+/* ---------- Apple Watch Series 10, 46 mm ---------- */
+.dv-watch.is-signature { --case: #1d1d1e; --case-hi: #47474a; --band: #19191a; --band-hi: #2c2c2e; --text: #ffffff; --muted: #a1a1a6; --signal: #ff5c39; --on-signal: #1a0a04; }
+.dv-watch.is-console { --case: #cfd0d4; --case-hi: #f1f2f4; --band: #d7dae0; --band-hi: #e7e9ed; --text: #ffffff; --muted: #a1a1a6; --signal: #5b9bff; --on-signal: #000000; }
+.dv-watch { position: relative; width: 244px; height: 284px; margin: 96px 14px 96px 0; }
+.dv-case { position: relative; z-index: 2; width: 100%; height: 100%; padding: 6px; border-radius: 66px; background: var(--case); box-shadow: inset 0 0 0 1px var(--case-hi), 0 24px 48px rgba(0, 0, 0, 0.45); }
+.dv-band { position: absolute; z-index: 1; left: 50%; width: 178px; margin-left: -89px; height: 140px; background: var(--band); box-shadow: inset 0 0 0 1px var(--band-hi); }
+.dv-band.is-top { top: -96px; border-radius: 26px 26px 8px 8px; }
+.dv-band.is-bottom { bottom: -96px; border-radius: 8px 8px 26px 26px; }
+.dv-crown { position: absolute; z-index: 1; right: -11px; top: 66px; width: 14px; height: 48px; border-radius: 3px 6px 6px 3px; background: var(--case); box-shadow: inset 0 0 0 1px var(--case-hi); background-image: repeating-linear-gradient(180deg, transparent 0 3px, rgba(0, 0, 0, 0.22) 3px 4px); }
+.dv-side { position: absolute; z-index: 1; right: -5px; top: 140px; width: 7px; height: 60px; border-radius: 0 3px 3px 0; background: var(--case); box-shadow: inset 0 0 0 1px var(--case-hi); }
+.dv-wscreen { width: 232px; height: 272px; padding: 12px; border-radius: 60px; background: #000; color: var(--text); display: flex; flex-direction: column; }
+.dv-wscreen > * { flex: none; }
+/* the 208 × 248 pt display, inset in its black border */
+.dv-wscreen { padding: 24px 24px 22px; }
+.dv-wbar { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--sys); font-size: 15px; font-weight: 600; }
+.dv-wbar b { color: var(--signal); font-weight: 600; }
+.dv-wbar b.is-done { color: var(--text); }
+.dv-wscreen h3 { margin-top: 10px; font-size: 21px; font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; }
+.dv-wscreen p { margin-top: 4px; font-size: 16px; line-height: 1.28; color: var(--muted); }
+.dv-wyes { margin-top: auto; width: 100%; height: 52px; border: 0; border-radius: 26px; background: var(--signal); color: var(--on-signal); font: inherit; font-size: 19px; font-weight: 700; }
+.dv-watch.is-console .dv-wyes { background: #ffffff; color: #000; }
+.dv-wscreen small { margin-top: 6px; text-align: center; font-size: 15px; color: var(--muted); }
+.dv-wcheck { display: flex; align-items: center; gap: 6px; color: var(--text) !important; font-size: 15px !important; }
+.dv-wlisten { margin-top: auto; height: 52px; border-radius: 26px; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: inset 0 0 0 2px var(--signal); color: var(--text); font-size: 19px; font-weight: 700; }
+.dv-wlisten i { width: 10px; height: 10px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 25%, transparent); }
+@media (prefers-reduced-motion: no-preference) { .dv-wlisten i, .dv-listen i { animation: r5-mic 2.4s cubic-bezier(0.87, 0, 0.13, 1) infinite; } }
+.dv-wscreen.is-delivered { justify-content: flex-start; }
+.dv-wtick { margin-top: 22px; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--text); color: #000; }
+.dv-facts { margin: 8px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.dv-facts div { display: flex; flex-direction: column; gap: 2px; }
+.dv-facts dt { font-size: 15px; color: var(--muted); }
+.dv-facts dd { margin: 0; font-size: 17px; font-weight: 600; }
+/* 46 mm case, 24 mm band: the band is about 62% of the case width */
+.dv-band { width: 152px; margin-left: -76px; height: 120px; }
+.dv-band.is-top { top: -78px; } .dv-band.is-bottom { bottom: -78px; }
+.dv-watch { margin: 78px 14px 78px 0; }

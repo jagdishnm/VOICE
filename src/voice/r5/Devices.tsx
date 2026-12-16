@@ -1,133 +1,214 @@
 import { SAM } from "../data";
 import { VoiceMark } from "./Signature";
 import "./r5.css";
+import "./devices.css";
 
 /* ---------------------------------------------------------------------------------------------
-   Round 5 · Signature on iPhone and Apple Watch. Native adaptations, not shrunken ceilings:
-   the phone carries the whole letter; the Watch carries one decision. Every approval is also
-   possible by voice, and no approval needs a precise gesture or a timed double tap.
+   VOICE on iPhone and Apple Watch, built to the hardware.
+   iPhone 16 Pro: 402 × 874 pt screen, Dynamic Island 126 × 37 pt, 54 pt status bar, 34 pt home
+   indicator area. Apple Watch Series 10, 46 mm: 208 × 248 pt screen, watchOS layout (title top
+   left, time top right). System chrome is set in the system face; VOICE's own words in Atkinson
+   Hyperlegible Next. Body text is 17 pt+ on iPhone and 16 pt+ on Watch, every target is 44 pt+,
+   and every action can also be spoken. No approval needs a precise or timed gesture.
 ---------------------------------------------------------------------------------------------- */
 
+type Look = "signature" | "console";
 export type PhoneScreen = "lock" | "approve" | "delivered";
-
-export function R5Phone({ screen, scale = 1, look = "signature" }: { screen: PhoneScreen; scale?: number; look?: "signature" | "console" }) {
-  return (
-    <div className={`r5d-phone${look === "console" ? " r5d-console" : ""}`} style={{ zoom: scale }}>
-      <div className="r5d-screen">
-        <span className="r5d-island" aria-hidden="true" />
-        {screen === "lock" ? (
-          <div className="r5d-lock">
-            <p className="r5d-date">Tuesday, December 15</p>
-            <p className="r5d-time">9:41</p>
-            <div className="r5d-note">
-              <header>
-                <VoiceMark size={22} tick="#ff5c39" />
-                <b>voice</b>
-                <span>now</span>
-              </header>
-              <b>Your reply to Sam is ready</b>
-              <span>Say “send it”, or open it to read first. Nothing is sent without you.</span>
-            </div>
-          </div>
-        ) : screen === "approve" ? (
-          <div className="r5d-approve">
-            <p className="r5d-status">
-              <i aria-hidden="true" />
-              Your turn
-            </p>
-            <p className="r5d-to">
-              To <b>{SAM.name}</b>
-            </p>
-            <div className="r5d-sheet">
-              <p>{SAM.greeting}</p>
-              <p>{SAM.body}</p>
-              <p>{SAM.attachLine}</p>
-              <p>{SAM.signoff}</p>
-              <footer>
-                <small>Attached</small>
-                {SAM.attachment}
-              </footer>
-            </div>
-            <div className="r5d-actions">
-              <button type="button" className="is-yes">
-                Send it
-              </button>
-              <div>
-                <button type="button">Change</button>
-                <button type="button">Cancel</button>
-              </div>
-              <p>Or say “send it”.</p>
-            </div>
-          </div>
-        ) : (
-          <div className="r5d-done">
-            <p className="r5d-status is-done">
-              <i aria-hidden="true" />
-              Done
-            </p>
-            <h2>Sent and delivered.</h2>
-            <ol>
-              <li className="is-done">Approved, 9:41</li>
-              <li className="is-done">Sent</li>
-              <li className="is-done">Delivered to Sam</li>
-              <li className="is-unknown">Opened: email can’t tell</li>
-            </ol>
-            <p>Filed in {SAM.folder}.</p>
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
-
 export type WatchScreen = "approve" | "wasThatYou" | "delivered";
 
-export function R5Watch({ screen, scale = 1, look = "signature" }: { screen: WatchScreen; scale?: number; look?: "signature" | "console" }) {
+function StatusBar() {
   return (
-    <div className={`r5d-watch${look === "console" ? " r5d-console" : ""}`} style={{ zoom: scale }}>
-      <span className="r5d-crown" aria-hidden="true" />
-      <div className={`r5d-wscreen is-${screen}`}>
-        {screen === "approve" ? (
-          <>
-            <small className="is-turn">Your turn</small>
-            <b>Send to Sam?</b>
-            <span>Reply and signed letter</span>
-            <button type="button" className="is-yes">
-              Send it
-            </button>
-            <em>Or say “send it”</em>
-          </>
-        ) : screen === "wasThatYou" ? (
-          <>
-            <small className="is-turn">It’s you · Watch unlocked</small>
-            <b>Pay Kestrel $2,400?</b>
-            <span>Invoice 2291 · checking ending 4410</span>
-            <button type="button" className="is-yes">
-              Say “pay it”
-            </button>
-            <em>Watch locked? Look at your iPhone instead</em>
-          </>
-        ) : (
-          <>
-            <i className="r5d-tick" aria-hidden="true">
-              <svg viewBox="0 0 20 20" width="22" height="22">
-                <path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </i>
-            <b>Delivered to Sam</b>
-            <span>Filed. Opened: email can’t tell.</span>
-          </>
-        )}
+    <div className="dv-status" aria-hidden="true">
+      <span className="dv-status-time">9:41</span>
+      <span className="dv-status-icons">
+        <svg width="18" height="12" viewBox="0 0 18 12">
+          <rect x="0" y="8" width="3" height="4" rx="1" />
+          <rect x="5" y="5.5" width="3" height="6.5" rx="1" />
+          <rect x="10" y="3" width="3" height="9" rx="1" />
+          <rect x="15" y="0" width="3" height="12" rx="1" />
+        </svg>
+        <svg width="16" height="12" viewBox="0 0 16 12">
+          <path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4 10.3 10.3 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Z" />
+          <path d="M8 5.6c1.4 0 2.6.5 3.6 1.4l1.2-1.3A7 7 0 0 0 8 3.8a7 7 0 0 0-4.8 1.9L4.4 7A5.2 5.2 0 0 1 8 5.6Z" />
+          <path d="M8 9l2.3-2.4A3.4 3.4 0 0 0 8 7.2c-.9 0-1.7.3-2.3.9L8 10.5V9Z" />
+        </svg>
+        <span className="dv-batt">
+          <i />
+        </span>
+      </span>
+    </div>
+  );
+}
+
+function AppIcon({ look }: { look: Look }) {
+  return (
+    <span className="dv-appicon" aria-hidden="true">
+      <VoiceMark size={22} tick={look === "console" ? "#5b9bff" : "#ff5c39"} />
+    </span>
+  );
+}
+
+export function R5Phone({ screen, scale = 1, look = "signature" }: { screen: PhoneScreen; scale?: number; look?: Look }) {
+  return (
+    <div className={`dv-phone is-${look}`} style={{ zoom: scale }} role="img" aria-label={`iPhone 16 Pro showing VOICE, ${screen === "lock" ? "lock screen notification" : screen === "approve" ? "reply waiting for your yes" : "delivered"}`}>
+      <span className="dv-btn is-action" aria-hidden="true" />
+      <span className="dv-btn is-volup" aria-hidden="true" />
+      <span className="dv-btn is-voldown" aria-hidden="true" />
+      <span className="dv-btn is-power" aria-hidden="true" />
+      <span className="dv-btn is-camera" aria-hidden="true" />
+      <div className="dv-glass">
+        <div className={`dv-screen is-${screen}`}>
+          <StatusBar />
+          <span className="dv-island" aria-hidden="true" />
+          {screen === "lock" ? (
+            <div className="dv-lock">
+              <p className="dv-lock-date">Tuesday, December 15</p>
+              <p className="dv-lock-time">9:41</p>
+              <div className="dv-notif">
+                <AppIcon look={look} />
+                <div>
+                  <header>
+                    <b>VOICE</b>
+                    <span>now</span>
+                  </header>
+                  <p className="dv-notif-title">Ready for your yes</p>
+                  <p>Look at your iPhone to read it. Nothing is sent without you.</p>
+                </div>
+              </div>
+              <div className="dv-lock-quick" aria-hidden="true">
+                <span>
+                  <svg width="18" height="24" viewBox="0 0 18 24"><path d="M4 1h10v5l-3 4v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10L4 6V1Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>
+                </span>
+                <span>
+                  <svg width="24" height="20" viewBox="0 0 24 20"><path d="M3 5h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /><circle cx="12" cy="11" r="3.8" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>
+                </span>
+              </div>
+            </div>
+          ) : screen === "approve" ? (
+            <div className="dv-app">
+              <p className="dv-kicker">
+                <i aria-hidden="true" />
+                Your turn
+              </p>
+              <h2 className="dv-title">Reply to Sam</h2>
+              <p className="dv-sub">
+                To <b>{SAM.name}</b> · by email
+              </p>
+              <div className="dv-letter">
+                <p>{SAM.greeting}</p>
+                <p>{SAM.body}</p>
+                <p>{SAM.attachLine}</p>
+                <p>{SAM.signoff}</p>
+                <footer>
+                  <span className="dv-pdf" aria-hidden="true">PDF</span>
+                  <span>
+                    <small>Attached</small>
+                    Signed letter to the board · 2 pages
+                  </span>
+                </footer>
+              </div>
+              <dl className="dv-facts">
+                <div>
+                  <dt>Version 1</dt>
+                  <dd>Your yes covers this version only</dd>
+                </div>
+                <div>
+                  <dt>Then files a copy in</dt>
+                  <dd>01 Executive Office / Correspondence</dd>
+                </div>
+              </dl>
+              <div className="dv-actions">
+                <p className="dv-listen">
+                  <i aria-hidden="true" />
+                  Listening for your answer
+                </p>
+                <button type="button" className="dv-yes">
+                  Send it
+                </button>
+                <div>
+                  <button type="button">Change</button>
+                  <button type="button">Cancel</button>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="dv-app">
+              <p className="dv-kicker is-done">
+                <i aria-hidden="true" />
+                Done
+              </p>
+              <h2 className="dv-title">Sent and delivered.</h2>
+              <ol className="dv-steps">
+                <li className="is-done">Approved by you, 9:41</li>
+                <li className="is-done">Sent · your mail service confirmed</li>
+                <li className="is-done">Delivered to Sam</li>
+                <li className="is-unknown">Opened · email can’t tell</li>
+              </ol>
+              <p className="dv-sub">Filed in {SAM.folder}.</p>
+            </div>
+          )}
+          <span className="dv-home" aria-hidden="true" />
+        </div>
       </div>
     </div>
   );
 }
 
-export function R5Away({ look = "signature" }: { look?: "signature" | "console" }) {
+export function R5Watch({ screen, scale = 1, look = "signature" }: { screen: WatchScreen; scale?: number; look?: Look }) {
+  return (
+    <div className={`dv-watch is-${look}`} style={{ zoom: scale }} role="img" aria-label={`Apple Watch Series 10 showing VOICE, ${screen === "approve" ? "send to Sam" : screen === "wasThatYou" ? "payment, waiting for your spoken yes" : "delivered"}`}>
+      <span className="dv-band is-top" aria-hidden="true" />
+      <span className="dv-band is-bottom" aria-hidden="true" />
+      <span className="dv-crown" aria-hidden="true" />
+      <span className="dv-side" aria-hidden="true" />
+      <div className="dv-case">
+        <div className={`dv-wscreen is-${screen}`}>
+          <header className="dv-wbar">
+            <b className={screen === "delivered" ? "is-done" : ""}>{screen === "approve" ? "Your turn" : screen === "wasThatYou" ? "Payment" : "Done"}</b>
+            <span>9:41</span>
+          </header>
+          {screen === "approve" ? (
+            <>
+              <h3>Send to Sam?</h3>
+              <p>Reply and signed letter</p>
+              <button type="button" className="dv-wyes">
+                Send it
+              </button>
+              <small>Or say “send it”</small>
+            </>
+          ) : screen === "wasThatYou" ? (
+            <>
+              <h3>Pay Kestrel $2,400?</h3>
+              <p>From checking ··4410</p>
+              <p className="dv-wcheck">
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.3l2.6 2.5L11 4.2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                It’s you
+              </p>
+              <div className="dv-wlisten" role="status">
+                <i aria-hidden="true" />
+                Say “pay it”
+              </div>
+            </>
+          ) : (
+            <>
+              <span className="dv-wtick" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </span>
+              <h3>Delivered to Sam</h3>
+              <p>Filed. Opened: email can’t tell.</p>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function R5Away({ look = "signature" }: { look?: Look }) {
   return (
     <div className="r5d-pair">
-      <R5Phone screen="approve" scale={0.66} look={look} />
-      <R5Watch screen="approve" scale={1.2} look={look} />
+      <R5Phone screen="approve" scale={0.62} look={look} />
+      <R5Watch screen="approve" scale={1.1} look={look} />
     </div>
   );
 }
