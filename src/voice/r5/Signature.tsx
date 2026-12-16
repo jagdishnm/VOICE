@@ -131,9 +131,22 @@ export function Thread({ state }: { state: ThreadState }) {
     <span className={`r5-thread is-${state}`} aria-hidden="true">
       <svg viewBox="0 0 1000 80" preserveAspectRatio="none">
         {state === "rest" ? <path className="t-main" d="M0 40 C 250 38.6, 500 41.4, 750 40 S 1000 40, 1000 40" /> : null}
-        {state === "listen"
-          ? LISTEN_STRANDS.map((st, i) => <path key={i} className="t-hair t-mesh" d={st.d} style={{ opacity: st.o, stroke: st.c }} />)
-          : null}
+        <defs>
+          <linearGradient id="r5-mesh-fade" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#fff" stopOpacity="0" />
+            <stop offset="0.12" stopColor="#fff" stopOpacity="1" />
+            <stop offset="0.88" stopColor="#fff" stopOpacity="1" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </linearGradient>
+          <mask id="r5-mesh-mask" maskContentUnits="objectBoundingBox">
+            <rect x="0" y="0" width="1" height="1" fill="url(#r5-mesh-fade)" />
+          </mask>
+        </defs>
+        {state === "listen" ? (
+          <g mask="url(#r5-mesh-mask)">
+            {LISTEN_STRANDS.map((st, i) => <path key={i} className="t-hair t-mesh" d={st.d} style={{ opacity: st.o, stroke: st.c }} />)}
+          </g>
+        ) : null}
         {state === "think" ? (
           <>
             {THINK_MESH.map((st, i) => <path key={i} className="t-hair t-mesh" d={st.d} style={{ opacity: st.o, stroke: st.c }} />)}

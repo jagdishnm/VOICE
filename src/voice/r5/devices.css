@@ -1313,3 +1313,8 @@
 /* Payment: "Is this Brent?" waits like the approval, the signature still a quiet trace */
 .dv-sm.is-auth .dv-signmark .s-ink { stroke: rgba(242,238,230,0.24) !important; stroke-width: 2.4 !important; }
 .dv-sm.is-auth .dv-signmark .s-tick { stroke: transparent; }
+/* Phone listening ribbons: taller stage so the swells breathe, finer lines, softer glow */
+.dv-sm-thread { height: 150px !important; }
+.dv-sm-thread .r5-thread, .dv-sm-thread .r5-thread svg { height: 150px !important; }
+.dv-sm-thread .t-mesh { stroke-width: 0.45px !important; }
+.dv-sm-thread .r5-thread.is-listen svg { filter: drop-shadow(0 0 8px rgba(125,140,255,0.28)); }
