@@ -35,18 +35,6 @@ function SignMark({ className }: { className?: string }) {
 const TURN_TIDE = ["#3f97d6", "#4fc0b8", "#f0a24a", "#e2668c"];
 /** Reference-led voice screens: one soft gradient card, calm type, the presence glowing inside,
     and beneath it a single listening puck with the word to say. */
-/** Signature's listening mark: a live waveform, the newest sound in vermilion. */
-function InkVoice() {
-  // A proper live waveform: rounded bars, louder in the middle of the phrase, quiet at the edges.
-  const H = [6, 10, 18, 28, 20, 34, 46, 30, 52, 38, 24, 44, 58, 40, 26, 36, 22, 14, 20, 10, 6];
-  return (
-    <svg className="dv-ink-voice" viewBox="0 0 340 100" aria-hidden="true">
-      {H.map((h, i) => (
-        <rect key={i} x={i * 13} y={50 - h / 2} width="6" height={h} rx="3" className={i >= 17 ? "iv-bar is-live" : "iv-bar"} />
-      ))}
-    </svg>
-  );
-}
 type VStep = "vListen" | "approve" | "vSend" | "vDone";
 function VoiceCard({ voice, step }: { voice: Voice; step: VStep }) {
   const phase = step === "vListen" ? "listen" : step === "vSend" ? "think" : step === "vDone" ? "done" : "rest";
@@ -75,7 +63,7 @@ function VoiceCard({ voice, step }: { voice: Voice; step: VStep }) {
           {step === "vSend" ? <span className="dv-sm-bar" aria-label="4 seconds to stop"><i /></span> : null}
         </div>
         <div className="dv-sm-mark" aria-hidden="true">
-          {step === "vListen" ? <div className="dv-sm-sign"><InkVoice /><span className="dv-sm-base is-hidden" /></div> : <div className="dv-sm-sign"><SignMark /><span className="dv-sm-base" /></div>}
+          {step === "vListen" ? <div className="dv-sm-sign dv-sm-thread"><Thread state="listen" /><span className="dv-sm-base is-hidden" /></div> : <div className="dv-sm-sign"><SignMark /><span className="dv-sm-base" /></div>}
         </div>
         <div className="dv-sm-say">
           {say ? <p>Say <b>“{say}”</b></p> : <p className="is-quiet">I’ll tell you when Sam replies.</p>}
