@@ -452,3 +452,6 @@
 .vcr-acc-sig .dv-wsiri { border-bottom: 0; justify-content: center; }
 .vcr-acc-sig .dv-wsiri .dv-vo { display: none; }
 .vcr-acc-sig .dv-wsiri { visibility: hidden; }
+.dv-ta-body p { margin: 0 0 10px; }
+.dv-ta-body p:last-child { margin: 0; }
+.dv-ta-head h2, .dv-ta-body p { text-wrap: pretty; }

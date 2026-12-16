@@ -844,3 +844,10 @@
 /* Convergence map, decluttered: no key, one-line evidence, more air per row */
 .r5-conv-src { white-space: nowrap; }
 .r5-conv-src small { white-space: nowrap; }
+
+/* Premium polish: letter paragraphs breathe, sentence-case labels, balanced line breaks */
+.r5-folio-body p { margin: 0 0 12px; }
+.r5-folio-body p:last-child { margin: 0; }
+.r5-folio-exec dt { text-transform: none; letter-spacing: 0; font-size: 15px; font-weight: 600; color: #7a756c; }
+.r5 .r5-say, .r5 h1, .r5 h2 { text-wrap: balance; }
+.r5 .r5-more, .r5 p { text-wrap: pretty; }

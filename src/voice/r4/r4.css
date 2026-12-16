@@ -494,3 +494,12 @@
 .r4a-foot .r4-cmds { margin: 0; flex-wrap: nowrap; }
 .r4a-foot-hint { margin: 0; font-size: 20px; color: var(--muted); }
 .r4a.is-crossCheck .r4a-split { align-items: center; }
+
+/* Premium polish */
+.r4-letter-body p { margin: 0 0 12px; }
+.r4-letter-body p:last-child { margin: 0; }
+.r4 .r4-say { text-wrap: balance; }
+.r4 .r4-more, .r4 p { text-wrap: pretty; }
+.r4a .r4a-split .r4-more, .r4c .r4c-split .r4-more { max-width: 470px; }
+.r4c .r4c-dock .r4c-caption b, .r4a .r4-who { letter-spacing: 0.02em; }
+.r4c .r4-letter-body { font-size: 30px; line-height: 1.34; }
