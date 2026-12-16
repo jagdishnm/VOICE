@@ -796,3 +796,34 @@
 .dv-va.is-emb.is-done .dv-va-presence { top: 42% !important; }
 .dv-va.is-emb .dv-va-facts { bottom: 130px !important; }
 .dv-va.is-emb.is-done .dv-va-alt { margin-top: 12px !important; }
+
+/* =====================================================================================
+   The action, unmistakable: what to say is the largest, clearest thing at the bottom.
+   ===================================================================================== */
+.dv-va-act { margin-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.dv-va-act-say { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--sec); }
+.dv-va-act-say i { width: 8px; height: 8px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 22%, transparent); }
+.dv-va-act b { font-size: 40px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; color: var(--signal); }
+.dv-va-act-alt { margin-top: 4px; font-size: 16px; color: var(--sec); }
+/* Signature: left, under its rule */
+.dv-va.is-sig .dv-va-act { align-items: flex-start; text-align: left; align-self: stretch; margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(242,238,230,0.12); }
+.dv-va.is-sig.is-listen .dv-va-act { margin-top: 20px; }
+/* Daylight: below the glowing panel on paper */
+.dv-va.is-day .dv-va-act { position: absolute; left: 0; right: 0; bottom: 36px; margin: 0; z-index: 2; }
+.dv-va.is-day .dv-va-act-say, .dv-va.is-day .dv-va-act-alt { color: rgba(60,60,67,0.7); }
+.dv-va.is-day .dv-va-act b { color: #c0266d; }
+.dv-va.is-day::after { bottom: 150px !important; }
+.dv-va.is-day .dv-va-presence { margin-bottom: 176px !important; }
+/* Ember: under the hearth */
+.dv-va.is-emb .dv-va-act { margin-top: auto; }
+.dv-va.is-emb.is-listen .dv-va-act { margin-top: auto; }
+.dv-va.is-emb .dv-va-presence { top: 48% !important; }
+/* Watch: the spoken word is the hero at the bottom */
+.dv-wv-say { font-size: 0 !important; line-height: 1; margin-top: 2px !important; }
+.dv-wv-say b { display: block; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
+.dv-wv-say::before { content: "say"; display: block; font-size: 13px; font-weight: 600; color: rgba(235,235,245,0.6); margin-bottom: 2px; }
+.dv-wv-presence { height: 44px !important; }
+.dv-wv.is-sig .dv-wv-say::before { text-align: left; }
+/* Ember countdown: number on the hearth, ember centre hidden behind it */
+.dv-va.is-emb.is-send .dv-va-count { top: 48% !important; }
+.dv-va.is-emb.is-send .dv-va-count b { display: grid; place-items: center; width: 96px; height: 96px; margin: 0 auto; border-radius: 50%; background: #0c0806; font-size: 64px !important; }
