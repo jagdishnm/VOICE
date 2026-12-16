@@ -536,3 +536,4 @@
 .vcr-acc-day .dv-wsiri .dv-vo.is-watch.is-day { position: relative; width: 64px; height: 24px; border-radius: 12px; overflow: hidden; background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
 .vcr-acc-day .dv-wsiri .dv-vo.is-watch.is-day svg { width: 64px !important; height: 24px !important; }
 .vcr-acc-day .dv-wscreen:has(.dv-wsiri) { background: radial-gradient(120% 55% at 50% 118%, rgba(240, 162, 74, 0.35), rgba(226, 102, 140, 0.28) 35%, #000 70%); }
+.dv-ov-bloom { opacity: 0.55; }

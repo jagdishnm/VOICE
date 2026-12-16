@@ -107,10 +107,11 @@ function tidePetal(t: number, i: number) {
     as Brent speaks, overlap into new colours and taper to a point at each end, over a soft halo.
     listen: strands swell. think: they braid low and close. done: they join into one calm band. */
 const TIDE_STRANDS = [
-  { f: 2.2, p: 0.2, a: 1 },
-  { f: 3.1, p: 1.6, a: 0.82 },
-  { f: 1.6, p: 2.7, a: 0.9 },
-  { f: 2.7, p: 4.1, a: 0.66 },
+  { f: 3.2, p: 0.2, a: 1 },
+  { f: 4.4, p: 1.6, a: 0.78 },
+  { f: 2.6, p: 2.7, a: 0.88 },
+  { f: 5.1, p: 4.1, a: 0.6 },
+  { f: 3.8, p: 5.3, a: 0.7 },
 ];
 export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d6", "#4fc0b8", "#f0a24a", "#e2668c"] }: { width?: number; height?: number; calm?: boolean; phase?: Phase; colors?: string[] }) {
   const ph: Phase = phase ?? (calm ? "rest" : "listen");
@@ -125,7 +126,7 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
     let bot = "";
     for (let x = 0; x <= width; x += step) {
       const t = x / width;
-      const att = Math.pow(Math.sin(Math.PI * t), 2.4);
+      const att = Math.pow(Math.sin(Math.PI * t), 1.8);
       const k = ph === "think" ? Math.sin(2 * Math.PI * (1.4 * t) + S.p * 0.5) : Math.sin(2 * Math.PI * S.f * t + S.p);
       const a = Math.abs(k) * att * height * amp * S.a + (ph === "think" ? height * 0.02 * att : 0);
       const off = ph === "think" ? height * 0.12 * Math.sin(2 * Math.PI * 1.1 * t + i * 1.4) * att : 0;
@@ -201,7 +202,7 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
           )}
           <g className="f-tints" mask={small ? undefined : `url(#${uid}soften)`}>
             {strands.map((i) => (
-              <path key={i} d={lens(i)} fill={`url(#${uid}c${i % colors.length})`} opacity={0.72} />
+              <path key={i} d={lens(i)} fill={`url(#${uid}c${i % colors.length})`} opacity={0.78} />
             ))}
           </g>
           {small ? null : (
