@@ -162,6 +162,11 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
           <stop offset="0.5" stopColor="#ffffff" stopOpacity={0.05} />
           <stop offset="1" stopColor="#ffffff" stopOpacity={0} />
         </linearGradient>
+        <radialGradient id={`${uid}core`} cx="50%" cy="50%" r="50%">
+          <stop offset="0" stopColor="#ffffff" stopOpacity={0.9} />
+          <stop offset="0.45" stopColor="#ffffff" stopOpacity={0.45} />
+          <stop offset="1" stopColor="#ffffff" stopOpacity={0} />
+        </radialGradient>
         <filter id={`${uid}soft`} x="-10%" y="-40%" width="120%" height="180%">
           <feGaussianBlur stdDeviation={height * 0.01} />
         </filter>
@@ -184,18 +189,19 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
               ))}
             </g>
           )}
-          <g className="f-tints" filter={small ? undefined : `url(#${uid}soft)`}>
+          <g className="f-tints">
             {strands.map((i) => (
-              <path key={i} d={lens(i)} fill={`url(#${uid}c${i % colors.length})`} opacity={0.7} />
+              <path key={i} d={lens(i)} fill={`url(#${uid}c${i % colors.length})`} opacity={0.6} />
             ))}
           </g>
           {small ? null : (
-            <g className="f-glass" opacity={0.45} filter={`url(#${uid}soft)`}>
+            <g className="f-glass" opacity={0.4}>
               {strands.map((i) => (
                 <path key={i} d={lens(i)} fill={`url(#${uid}sheen)`} />
               ))}
             </g>
           )}
+          {small ? null : <ellipse cx={width / 2} cy={mid} rx={width * 0.42} ry={height * 0.16} fill={`url(#${uid}core)`} />}
           <path d={`M${width * 0.04} ${mid} H${width * 0.96}`} stroke="#ffffff" strokeOpacity={0.35} strokeWidth={small ? 0.8 : 1.5} strokeLinecap="round" />
         </>
       )}
