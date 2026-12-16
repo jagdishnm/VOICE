@@ -726,7 +726,7 @@ export function Signature({ screen, look = "signature", onCommand, count }: Sign
         ) : (
           <h1 className="r5-say">{s.say}</h1>
         )}
-        {s.obj.kind !== "heard" && s.obj.kind !== "clarify" && s.more ? <p className="r5-more">{s.more}</p> : null}
+        {s.obj.kind !== "heard" && s.obj.kind !== "clarify" && (s.short ?? s.more) ? <p className="r5-more">{s.short ?? s.more}</p> : null}
         {con && (screen === "listening" || screen === "clarify") ? <DotField cols={72} rows={6} width={1200} height={84} /> : null}
         {s.obj.kind === "journey" && s.obj.count !== undefined ? (
           con ? (

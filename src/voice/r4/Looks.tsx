@@ -109,7 +109,7 @@ export function Ember({ screen }: { screen: R4Screen }) {
       <Top s={s} />
       {centered ? (
         <main className="r4a-center">
-          <ContourHalo size={screen === "clarify" ? 150 : 280} phase={phaseOf(screen)} />
+          <ContourHalo size={screen === "clarify" ? 150 : screen === "rest" ? 260 : 200} phase={phaseOf(screen)} />
           <p className="r4-who">{s.who ?? "VOICE"}</p>
           {s.obj.kind === "clarify" ? <Clarify s={s} /> : s.obj.kind === "heard" ? <SceneObject obj={s.obj} /> : <h1 className="r4-say">{s.say}</h1>}
           {s.more && s.obj.kind !== "clarify" ? <p className="r4-more">{s.more}</p> : null}

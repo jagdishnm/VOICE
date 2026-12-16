@@ -449,3 +449,8 @@
 .r4-letter footer.r4-chips > span.r4-chip { flex-direction: row; gap: 10px; font-weight: 500; }
 .r4-letter footer.r4-chips { padding-left: 0; }
 .r4a.is-morning .r4-hint { display: none; }
+
+/* Ember listening: a smaller ember and a calmer quote, so the screen breathes */
+.r4a.is-listening .r4a-center .r4-heard, .r4a.is-changing .r4a-center .r4-say { font-size: 64px; line-height: 1.12; max-width: 1040px; }
+.r4a.is-listening .r4a-center { gap: 20px; }
+.r4c-clip { display: none; }

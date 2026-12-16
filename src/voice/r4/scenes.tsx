@@ -121,10 +121,10 @@ export const SCENES: Record<R4Screen, Scene> = {
     status: "Done", tone: "done", right: NOW, say: "Sent, delivered and filed.", more: "Each step below says who confirmed it. Email can’t tell me if Sam has opened it, so I’ll tell you when he replies.", short: "Each step shows who confirmed it.",
     obj: { kind: "journey", steps: [
       { label: "Approved", sub: "By you, 9:41", state: "done" },
-      { label: "Sent", sub: "Your mail service confirmed", state: "done" },
-      { label: "Delivered", sub: "Sam’s mail service accepted it", state: "done" },
-      { label: "Filed", sub: "Copy in Correspondence, checked", state: "done" },
-      { label: "Opened", sub: "Email doesn’t report this", state: "unknown" },
+      { label: "Sent", sub: "Your mail service", state: "done" },
+      { label: "Delivered", sub: "Sam’s mail service", state: "done" },
+      { label: "Filed", sub: "In Correspondence", state: "done" },
+      { label: "Opened", sub: "Email can’t tell", state: "unknown" },
     ] }, hint: "I’ll tell you when Sam replies.", rail: 4,
   },
   failed: {
@@ -140,8 +140,8 @@ export const SCENES: Record<R4Screen, Scene> = {
     status: "Sent, but not filed", tone: "fail", right: NOW, say: "Sam got it. Filing didn’t work.", more: "Your reply was sent and delivered. I couldn’t save a copy to 01 Executive Office / Correspondence, because that folder is now read-only. Nothing else is affected. I’ll try once more at 9:46 and tell you either way.",
     obj: { kind: "journey", steps: [
       { label: "Approved", sub: "By you, 9:41", state: "done" },
-      { label: "Sent", sub: "Your mail service confirmed", state: "done" },
-      { label: "Delivered", sub: "Sam’s mail service accepted it", state: "done" },
+      { label: "Sent", sub: "Your mail service", state: "done" },
+      { label: "Delivered", sub: "Sam’s mail service", state: "done" },
       { label: "Filed", sub: "Folder is read-only", state: "fail" },
     ] }, cmds: [{ word: "File it in Inbox archive", spoken: true, primary: true }, { word: "Leave it" }], hint: "Or say it your own way.", rail: 4, railFail: true,
   },
@@ -172,7 +172,7 @@ export const SCENES: Record<R4Screen, Scene> = {
     status: "Sent · delivery not confirmed", tone: "work", right: NOW, say: "It’s sent. Delivery isn’t confirmed yet.", more: "Sam’s mail service hasn’t answered for two minutes. That usually clears on its own. I won’t call it delivered until it says so.",
     obj: { kind: "journey", steps: [
       { label: "Approved", sub: "By you, 9:41", state: "done" },
-      { label: "Sent", sub: "Your mail service confirmed", state: "done" },
+      { label: "Sent", sub: "Your mail service", state: "done" },
       { label: "Delivered", sub: "No answer yet · still checking", state: "unknown" },
       { label: "Filed", sub: "After delivery", state: "next" },
     ] }, cmds: [{ word: "Tell me when you know", spoken: true, primary: true }, { word: "Send a link instead" }], hint: "Nothing is sent twice unless you say so.", rail: 3,
