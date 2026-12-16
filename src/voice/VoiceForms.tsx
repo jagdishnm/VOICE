@@ -82,6 +82,27 @@ export function ContourHalo({ size = 260, rings = 14, calm, phase }: { size?: nu
   );
 }
 
+/* Tide listening: each spoken phrase is a soft petal per tint. Blue is the widest and sits behind,
+   amber is offset to the right, rose is the smallest and leans left, so overlaps read as layered light. */
+const TIDE_BANDS: [number, number, number][] = [[0.03, 0.25, 1], [0.29, 0.54, 0.8], [0.59, 0.72, 0.55]];
+const TIDE_LAYERS = [
+  { k: 1, shift: 0, w: 1.12, skew: 0.92 },
+  { k: 0.78, shift: 0.1, w: 0.96, skew: 1.1 },
+  { k: 0.56, shift: -0.08, w: 0.8, skew: 1 },
+];
+function tidePetal(t: number, i: number) {
+  const L = TIDE_LAYERS[i] ?? TIDE_LAYERS[0];
+  let v = 0;
+  for (const [a, z, amp] of TIDE_BANDS) {
+    const span = z - a;
+    const c = (a + z) / 2 + L.shift * span;
+    const half = (span / 2) * L.w;
+    const u = (t - (c - half)) / (2 * half);
+    if (u > 0 && u < 1) v = Math.max(v, amp * L.k * Math.pow(Math.sin(Math.PI * Math.pow(u, L.skew)), 1.6));
+  }
+  return v;
+}
+
 /** Daylight · Tide. listen: three tints swell. think: they braid across each other. done: they settle into one calm band.
     Each tint is densest on the waterline and thins toward its edge, with a hairline rim, so overlaps read as clean colour. */
 export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d6", "#f0a24a", "#e2668c"] }: { width?: number; height?: number; calm?: boolean; phase?: Phase; colors?: string[] }) {
@@ -97,7 +118,7 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
       const t = x / width;
       let up: number;
       let off = 0;
-      if (ph === "listen") up = Math.pow(envelope(clamp(t + (i - 1) * 0.012)), 0.6) * height * 0.42 * k * (0.62 + 0.38 * Math.sin(t * 14 + i * 1.9));
+      if (ph === "listen") up = tidePetal(t, i) * height * 0.44;
       else if (ph === "think") {
         up = height * 0.1 * Math.sin(Math.PI * t);
         off = height * 0.22 * Math.sin(t * 9 + (i * 2 * Math.PI) / 3) * Math.sin(Math.PI * t);
@@ -109,7 +130,7 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
     return top + bot + "Z";
   };
   const cols = ph === "done" ? [colors[0]] : colors;
-  const core = ph === "done" ? 0.62 : 0.46;
+  const core = ph === "done" ? 0.62 : 0.5;
   return (
     <svg className={`vf vf-tide is-${ph}`} viewBox={`0 0 ${width} ${height}`} width={width} height={height} aria-hidden="true">
       <defs>
@@ -122,8 +143,8 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
         ))}
         <linearGradient id={`${uid}ax`} x1="0" y1="0" x2={width} y2="0" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="currentColor" stopOpacity={0} />
-          <stop offset="0.12" stopColor="currentColor" stopOpacity={0.4} />
-          <stop offset="0.88" stopColor="currentColor" stopOpacity={0.4} />
+          <stop offset="0.12" stopColor="currentColor" stopOpacity={0.22} />
+          <stop offset="0.88" stopColor="currentColor" stopOpacity={0.22} />
           <stop offset="1" stopColor="currentColor" stopOpacity={0} />
         </linearGradient>
       </defs>
