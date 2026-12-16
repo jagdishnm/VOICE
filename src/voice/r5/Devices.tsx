@@ -86,7 +86,7 @@ function ThemedApproval({ voice }: { voice: Voice }) {
       <div className="dv-va-presence" aria-hidden="true">
         {voice === "sig" ? <SignMark /> : voice === "day" ? <Tide width={300} height={130} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={120} rings={11} phase="rest" />}
       </div>
-      <div className="dv-va-act"><span className="dv-va-act-say"><i aria-hidden="true" />say</span><b>“send it”</b><span className="dv-va-act-alt">or “change”</span></div>
+      <div className="dv-va-act"><span className="dv-va-act-say"><i aria-hidden="true" />say</span><b>“send it”</b><span className="dv-va-act-alt">or “change” · “cancel”</span></div>
     </div>
   );
 }

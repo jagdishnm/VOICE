@@ -845,3 +845,4 @@
 .dv-va.is-done .dv-va-alt { font-size: 15px !important; }
 .dv-va.is-day .dv-va-heard span, .dv-va.is-sig .dv-va-heard span, .dv-va.is-emb .dv-va-heard span { opacity: 0.5 !important; }
 .dv-wv-sub { display: none !important; }
+.dv-va .dv-va-facts li.is-unknown { display: flex !important; opacity: 0.5 !important; }
