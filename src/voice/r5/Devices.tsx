@@ -34,70 +34,19 @@ function SignMark({ className }: { className?: string }) {
 /** The approval exactly as each direction draws it on the ceiling, set inside an iOS app frame. */
 const TURN_TIDE = ["#3f97d6", "#4fc0b8", "#f0a24a", "#e2668c"];
 function ThemedApproval({ voice }: { voice: Voice }) {
-  const sig = voice === "sig";
   return (
-    <div className={`dv-ta is-${voice}`}>
-      <header className="dv-ta-head">
-        <span className="dv-ta-turn"><i aria-hidden="true" />Your turn</span>
-        <h2>Reply to Sam</h2>
-      </header>
-      <article className="dv-ta-letter">
-        {sig ? (
-          <header className="dv-ta-folio">
-            <b>Ready for your yes</b>
-            <span>Version 1</span>
-          </header>
-        ) : (
-          <header className="dv-ta-to">
-            <span className="dv-ta-av">{SAM.initials}</span>
-            <span className="dv-ta-who"><small>To</small><b>{SAM.name}</b></span>
-            <span className="dv-ta-badge">Waiting for your yes</span>
-          </header>
-        )}
-        {sig ? <p className="dv-ta-sigto">To <b>{SAM.name}</b> · by email</p> : null}
-        <div className="dv-ta-body">
-          <p>{SAM.greeting}</p>
-          <p>{SAM.body}</p>
-          <p>{SAM.attachLine}</p>
-          <p>{SAM.signoff}</p>
-        </div>
-        <footer className="dv-ta-meta">
-          <span><svg width="12" height="15" viewBox="0 0 12 15" aria-hidden="true"><path d="M1.5 1h6l3 3v9.5a.5.5 0 0 1-.5.5h-8.5a.5.5 0 0 1-.5-.5v-12a.5.5 0 0 1 .5-.5zM7.5 1v3h3" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" /></svg>Signed letter, PDF</span>
-          <span>Files to Correspondence</span>
-        </footer>
-      </article>
-      <div className="dv-ta-cmds">
-        <span className="dv-ta-say">Say</span>
-        <span className="is-yes">“Send it”</span>
-        <span>“Change”</span>
-        <span>“Cancel”</span>
+    <div className={`dv-va is-${voice}`}>
+      <p className="dv-va-who">VOICE</p>
+      <h2 className="dv-va-say">Your reply to Sam is ready.</h2>
+      <blockquote className="dv-va-letter">
+        “Tuesday works. Let’s meet at 10 in my office. I’ve attached the signed letter.”
+      </blockquote>
+      <p className="dv-va-meta">To Sam Whitfield · files to Correspondence</p>
+      <div className="dv-va-presence" aria-hidden="true">
+        {voice === "sig" ? <SignMark /> : voice === "day" ? <Tide width={300} height={130} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={120} rings={11} phase="rest" />}
       </div>
-      {sig ? (
-        <div className="dv-ov dv-ov-sig" aria-label="Signature overlay: your yes signs it">
-          <div className="dv-ov-listen" role="status">
-            <Thread state="listen" />
-            <span><i aria-hidden="true" />Listening for your yes</span>
-          </div>
-          <div className="dv-ov-sigline">
-            <span className="dv-ov-x" aria-hidden="true">×</span>
-            <SignMark />
-            <span className="dv-ov-meta">Brent<br />v1 · 9:41</span>
-          </div>
-          <span className="dv-ov-sigcap">Your yes signs it.</span>
-        </div>
-      ) : voice === "day" ? (
-        <div className="dv-ov dv-ov-dawn" aria-label="Daylight overlay">
-          <span className="dv-ov-bloom" aria-hidden="true" />
-          <Tide width={300} height={130} phase="listen" colors={TURN_TIDE} />
-          <span className="dv-ov-cap">Listening · say “send it”</span>
-        </div>
-      ) : (
-        <div className="dv-ov dv-ov-island" aria-label="Ember live activity">
-          <span className="dv-ov-ember"><ContourHalo size={30} rings={7} phase="rest" /></span>
-          <span className="dv-ov-txt"><b>VOICE</b><small>Waiting for your yes</small></span>
-          <span className="dv-ov-dot" aria-hidden="true" />
-        </div>
-      )}
+      <p className="dv-va-prompt">Say <b>“send it”</b></p>
+      <p className="dv-va-alt">or “change”, “cancel”</p>
     </div>
   );
 }

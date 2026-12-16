@@ -569,3 +569,32 @@
 .dv-wlisten { background: none !important; box-shadow: none !important; border: 0 !important; justify-content: center; font-size: 22px !important; font-weight: 700; color: var(--signal) !important; }
 .dv-wsiri small { display: none !important; }
 .dv-wsay { margin-bottom: 4px !important; }
+
+/* =====================================================================================
+   Voice-only approval, stripped to essentials: what VOICE says, the words it will send,
+   its presence, and the one thing to say.
+   ===================================================================================== */
+.dv-va { height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 96px 30px 54px; font-family: var(--app); }
+.dv-va-who { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: var(--signal); }
+.dv-va-say { margin: 12px 0 0; font-size: 34px; line-height: 1.12; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+.dv-va-letter { margin: 28px 0 0; font-size: 21px; line-height: 1.42; text-wrap: pretty; }
+.dv-va-meta { margin: 14px 0 0; font-size: 14px; }
+.dv-va-presence { margin-top: auto; height: 130px; display: grid; place-items: center; width: 100%; }
+.dv-va-presence .dv-signmark { width: 230px; height: 64px; }
+.dv-va-presence svg.vf-tide { width: 300px; height: 130px; }
+.dv-va-prompt { margin: 10px 0 0; font-size: 24px; font-weight: 500; }
+.dv-va-prompt b { font-weight: 700; color: var(--signal); }
+.dv-va-alt { margin: 6px 0 0; font-size: 15px; }
+.dv-va.is-sig { background: #0e0e0d; color: #f2eee6; --signal: #ff5c39; }
+.dv-va.is-sig .dv-va-letter { color: rgba(242,238,230,0.78); }
+.dv-va.is-sig .dv-va-meta, .dv-va.is-sig .dv-va-alt { color: rgba(242,238,230,0.5); }
+.dv-va.is-day { background: radial-gradient(120% 60% at 50% 100%, rgba(226,102,140,0.16), rgba(246,241,234,0) 60%), #f6f1ea; color: #14161b; --signal: #c0266d; }
+.dv-va.is-day .dv-va-letter { color: #464b55; }
+.dv-va.is-day .dv-va-meta, .dv-va.is-day .dv-va-alt { color: #8a8e96; }
+.dv-va.is-emb { background: radial-gradient(90% 50% at 50% 82%, rgba(255,140,60,0.18), rgba(12,8,6,0) 70%), #0c0806; color: #f7eee6; --signal: #ff9f45; }
+.dv-va.is-emb .dv-va-presence { color: #ff9f45; }
+.dv-va.is-emb .dv-va-letter { color: #d9c7b6; }
+.dv-va.is-emb .dv-va-meta, .dv-va.is-emb .dv-va-alt { color: #9c8a7a; }
+/* Watch, simplified */
+.dv-wplat ~ .dv-wmeta { display: none; }
+.dv-screen .dv-va-say { font-size: 38px !important; } .dv-screen .dv-va-letter { font-size: 22px !important; } .dv-screen .dv-va-meta { margin-top: 18px !important; font-size: 15px !important; } .dv-screen .dv-va-prompt { font-size: 26px !important; } .dv-screen .dv-va-alt { font-size: 16px !important; }
