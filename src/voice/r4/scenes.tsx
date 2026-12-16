@@ -53,7 +53,7 @@ const STOP = "Say “stop” to interrupt";
 const NOW = "Tue, Dec 15 · 9:41 am MST";
 
 export const SCENES: Record<R4Screen, Scene> = {
-  rest: { status: "Nothing needs you", tone: "idle", right: NOW, say: "Nothing needs you.", more: "Say “VOICE” when you want me.", obj: { kind: "none" }, rail: -1 },
+  rest: { status: "Ready", tone: "idle", right: NOW, say: "Nothing needs you.", more: "Say “VOICE” when you want me.", obj: { kind: "none" }, rail: -1 },
   clarify: {
     status: "Checking one word", tone: "listen", right: STOP, say: "I heard “Thursday”. Did you mean Tuesday?", more: "Sam asked about Tuesday, December 22, so I’m checking before I write anything.",
     obj: { kind: "clarify", before: "Reply to Sam. ", unsure: "Thursday", after: " works. Send him the signed letter." },
@@ -162,7 +162,7 @@ export const SCENES: Record<R4Screen, Scene> = {
   },
   payment: {
     status: "Your turn, payment", tone: "turn", right: "Wed, Dec 16 · 9:52 am MST", say: "Pay $2,400 to Kestrel?", more: "Invoice 2291, from your business checking account ending 4410, to the same bank details as the last three payments.",
-    obj: { kind: "keys" }, cmds: [{ word: "Pay it", spoken: true, primary: true }, { word: "Not now" }, { word: "Cancel" }], hint: "Nothing is paid until all three are done.", rail: 2,
+    obj: { kind: "keys" }, cmds: [{ word: "Pay it", spoken: true, primary: true }, { word: "Not now" }, { word: "Cancel" }], hint: "“Not now” keeps it for later. “Cancel” drops it.", rail: 2,
   },
   away: {
     status: "Your turn, on your phone", tone: "turn", right: NOW, say: "Away from your desk? I’ll ask on your phone or your watch.", more: "The same reply, the same yes. Nothing is sent until you approve it there.",

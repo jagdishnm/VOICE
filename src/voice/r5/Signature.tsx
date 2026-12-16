@@ -45,7 +45,7 @@ const LINE: Record<R4Screen, LineSpec> = {
   listening: { kind: "thread", state: "listen", label: "Your voice" },
   working: { kind: "thread", state: "think", label: "Three sources, one reply" },
   readback: { kind: "progress", at: 2, of: 4, label: "Line 2 of 4" },
-  yourTurn: { kind: "sign", style: "turn", label: "Waiting for your yes. Your yes signs it." },
+  yourTurn: { kind: "sign", style: "turn", label: "Your yes signs it." },
   changing: { kind: "thread", state: "think", label: "Only the time changes" },
   changed: { kind: "sign", style: "turn", label: "Version 2 needs a new yes" },
   notAYes: { kind: "sign", style: "draft", label: "Unsigned. Kept as a draft" },
@@ -288,24 +288,24 @@ function R5Keys() {
         <i className="r4-mark is-heard" aria-hidden="true" />
         <div>
           <b>1 · Recognised · not proof</b>
-          <span>It sounded like Brent. A voice can be replayed or overheard, so this alone never pays.</span>
+          <span>A voice can be copied, so this alone never pays.</span>
         </div>
       </div>
       <div className="r4-key is-done">
         <i className="r4-mark is-done" aria-hidden="true">{tick}</i>
         <div>
           <b>2 · It’s you · checked by your device</b>
-          <span>Face ID on the iPhone on its stand, just by looking at it, or your Watch unlocked on your wrist. No tapping needed.</span>
+          <span>Face ID on the stand, or your unlocked Watch. No tapping.</span>
         </div>
       </div>
       <div className="r4-key is-now">
         <i className="r4-mark is-now" aria-hidden="true" />
         <div>
           <b>3 · Your yes for this exact payment</b>
-          <span>Say “pay it” for $2,400 to Kestrel, invoice 2291. Change any detail and I ask again.</span>
+          <span>Say “pay it”. Change any detail and I ask again.</span>
         </div>
       </div>
-      <p className="r5-auth-fallback">If neither device can check it’s you, nothing is paid. I keep it for later, or you can approve it later from your iPhone.</p>
+      <p className="r5-auth-fallback">If neither device can check it’s you, nothing is paid.</p>
     </div>
   );
 }
@@ -430,9 +430,9 @@ function R5Access() {
 /* ---------- Approval Folio: approving feels like signing correspondence ---------- */
 type FolioMode = "plain" | "reading" | "changed" | "draft" | "paused";
 const FOLIO: Record<FolioMode, { k: string; v: string; end: string }> = {
-  plain: { k: "Ready for your yes", v: "Version 1 · your yes covers this version only", end: "Ready to send. Say “Send it”, “Change” or “Cancel”. Say “read the attachment” to hear it first." },
+  plain: { k: "Ready for your yes", v: "Version 1 · your yes covers this version only", end: "Say “read the attachment” to hear it first." },
   reading: { k: "Being read to you", v: "Version 1", end: "Say “stop” to change anything." },
-  changed: { k: "Ready for your yes", v: "Version 2 · replaces version 1", end: "Ready to send. Say “Send it”, “Change” or “Cancel”. Say “read the attachment” to hear it first." },
+  changed: { k: "Ready for your yes", v: "Version 2 · replaces version 1", end: "Say “read the attachment” to hear it first." },
   draft: { k: "Kept as a draft · not sent", v: "Version 2", end: "Nothing was sent. Say “Send it” when you’re ready." },
   paused: { k: "Paused · waiting for Brent", v: "Version 2", end: "Only Brent can resume. Say “Send it”, “Change” or “Cancel”." },
 };
@@ -614,7 +614,7 @@ function Edition() {
 }
 
 const OVERRIDE: Partial<Record<R4Screen, Partial<Scene>>> = {
-  payment: { more: "Invoice 2291, from your business checking account ending 4410, to the same bank details as the last three payments.", hint: "Nothing is paid until all three are done. Anyone can pause." },
+  payment: { more: "Invoice 2291, from your business checking account ending 4410, to the same bank details as the last three payments.", hint: "“Not now” keeps it for later. “Cancel” drops it." },
 };
 
 /* ---------- The look ---------- */
