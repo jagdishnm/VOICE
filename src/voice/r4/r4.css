@@ -328,7 +328,7 @@
 .r4c .vf-tide { max-width: 100%; height: auto; }
 .vf-halo .f-tick, .vf-dial .f-check { fill: none; stroke: var(--bg, #120c08); stroke-width: 4px; stroke-linecap: round; stroke-linejoin: round; }
 .vf-horizon .f-arrived { fill: currentColor; }
-.vf-tide.is-think path:not(.f-axis), .vf-tide.is-done path:not(.f-axis) { mix-blend-mode: multiply; }
+.vf-tide .f-tints { isolation: isolate; }
 .r4a-ember { width: 120px !important; height: 120px !important; margin-bottom: 14px; }
 
 /* Archive house rules: sentence case, no tracked labels. */

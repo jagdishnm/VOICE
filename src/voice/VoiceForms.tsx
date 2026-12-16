@@ -1,3 +1,4 @@
+import { useId } from "react";
 /* ---------------------------------------------------------------------------------------------
    VOICE forms. Each design variation has its own object that carries the whole act,
    not just listening: listen → think → done, so the same object visibly turns a thought into
@@ -81,15 +82,18 @@ export function ContourHalo({ size = 260, rings = 14, calm, phase }: { size?: nu
   );
 }
 
-/** Daylight · Tide. listen: three tints swell. think: they braid across each other. done: they settle into one calm band. */
+/** Daylight · Tide. listen: three tints swell. think: they braid across each other. done: they settle into one calm band.
+    Each tint is densest on the waterline and thins toward its edge, with a hairline rim, so overlaps read as clean colour. */
 export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d6", "#f0a24a", "#e2668c"] }: { width?: number; height?: number; calm?: boolean; phase?: Phase; colors?: string[] }) {
   const ph: Phase = phase ?? (calm ? "rest" : "listen");
+  const uid = useId().replace(/:/g, "");
   const mid = height / 2;
+  const step = Math.max(2, Math.round(width / 190));
   const layer = (i: number) => {
     const k = 1 - i * 0.22;
     let top = `M0 ${mid}`;
     let bot = "";
-    for (let x = 0; x <= width; x += 8) {
+    for (let x = 0; x <= width; x += step) {
       const t = x / width;
       let up: number;
       let off = 0;
@@ -105,12 +109,30 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
     return top + bot + "Z";
   };
   const cols = ph === "done" ? [colors[0]] : colors;
+  const core = ph === "done" ? 0.62 : 0.46;
   return (
     <svg className={`vf vf-tide is-${ph}`} viewBox={`0 0 ${width} ${height}`} width={width} height={height} aria-hidden="true">
-      {cols.map((col, i) => (
-        <path key={i} d={layer(i)} fill={col} style={{ opacity: ph === "done" ? 0.55 : 0.38 }} />
-      ))}
-      <path d={`M0 ${mid} H${width}`} className="f-axis" />
+      <defs>
+        {cols.map((col, i) => (
+          <linearGradient key={i} id={`${uid}t${i}`} x1="0" y1="0" x2="0" y2={height} gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor={col} stopOpacity={0.2} />
+            <stop offset="0.5" stopColor={col} stopOpacity={core} />
+            <stop offset="1" stopColor={col} stopOpacity={0.2} />
+          </linearGradient>
+        ))}
+        <linearGradient id={`${uid}ax`} x1="0" y1="0" x2={width} y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="currentColor" stopOpacity={0} />
+          <stop offset="0.12" stopColor="currentColor" stopOpacity={0.4} />
+          <stop offset="0.88" stopColor="currentColor" stopOpacity={0.4} />
+          <stop offset="1" stopColor="currentColor" stopOpacity={0} />
+        </linearGradient>
+      </defs>
+      <g className="f-tints">
+        {cols.map((col, i) => (
+          <path key={i} d={layer(i)} fill={`url(#${uid}t${i})`} stroke={col} strokeOpacity={0.7} strokeWidth={width > 300 ? 1 : 0.6} strokeLinejoin="round" />
+        ))}
+      </g>
+      <path d={`M0 ${mid} H${width}`} className="f-axis" style={{ stroke: `url(#${uid}ax)`, opacity: 1 }} />
     </svg>
   );
 }
