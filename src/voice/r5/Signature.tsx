@@ -776,7 +776,7 @@ export function Signature({ screen, look = "signature", onCommand, count }: Sign
         </span>
       ) : null}
       <div className="r5-caption">
-        <b>VOICE</b>
+        <b>{s.cmds?.length ? <><i className="r5-mic" aria-hidden="true" />VOICE · listening for your answer</> : "VOICE"}</b>
         <span>{caption}</span>
       </div>
       <Commands cmds={s.cmds} onCommand={onCommand} />

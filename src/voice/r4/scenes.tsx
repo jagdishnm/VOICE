@@ -184,24 +184,22 @@ export function Orb({ size = "m" }: { size?: "s" | "m" | "l" }) {
 /** onCommand (prototypes only) turns spoken commands into buttons that simulate Brent saying them. */
 export function Commands({ cmds, hint, onCommand }: { cmds?: Cmd[]; hint?: string; onCommand?: (word: string) => void }) {
   if (!cmds?.length) return null;
+  // Every command can be spoken, so one "Say" signifies the whole group and every word is quoted.
+  // The pills stay pressable for a carer or a touch fallback, but nothing reads as touch-only.
   return (
-    <div className="r4-cmds">
-      {cmds.map((c) =>
-        onCommand ? (
-          <button key={c.word} type="button" onClick={() => onCommand(c.word)} className={`r4-cmd${c.spoken ? " is-spoken" : ""}${c.primary ? " is-primary" : ""}`}>
-            {c.spoken ? <small>Say</small> : null}
-            {c.spoken ? `“${c.word}”` : c.word}
-          </button>
-        ) : c.spoken ? (
-          <span key={c.word} className={c.primary ? "r4-cmd is-spoken is-primary" : "r4-cmd is-spoken"} aria-label={`Say “${c.word.toLowerCase()}”`}>
-            <small>Say</small>“{c.word}”
-          </span>
-        ) : (
-          <button key={c.word} type="button" className={c.primary ? "r4-cmd is-primary" : "r4-cmd"}>
-            {c.word}
-          </button>
-        ),
-      )}
+    <div className="r4-cmds" role="group" aria-label="What you can say">
+      <span className="r4-cmds-say" aria-hidden="true">Say</span>
+      {cmds.map((c) => (
+        <button
+          key={c.word}
+          type="button"
+          onClick={onCommand ? () => onCommand(c.word) : undefined}
+          aria-label={`Say “${c.word.toLowerCase()}”`}
+          className={`r4-cmd is-spoken${c.primary ? " is-primary" : ""}`}
+        >
+          “{c.word}”
+        </button>
+      ))}
       {hint ? <p className="r4-hint">{hint}</p> : null}
     </div>
   );

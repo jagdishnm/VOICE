@@ -784,3 +784,15 @@
 .r4-dec em { font-style: normal; font-size: 17px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 /* Jobs pass: say "your yes" once. In Console the rail already lights it, so the sheet's badge goes. */
 .r5c.tone-turn .r5-sheet .r4-badge { display: none; }
+
+/* Norman pass: one signifier for speech, and the microphone's mode always visible. */
+.r4-cmds { align-items: center; }
+.r4-cmds-say { font-size: 18px; font-weight: 600; color: var(--muted); margin-right: 4px; }
+.r5-caption b { display: inline-flex; align-items: center; gap: 8px; }
+.r5-mic { width: 9px; height: 9px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 22%, transparent); }
+@media (prefers-reduced-motion: no-preference) { .r5-mic { animation: r5-mic 2.4s var(--ease-io, ease-in-out) infinite; } }
+@keyframes r5-mic { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--signal) 8%, transparent); } }
+.r5:not(.tone-turn) .r5-mic { background: var(--text); box-shadow: 0 0 0 4px color-mix(in srgb, var(--text) 16%, transparent); }
+/* Vermilion is only "your yes": Signature's mic dot is bone; Console's is its one live blue. */
+.r5:not(.r5c) .r5-mic { background: var(--text); box-shadow: 0 0 0 4px color-mix(in srgb, var(--text) 16%, transparent); }
+.r5c .r5-mic { background: var(--signal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 18%, transparent); }
