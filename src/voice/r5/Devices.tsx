@@ -44,24 +44,29 @@ function ThemedApproval({ voice }: { voice: Voice }) {
         <button type="button">“Change”</button>
         <button type="button">“Cancel”</button>
       </div>
-      <div className="dv-ta-voice is-dock">
-        {sig ? (
-          <>
+      {sig ? (
+        <div className="dv-ov dv-ov-sign" aria-label="Signature overlay">
+          <span className="dv-ov-grab" aria-hidden="true" />
+          <span className="dv-ov-label">Sign by voice</span>
+          <div className="dv-ov-line">
+            <span className="dv-ov-x" aria-hidden="true">✕</span>
             <Thread state="sign" />
-            <span className="dv-ta-cap">Your yes signs it.</span>
-          </>
-        ) : voice === "day" ? (
-          <>
-            <Tide width={300} height={46} phase="listen" colors={TURN_TIDE} />
-            <span className="dv-ta-cap">Nothing is sent until you say yes.</span>
-          </>
-        ) : (
-          <>
-            <ContourHalo size={56} rings={9} phase="rest" />
-            <span className="dv-ta-cap">Only your voice can say yes.</span>
-          </>
-        )}
-      </div>
+          </div>
+          <span className="dv-ov-hint">Say “send it” · your yes signs version 1</span>
+        </div>
+      ) : voice === "day" ? (
+        <div className="dv-ov dv-ov-dawn" aria-label="Daylight overlay">
+          <span className="dv-ov-bloom" aria-hidden="true" />
+          <Tide width={300} height={46} phase="listen" colors={TURN_TIDE} />
+          <span className="dv-ov-cap">Listening · say “send it”</span>
+        </div>
+      ) : (
+        <div className="dv-ov dv-ov-island" aria-label="Ember live activity">
+          <span className="dv-ov-ember"><ContourHalo size={30} rings={7} phase="rest" /></span>
+          <span className="dv-ov-txt"><b>VOICE</b><small>Waiting for your yes</small></span>
+          <span className="dv-ov-dot" aria-hidden="true" />
+        </div>
+      )}
     </div>
   );
 }

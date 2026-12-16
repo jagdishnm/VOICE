@@ -394,3 +394,45 @@
 .vcr-acc-emb .dv-wscreen:has(.dv-wsiri)::before { box-shadow: inset 0 0 0 2px rgba(255, 159, 69, 0.7), inset 0 0 18px rgba(255, 140, 60, 0.35); }
 .dv-wsiri { margin-top: 10px; padding: 6px 12px; border-radius: 999px; background: rgba(44, 44, 46, 0.86); align-self: center; }
 .dv-ta::before { border-radius: 58px; }
+
+/* =====================================================================================
+   Overlays, one idea per direction (replaces the generic rim + pill)
+   ===================================================================================== */
+.dv-ta::before { display: none; }
+.dv-ta { padding-bottom: 42px; }
+.dv-ta.is-sig { padding-bottom: 200px; }
+.dv-ta.is-day { padding-bottom: 150px; }
+.dv-ov { position: absolute; z-index: 5; pointer-events: none; }
+/* Signature: a bone signing slip rises from the bottom, the thread signs on its line */
+.dv-ov-sign { left: 0; right: 0; bottom: 0; padding: 10px 24px 46px; border-radius: 28px 28px 58px 58px; background: #f2eee6; color: #161512; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.5); }
+.dv-ov-grab { align-self: center; width: 40px; height: 5px; border-radius: 3px; background: rgba(22, 21, 18, 0.22); margin-bottom: 6px; }
+.dv-ov-label { font-size: 14px; font-weight: 700; color: #b8361a; }
+.dv-ov-line { position: relative; display: flex; align-items: flex-end; gap: 10px; height: 56px; border-bottom: 1.5px solid rgba(22, 21, 18, 0.35); }
+.dv-ov-x { font-size: 18px; color: rgba(22, 21, 18, 0.5); padding-bottom: 6px; }
+.dv-ov-line .r5-thread { flex: 1; height: 56px; color: #161512; --signal: #ff5c39; }
+.dv-ov-line .r5-thread svg { height: 56px; }
+.dv-ov-hint { font-size: 14px; color: #5d5951; }
+/* Daylight: dawn light rises from the bottom edge, the words float in it */
+.dv-ov-dawn { left: 0; right: 0; bottom: 0; height: 230px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; padding-bottom: 52px; }
+.dv-ov-bloom { position: absolute; inset: 0; z-index: -1; background: radial-gradient(120% 90% at 50% 120%, rgba(240, 162, 74, 0.55) 0%, rgba(226, 102, 140, 0.45) 30%, rgba(79, 192, 184, 0.28) 55%, rgba(246, 241, 234, 0) 78%); filter: blur(6px); }
+.dv-ov-dawn > svg.vf-tide { width: 260px; height: 46px; }
+.dv-ov-cap { font-size: 16px; font-weight: 600; color: #14161b; }
+/* Ember: VOICE lives in the Dynamic Island, a glowing live activity */
+.dv-ov-island { top: 9px; left: 50%; transform: translateX(-50%); width: 330px; height: 52px; border-radius: 28px; background: #000; display: flex; align-items: center; gap: 10px; padding: 0 14px 0 10px; box-shadow: 0 0 0 1px rgba(255, 159, 69, 0.25), 0 10px 40px rgba(255, 140, 60, 0.35); }
+.dv-ov-ember { width: 34px; height: 34px; display: grid; place-items: center; color: #ff9f45; }
+.dv-ov-txt { flex: 1; display: flex; flex-direction: column; line-height: 1.15; color: #f7eee6; }
+.dv-ov-txt b { font-size: 14px; font-weight: 700; }
+.dv-ov-txt small { font-size: 12px; color: #c9b6a5; }
+.dv-ov-dot { width: 10px; height: 10px; border-radius: 50%; background: #ff9f45; box-shadow: 0 0 10px #ff9f45; }
+.dv-ta.is-emb { padding-top: 84px; }
+.dv-ta.is-emb ~ .dv-island, .dv-screen:has(.dv-ov-island) .dv-island { display: none; }
+.dv-screen:has(.dv-ov-island) .dv-status { opacity: 0; }
+
+/* Watch counterparts */
+.dv-wscreen:has(.dv-wsiri)::before { display: none; }
+.dv-wsiri { background: none; padding: 0; }
+.vcr-acc-sig .dv-wsiri { width: 100%; justify-content: flex-start; border-bottom: 1px solid rgba(242, 238, 230, 0.3); padding-bottom: 2px; }
+.vcr-acc-sig .dv-wsiri .dv-vo.is-watch { width: 70px; }
+.vcr-acc-day .dv-wscreen:has(.dv-wsiri) { background: radial-gradient(120% 60% at 50% 115%, rgba(240, 162, 74, 0.45), rgba(226, 102, 140, 0.35) 35%, #000 70%); }
+.vcr-acc-emb .dv-wscreen:has(.dv-wsiri) { box-shadow: inset 0 18px 30px -18px rgba(255, 140, 60, 0.55); }
+.dv-ov-label { font-size: 16px; } .dv-ov-hint { font-size: 15px; }
