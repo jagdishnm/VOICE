@@ -45,14 +45,19 @@ function ThemedApproval({ voice }: { voice: Voice }) {
         <button type="button">“Cancel”</button>
       </div>
       {sig ? (
-        <div className="dv-ov dv-ov-sign" aria-label="Signature overlay">
-          <span className="dv-ov-grab" aria-hidden="true" />
-          <span className="dv-ov-label">Sign by voice</span>
-          <div className="dv-ov-line">
-            <span className="dv-ov-x" aria-hidden="true">✕</span>
-            <Thread state="sign" />
-          </div>
-          <span className="dv-ov-hint">Say “send it” · your yes signs version 1</span>
+        <div className="dv-ov dv-ov-thread" aria-label="Signature overlay: the thread signs the screen">
+          <svg viewBox="0 0 402 874" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="dvThreadFade" x1="0" y1="0" x2="0" y2="874" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor="#ff5c39" stopOpacity="0.15" />
+                <stop offset="0.45" stopColor="#ff5c39" stopOpacity="0.7" />
+                <stop offset="1" stopColor="#ff5c39" stopOpacity="1" />
+              </linearGradient>
+            </defs>
+            <path className="t-edge" d="M 136 7 H 62 A 55 55 0 0 0 7 62 V 786 A 62 62 0 0 0 54 848 C 92 862, 112 812, 152 812 C 196 812, 218 822, 250 818 C 270 815, 280 798, 270 791 C 259 784, 247 800, 257 814 L 272 826 L 310 778" />
+            <path className="t-edge is-left" d="M 266 7 H 340 A 55 55 0 0 1 395 62 V 760" />
+          </svg>
+          <span className="dv-ov-thread-cap">Your yes signs it.</span>
         </div>
       ) : voice === "day" ? (
         <div className="dv-ov dv-ov-dawn" aria-label="Daylight overlay">
@@ -269,6 +274,11 @@ export function R5Watch({ screen, scale = 1, look = "signature", voice }: { scre
               <button type="button" className="dv-wyes">
                 Send it
               </button>
+              {voice === "sig" ? (
+                <svg className="dv-wthread" viewBox="0 0 232 272" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M 70 4 H 60 A 56 56 0 0 0 4 60 V 214 A 56 56 0 0 0 40 266 C 60 270, 70 252, 92 252 C 116 252, 126 258, 142 255 C 152 253, 156 244, 151 240 C 145 236, 139 245, 145 253 L 153 259 L 172 234" />
+                </svg>
+              ) : null}
               {voice ? (
                 <div className="dv-wsiri">
                   <VoiceObject voice={voice} size="watch" />
