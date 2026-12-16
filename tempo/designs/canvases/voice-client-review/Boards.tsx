@@ -477,49 +477,49 @@ export function Journey({ className, style }: P) {
 /* ---------- 6 · iPhone and Apple Watch approval, per direction ---------- */
 function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "auto"; n: string; finish?: string }) {
   return (
-    <Board {...p} className={`${finish ?? ""} ${className ?? ""}`} wide="is-wide" n={n} title="The same approval on iPhone and Apple Watch." lede="Native adaptations for when Brent is away from the ceiling: the phone carries the whole letter, the Watch carries one decision. Nothing sends without his yes, and every action can be said instead of tapped.">
+    <Board {...p} className={`${finish ?? ""} ${className ?? ""}`} wide="is-wide" n={n} title="The same approval on iPhone and Apple Watch." lede="For when Brent is away from the ceiling. Nothing sends without his yes.">
       <div className="vcr-dev">
         <figure>
           <R5Phone screen="lock" scale={0.7} look={look} />
           <figcaption className="vcr-cap">
             <b>iPhone · a quiet notice</b>
-            <span>Private by default: no names or words until Face ID sees it’s Brent.</span>
+            <span>No names or words until Face ID.</span>
           </figcaption>
         </figure>
         <figure>
           <R5Phone screen="approve" scale={0.7} look={look} />
           <figcaption className="vcr-cap">
             <b>iPhone · read and approve</b>
-            <span>The whole letter at 19 pt; one 56 pt yes, or just say it.</span>
+            <span>The whole letter, one clear yes.</span>
           </figcaption>
         </figure>
         <figure>
           <R5Watch screen="approve" scale={1.3} look={look} />
           <figcaption className="vcr-cap">
             <b>Watch · one decision</b>
-            <span>One 52 pt, full-width target. No double tap. Shown larger than true scale.</span>
+            <span>One large target. Shown above true size.</span>
           </figcaption>
         </figure>
         <figure>
           <R5Watch screen="wasThatYou" scale={1.3} look={look} />
           <figcaption className="vcr-cap">
             <b>Watch · was that you?</b>
-            <span>The unlocked Watch proves it’s Brent; the payment still waits for his spoken “pay it”.</span>
+            <span>Watch proves it’s him, then “pay it”.</span>
           </figcaption>
         </figure>
       </div>
       <div className="vcr-rules">
         <div>
-          <b>Voice first, touch optional</b>
-          <span>Every action on phone and Watch can also be spoken. No precise gesture is ever the only way to approve.</span>
+          <b>Voice first</b>
+          <span>Every tap can also be spoken.</span>
         </div>
         <div>
-          <b>Built to the hardware</b>
-          <span>iPhone 16 Pro (402 × 874 pt, Dynamic Island, 34 pt home area) and Apple Watch Series 10, 46 mm (208 × 248 pt). Body 17 pt+ on iPhone, 16 pt+ on Watch; every target 44 pt+; body text above 7:1 contrast; layouts reflow with Dynamic Type.</span>
+          <b>Built to spec</b>
+          <span>iPhone 16 Pro and Watch Series 10, 46 mm. Targets 44 pt+, text 7:1 contrast.</span>
         </div>
         <div>
-          <b>Same rules as the ceiling</b>
-          <span>The same yes colour, the same version rule, and the same honest outcome.</span>
+          <b>Same rules</b>
+          <span>Same yes colour, version rule and honest outcome.</span>
         </div>
       </div>
     </Board>
