@@ -542,13 +542,13 @@ const SCOPE = [
   ["Draft and explicit approval", "One version, one spoken yes. Any change makes version 2 and needs a new yes."],
   ["Email, sent and proven", "The mail service’s hold, sent, delivered and filed, each shown with the service that confirmed it."],
   ["Morning brief and status", "Decisions that need him, what’s coming up, what’s prepared but not sent."],
-  ["iPhone and Apple Watch", "The same decision away from the ceiling. Payments need Face ID on iPhone; the Watch never pays alone."],
+  ["iPhone and Apple Watch", "The same decision away from the ceiling. Payments need the bank’s identity check (Face ID on the stand); the Watch never pays alone."],
   ["Failure and permissions", "Partly done, lost connection, expired access, duplicate requests and service timeouts, each with one spoken way forward."],
 ];
 const PROOF = [
   ["Designed", "All six, on this canvas, in Signature."],
   ["Simulated", "The playable flow: clicks stand in for Brent’s voice. No real accounts, speech recognition or service confirmations."],
-  ["To build and validate", "Speech accuracy in Brent’s room, readability from his bed, Gmail and bank integrations, the Face ID step, and VoiceOver."],
+  ["To build and validate", "Speech accuracy in Brent’s room, readability from his bed, Gmail and bank integrations, and VoiceOver. Open decision: an identity check the bank accepts that Brent can complete without his hands. Until then, payments aren’t voice-only."],
 ];
 export function Scope(p: P) {
   return (
@@ -625,7 +625,7 @@ function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "a
             </figure>
             <figure>
               <R5Phone screen="pAuth" scale={0.6} look="ios" voice={voice} />
-              <figcaption className="vcr-cap"><b>2 · Face ID</b><span>Face ID on iPhone. A voice or an unlocked Watch is not proof.</span></figcaption>
+              <figcaption className="vcr-cap"><b>2 · The bank’s identity check</b><span>Face ID on the stand, no hands. Open with the client: an accessible alternative if the bank won’t accept it.</span></figcaption>
             </figure>
             <figure>
               <R5Phone screen="pSend" scale={0.6} look="ios" voice={voice} />
@@ -648,7 +648,7 @@ function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "a
           </figure>
           <figure>
             <R5Watch screen="wasThatYou" scale={1.0} look="ios" voice={voice} />
-            <figcaption className="vcr-cap"><b>Pay Kestrel</b><span>The same payment as on iPhone. Read back in full, then Face ID on iPhone. The Watch never pays alone.</span></figcaption>
+            <figcaption className="vcr-cap"><b>Pay Kestrel</b><span>The same payment as on iPhone. Read back in full, then the bank’s identity check on the iPhone stand. The Watch never pays alone.</span></figcaption>
           </figure>
         </div>
         </div>

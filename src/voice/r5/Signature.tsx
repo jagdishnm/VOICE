@@ -43,7 +43,7 @@ type LineSpec =
 
 const LINE: Record<R4Screen, LineSpec> = {
   rest: { kind: "thread", state: "rest", label: "Resting" },
-  listening: { kind: "thread", state: "listen", label: "Your voice" },
+  listening: { kind: "thread", state: "listen", label: "Still hearing you" },
   working: { kind: "thread", state: "think", label: "Three sources, one reply" },
   readback: { kind: "progress", at: 2, of: 4, label: "Line 2 of 4" },
   yourTurn: { kind: "sign", style: "turn", label: "Your yes signs it." },
@@ -55,7 +55,7 @@ const LINE: Record<R4Screen, LineSpec> = {
   delivered: { kind: "stations", steps: [] },
   failed: { kind: "stations", steps: [] },
   morning: { kind: "thread", state: "rest", label: "Two decisions waiting" },
-  crossCheck: { kind: "thread", state: "open", label: "Open: sales tax, Schedule 2" },
+  crossCheck: { kind: "thread", state: "open", label: "Open: notice, sales tax, Schedule 2" },
   payment: { kind: "sign", style: "turn", label: "Recognised, checked, then your yes" },
   away: { kind: "sign", style: "turn", label: "Signs on your phone or your watch" },
   clarify: { kind: "thread", state: "listen", label: "One word unclear" },
@@ -79,8 +79,8 @@ const BANDS: [number, number, number][] = [[30, 250, 1], [290, 540, 0.8], [590, 
    each a bundle of hairlines that swells with Brent's phrases, the lower ones softer, like depth. */
 const RIBBONS = [
   { c: "#f2eee6", y: 33, amp: 22, f: 2.3, p: 0.4, w: 16, n: 22, o: 0.5 },
-  { c: "#8796ff", y: 41, amp: 18, f: 1.8, p: 2.1, w: 14, n: 20, o: 0.42 },
-  { c: "#5fc7b8", y: 50, amp: 13, f: 2.7, p: 3.6, w: 18, n: 20, o: 0.3 },
+  { c: "#a39e94", y: 41, amp: 18, f: 1.8, p: 2.1, w: 14, n: 20, o: 0.42 },
+  { c: "#6b665d", y: 50, amp: 13, f: 2.7, p: 3.6, w: 18, n: 20, o: 0.3 },
 ];
 /** mode: listen (swelling with speech), think (ribbons braid and converge into one line on the right),
     done (all three lie flat as one bright line). */
@@ -480,7 +480,7 @@ type FolioMode = "plain" | "reading" | "changed" | "draft" | "paused";
 const FOLIO: Record<FolioMode, { k: string; v: string; end: string }> = {
   plain: { k: "Ready for your yes", v: "Version 1", end: "" },
   reading: { k: "Being read to you", v: "Version 1", end: "Say “stop” to change anything." },
-  changed: { k: "Ready for your yes", v: "Version 2 · replaces version 1", end: "" },
+  changed: { k: "Ready for your yes", v: "Version 2 · your earlier yes no longer applies", end: "" },
   draft: { k: "Kept as a draft · not sent", v: "Version 2", end: "Nothing was sent. Say “Send it” when you’re ready." },
   paused: { k: "Paused · waiting for Brent", v: "Version 2", end: "Only Brent can resume. Say “Send it”, “Change” or “Cancel”." },
 };
@@ -500,7 +500,7 @@ export function Folio({ mode }: { mode: FolioMode }) {
           <span className="r5-folio-v">{f.v}</span>
         </header>
         <h2>To {SAM.name}</h2>
-        <p className="r5-folio-to">Email reply</p>
+        <p className="r5-folio-to">Send email · reply to Sam’s message</p>
         <div className="r5-folio-body">
           <p>{SAM.greeting}</p>
           {v2 ? (
@@ -546,7 +546,7 @@ const CONV: Conv[] = [
   { k: "Fee", c: "$4,500 a month", g: "$4,500 a month", st: "verified", src: "Matches · clause 4.1", q: "“a monthly fee of $4,500”" },
   { k: "Company", c: "Northwind Ltd", g: "Northwind Ltd", st: "verified", src: "Matches · state register", q: "Active, entity 23104455" },
   { k: "Notice", c: "90 days", g: "60 days", st: "diverge", src: "Conflict · clause says 90", q: "Read clause 7.2 before you sign" },
-  { k: "Sales tax", c: "Both assumed excluded", g: "Both assumed excluded", st: "open", src: "Not found · your call", q: "Not in the contract or files" },
+  { k: "Sales tax", c: "Both models assumed excluded", g: "Both models assumed excluded", st: "open", src: "Not found · your call", q: "No clause in the contract or files" },
   { k: "Schedule 2", c: "Not attached", g: "Not attached", st: "open", src: "Not found · ask Sam", q: "Named in clause 3, not attached" },
 ];
 function ConvPaths({ st }: { st: Conv["st"] }) {
@@ -604,8 +604,8 @@ export function Convergence() {
 }
 
 /* ---------- The daily edition: needs you, coming up, already prepared ---------- */
-const PREPARED = ["Reply to Sam · drafted, not sent", "Board pack · five points to hear", "Dr. Patel · Thursday 2 pm held"];
-const NEEDS_SHORT: Record<string, string> = { "Sam Whitfield": "Your reply is ready", "Maria Lopez": "March budget · due today at 5" };
+const PREPARED = ["Board pack · summarised, five points", "Brief for board prep with Sam", "Kestrel invoice · checked against the order"];
+const NEEDS_SHORT: Record<string, string> = { "Sam Whitfield": "Your reply is ready", "Maria Lopez": "Budget approval · due 5 pm today" };
 function Edition() {
   return (
     <main className="r5-edition">

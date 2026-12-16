@@ -14,7 +14,7 @@ export const SAM = {
 
 /** The morning, as the team framed it: decisions first, then what to know, then what can wait. */
 export const MORNING = {
-  date: "Tuesday, December 15",
+  date: "Tue, Dec 15 · 8:30 am MST",
   mood: "A light day",
   decisions: [
     { initials: "SW", name: "Sam Whitfield", what: "Waiting for your reply. I’ve prepared it.", say: "Start with Sam" },

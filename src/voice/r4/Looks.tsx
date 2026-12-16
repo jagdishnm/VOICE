@@ -26,8 +26,8 @@ function Clarify({ s }: { s: Scene }) {
 /** Progress and confirmation as a short ledger: one line per fact, and who confirmed it. */
 const OUTCOME: { k: string; by: string; st: "done" | "unknown" }[] = [
   { k: "Approved", by: "By you, 9:41", st: "done" },
-  { k: "Sent", by: "Your mail service", st: "done" },
-  { k: "Delivered", by: "Sam’s mail service", st: "done" },
+  { k: "Sent", by: "Confirmed by your email account", st: "done" },
+  { k: "Delivered", by: "Accepted by Sam’s mail server", st: "done" },
   { k: "Filed", by: "01 Executive Office / Correspondence", st: "done" },
   { k: "Opened", by: "Email can’t tell", st: "unknown" },
 ];
@@ -46,7 +46,7 @@ function Outcome() {
 }
 
 /** Morning brief, simply: the two decisions, then the day in one row. */
-const BRIEF_NEEDS: Record<string, string> = { "Sam Whitfield": "Your reply is ready", "Maria Lopez": "March budget · due today at 5" };
+const BRIEF_NEEDS: Record<string, string> = { "Sam Whitfield": "Your reply is ready", "Maria Lopez": "Budget approval · due 5 pm today" };
 function Brief() {
   return (
     <div className="r4-brief">

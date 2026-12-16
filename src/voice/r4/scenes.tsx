@@ -93,7 +93,7 @@ export const SCENES: Record<R4Screen, Scene> = {
   },
   changed: {
     status: "Changed. Your turn again", tone: "turn", right: NOW, say: "I changed only the time, from 10 to 11.", more: "It’s a new version, so I need your yes again.", obj: { kind: "letter", mode: "changed" },
-    cmds: [{ word: "Send it", spoken: true, primary: true }, { word: "Change" }, { word: "Cancel" }], hint: "The old yes no longer counts.", rail: 2,
+    cmds: [{ word: "Send it", spoken: true, primary: true }, { word: "Change" }, { word: "Cancel" }], hint: "This is version 2. Your earlier yes no longer applies.", rail: 2,
   },
   notAYes: {
     status: "Nothing sent, draft kept", tone: "idle", right: NOW, say: "“Maybe later” isn’t a yes.", more: "So I haven’t sent anything. Version 2 is kept as a draft, exactly as you left it.", obj: { kind: "letter", mode: "draft" },
@@ -121,11 +121,11 @@ export const SCENES: Record<R4Screen, Scene> = {
     status: "Done", tone: "done", right: NOW, say: "Sent, delivered and filed.", more: "Each step below says who confirmed it. Email can’t tell me if Sam has opened it, so I’ll tell you when he replies.", short: "Each step shows who confirmed it.",
     obj: { kind: "journey", steps: [
       { label: "Approved", sub: "By you, 9:41", state: "done" },
-      { label: "Sent", sub: "Your mail service", state: "done" },
-      { label: "Delivered", sub: "Sam’s mail service", state: "done" },
+      { label: "Sent", sub: "Confirmed by your email account", state: "done" },
+      { label: "Delivered", sub: "Accepted by Sam’s mail server", state: "done" },
       { label: "Filed", sub: "01 Executive Office / Correspondence", state: "done" },
       { label: "Opened", sub: "Email can’t tell", state: "unknown" },
-    ] }, hint: "I’ll tell you when Sam replies.", rail: 4,
+    ] }, hint: "I’m watching this thread and will tell you when Sam replies.", rail: 4,
   },
   failed: {
     status: "Didn’t reach Sam", tone: "fail", right: NOW, say: "Sam didn’t get it.", more: "His mail service turned the 28 MB letter away; it accepts 20 MB. Nothing was delivered or filed. I can send a view-only link instead, and nothing else changes.",
@@ -140,8 +140,8 @@ export const SCENES: Record<R4Screen, Scene> = {
     status: "Sent, but not filed", tone: "fail", right: NOW, say: "Sam got it. Filing didn’t work.", more: "Your reply was sent and delivered. I couldn’t save a copy to 01 Executive Office / Correspondence, because that folder is now read-only. Nothing else is affected. I’ll try once more at 9:46 and tell you either way.",
     obj: { kind: "journey", steps: [
       { label: "Approved", sub: "By you, 9:41", state: "done" },
-      { label: "Sent", sub: "Your mail service", state: "done" },
-      { label: "Delivered", sub: "Sam’s mail service", state: "done" },
+      { label: "Sent", sub: "Confirmed by your email account", state: "done" },
+      { label: "Delivered", sub: "Accepted by Sam’s mail server", state: "done" },
       { label: "Filed", sub: "Folder is read-only", state: "fail" },
     ] }, cmds: [{ word: "File it in Inbox archive", spoken: true, primary: true }, { word: "Leave it" }], hint: "Sam has it. Only the filing failed.", rail: 4, railFail: true,
   },
@@ -172,7 +172,7 @@ export const SCENES: Record<R4Screen, Scene> = {
     status: "Sent · delivery not confirmed", tone: "work", right: NOW, say: "It’s sent. Delivery isn’t confirmed yet.", more: "Sam’s mail service hasn’t answered for two minutes. That usually clears on its own. I won’t call it delivered until it says so.",
     obj: { kind: "journey", steps: [
       { label: "Approved", sub: "By you, 9:41", state: "done" },
-      { label: "Sent", sub: "Your mail service", state: "done" },
+      { label: "Sent", sub: "Confirmed by your email account", state: "done" },
       { label: "Delivered", sub: "No answer yet · still checking", state: "unknown" },
       { label: "Filed", sub: "After delivery", state: "next" },
     ] }, cmds: [{ word: "Tell me when you know", spoken: true, primary: true }, { word: "Send a link instead" }], hint: "Nothing is sent twice unless you say so.", rail: 3,
@@ -194,7 +194,7 @@ export const SCENES: Record<R4Screen, Scene> = {
     obj: { kind: "decisions" }, cmds: [{ word: "Start with Sam", spoken: true, primary: true }, { word: "Ask about Maria", spoken: true }], hint: "Say “Start with Sam”, or name another.", rail: -1,
   },
   crossCheck: {
-    status: "Contract read · 2 open questions", tone: "turn", right: "Tue, Dec 15 · 10:20 am MST", say: "Two details need checking before you sign.", more: "You asked what changed in the Northwind contract. Claude and Gemini read it separately; two points match their sources. They disagreed on notice; clause 7.2 says 90 days. Sales tax and Schedule 2 have no evidence. I can’t give legal advice.",
+    status: "Contract read · 3 open questions", tone: "turn", right: "Tue, Dec 15 · 10:20 am MST", say: "Three items need your attention before you sign.", more: "You asked what changed in the Northwind contract. Claude and Gemini read it separately; two points match their sources. They disagreed on notice; clause 7.2 says 90 days. Sales tax and Schedule 2 have no evidence. I can’t give legal advice.",
     short: "Claude and Gemini read the Northwind contract separately. Two points match their sources; notice is a conflict. Sales tax and Schedule 2 have no evidence. I can’t give legal advice.",
     obj: { kind: "compare" }, cmds: [{ word: "Ask Sam about Schedule 2", spoken: true, primary: true }, { word: "Read me clause 7" }, { word: "Not now" }], hint: "Nothing signs without you.", rail: -1,
   },
@@ -384,7 +384,7 @@ const ROWS: { k: string; a: string; b: string; v: string; s: StepState }[] = [
   { k: "Fee", a: "$4,500 a month", b: "$4,500 a month", v: "Matches · clause 4.1", s: "done" },
   { k: "Notice", a: "90 days", b: "60 days", v: "Conflict · clause says 90", s: "fail" },
   { k: "Company", a: "On the register", b: "On the register", v: "Matches · register", s: "done" },
-  { k: "Sales tax", a: "Excluded?", b: "Excluded?", v: "Not found · your call", s: "unknown" },
+  { k: "Sales tax", a: "Models assumed excluded", b: "Models assumed excluded", v: "No clause · your call", s: "unknown" },
   { k: "Schedule 2", a: "Not attached", b: "Not attached", v: "Not found · ask Sam", s: "unknown" },
 ];
 

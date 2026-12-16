@@ -1318,3 +1318,5 @@
 .dv-sm-thread .r5-thread, .dv-sm-thread .r5-thread svg { height: 150px !important; }
 .dv-sm-thread .t-mesh { stroke-width: 0.45px !important; }
 .dv-sm-thread .r5-thread.is-listen svg { filter: drop-shadow(0 0 8px rgba(125,140,255,0.28)); }
+.dv-sm-thread .r5-thread.is-listen svg { filter: none !important; }
+.dv-wv-meta + .dv-wv-meta { margin-top: 0 !important; }
