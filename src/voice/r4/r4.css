@@ -341,3 +341,12 @@
 .r4a-voice .r4-cmds .r4-hint { flex-basis: 100%; margin-top: 8px; }
 /* No cards inside cards: ruled decision rows in Ember and Daylight */
 .r4a .r4-dec, .r4c .r4-dec { background: none !important; border-radius: 0; padding: 18px 0; border-bottom: 1px solid var(--line); }
+/* Hardware-accurate devices are taller: fit them inside Console's rail-and-bar layout */
+.r4b .r4-devices { gap: 28px; }
+.r4b .r4-phone { zoom: 0.5; }
+.r4b .r4-watch { zoom: 0.88; }
+.r4b .r4-devices.is-watch .r4-watch { zoom: 1.05; }
+.r4b .r4-phone { zoom: 0.44; }
+.r4b .r4-watch { zoom: 0.78; }
+.r4b .r4-devices.is-watch .r4-watch { zoom: 0.8; }
+.r4c .r4-devices.is-watch .r4-watch { zoom: 1.2; }

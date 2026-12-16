@@ -12,8 +12,8 @@ import "./devices.css";
    and every action can also be spoken. No approval needs a precise or timed gesture.
 ---------------------------------------------------------------------------------------------- */
 
-type Look = "signature" | "console";
-export type PhoneScreen = "lock" | "approve" | "delivered";
+type Look = "signature" | "console" | "auto";
+export type PhoneScreen = "lock" | "lockDelivered" | "approve" | "delivered";
 export type WatchScreen = "approve" | "wasThatYou" | "check" | "delivered";
 
 function StatusBar() {
@@ -43,14 +43,14 @@ function StatusBar() {
 function AppIcon({ look }: { look: Look }) {
   return (
     <span className="dv-appicon" aria-hidden="true">
-      <VoiceMark size={22} tick={look === "console" ? "#5b9bff" : "#ff5c39"} />
+      <VoiceMark size={22} tick={look === "console" ? "#5b9bff" : look === "auto" ? "var(--signal)" : "#ff5c39"} />
     </span>
   );
 }
 
 export function R5Phone({ screen, scale = 1, look = "signature" }: { screen: PhoneScreen; scale?: number; look?: Look }) {
   return (
-    <div className={`dv-phone is-${look}`} style={{ zoom: scale }} role="img" aria-label={`iPhone 16 Pro showing VOICE, ${screen === "lock" ? "lock screen notification" : screen === "approve" ? "reply waiting for your yes" : "delivered"}`}>
+    <div className={`dv-phone is-${look}`} style={{ zoom: scale }} role="img" aria-label={`iPhone 16 Pro showing VOICE, ${screen === "lock" || screen === "lockDelivered" ? "lock screen notification" : screen === "approve" ? "reply waiting for your yes" : "delivered"}`}>
       <span className="dv-btn is-action" aria-hidden="true" />
       <span className="dv-btn is-volup" aria-hidden="true" />
       <span className="dv-btn is-voldown" aria-hidden="true" />
@@ -60,7 +60,7 @@ export function R5Phone({ screen, scale = 1, look = "signature" }: { screen: Pho
         <div className={`dv-screen is-${screen}`}>
           <StatusBar />
           <span className="dv-island" aria-hidden="true" />
-          {screen === "lock" ? (
+          {screen === "lock" || screen === "lockDelivered" ? (
             <div className="dv-lock">
               <p className="dv-lock-date">Tuesday, December 15</p>
               <p className="dv-lock-time">9:41</p>
@@ -71,8 +71,8 @@ export function R5Phone({ screen, scale = 1, look = "signature" }: { screen: Pho
                     <b>VOICE</b>
                     <span>now</span>
                   </header>
-                  <p className="dv-notif-title">Ready for your yes</p>
-                  <p>Look at your iPhone to read it. Nothing is sent without you.</p>
+                  <p className="dv-notif-title">{screen === "lock" ? "Ready for your yes" : "Delivered and filed"}</p>
+                  <p>{screen === "lock" ? "Look at your iPhone to read it. Nothing is sent without you." : "Your reply arrived. Look at your iPhone for the details."}</p>
                 </div>
               </div>
               <div className="dv-lock-quick" aria-hidden="true">

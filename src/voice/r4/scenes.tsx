@@ -450,7 +450,7 @@ export function WatchAsk() {
   return (
     <div className="r4-devices is-watch">
       <div className="r4-watch">
-        <Watch screen="wasThatYou" />
+        <Watch screen="check" />
       </div>
     </div>
   );
