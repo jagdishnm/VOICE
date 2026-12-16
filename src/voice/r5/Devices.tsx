@@ -62,11 +62,14 @@ function PayRows({ voice }: { voice?: Voice } = {}) {
     /* Signature: a cheque on bone paper, signed only by his yes */
     return (
       <div className="dv-cheque">
-        <div className="dv-cq-top"><span>Pay to</span><small>Today · one-time</small></div>
-        <p className="dv-cq-payee">Kestrel Studio LLC <span className="dv-pay-ok">Verified</span></p>
         <p className="dv-cq-amt">$2,400<small>.00</small></p>
-        <p className="dv-cq-memo"><span>Memo</span>Invoice 2291 · March retainer</p>
-        <div className="dv-cq-foot"><span>From checking ··4410 · no fees</span><i /></div>
+        <p className="dv-cq-payee">to Kestrel Studio LLC<span className="dv-cq-ok" aria-label="Verified payee">✓</span></p>
+        <hr className="dv-cq-perf" />
+        <dl className="dv-cq-facts">
+          <div><dt>For</dt><dd>Invoice 2291</dd></div>
+          <div><dt>From</dt><dd>··4410</dd></div>
+          <div><dt>When</dt><dd>Today</dd></div>
+        </dl>
       </div>
     );
   }
