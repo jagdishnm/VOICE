@@ -35,6 +35,30 @@ function SignMark({ className }: { className?: string }) {
 const TURN_TIDE = ["#3f97d6", "#4fc0b8", "#f0a24a", "#e2668c"];
 /** Reference-led voice screens: one soft gradient card, calm type, the presence glowing inside,
     and beneath it a single listening puck with the word to say. */
+/** Signature's listening mark: his voice written as one fine line of ink, the pen still moving. */
+const INK_VOICE = (() => {
+  const pts: string[] = [];
+  const W = 250;
+  for (let i = 0; i <= 125; i++) {
+    const x = i * 2;
+    const t = x / W;
+    const env = Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.02)), 0.7) * (0.35 + 0.65 * Math.abs(Math.sin(t * 7.2 + 0.4)));
+    const y = 50 + env * 30 * Math.sin(x * 0.1 + Math.sin(x * 0.023) * 1.6);
+    pts.push(`${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(2)}`);
+  }
+  return pts.join(" ");
+})();
+function InkVoice() {
+  return (
+    <svg className="dv-ink-voice" viewBox="0 0 340 100" aria-hidden="true">
+      <defs><linearGradient id="ivFade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#f2eee6" stopOpacity="0" /><stop offset="0.35" stopColor="#f2eee6" stopOpacity="0.9" /><stop offset="1" stopColor="#f2eee6" /></linearGradient></defs>
+      <line x1="262" y1="50" x2="340" y2="50" className="iv-rest" />
+      <path d={INK_VOICE} className="iv-ink" stroke="url(#ivFade)" />
+      <circle cx="252" cy="50" r="10" className="iv-glow" />
+      <circle cx="252" cy="50" r="4.2" className="iv-nib" />
+    </svg>
+  );
+}
 type VStep = "vListen" | "approve" | "vSend" | "vDone";
 function VoiceCard({ voice, step }: { voice: Voice; step: VStep }) {
   const phase = step === "vListen" ? "listen" : step === "vSend" ? "think" : step === "vDone" ? "done" : "rest";
@@ -63,7 +87,7 @@ function VoiceCard({ voice, step }: { voice: Voice; step: VStep }) {
           {step === "vSend" ? <span className="dv-sm-bar" aria-label="4 seconds to stop"><i /></span> : null}
         </div>
         <div className="dv-sm-mark" aria-hidden="true">
-          {step === "vListen" ? <Thread state="listen" /> : <div className="dv-sm-sign"><SignMark /><span className="dv-sm-base" /></div>}
+          {step === "vListen" ? <div className="dv-sm-sign"><InkVoice /><span className="dv-sm-base is-hidden" /></div> : <div className="dv-sm-sign"><SignMark /><span className="dv-sm-base" /></div>}
         </div>
         <div className="dv-sm-say">
           {say ? <p>Say <b>“{say}”</b></p> : <p className="is-quiet">I’ll tell you when Sam replies.</p>}

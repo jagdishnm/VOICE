@@ -1245,3 +1245,13 @@
 .dv-sm-mark .r5-thread, .dv-sm-mark .r5-thread svg { height: 96px !important; opacity: 1; }
 .dv-sm.is-vSend .dv-signmark .s-ink { stroke-dasharray: 86 100; }
 .dv-sm.is-approve .dv-signmark .s-ink { stroke: rgba(242,238,230,0.3); stroke-dasharray: 0.5 1.1; stroke-width: 2.2; }
+
+/* Signature listening: his voice as one fine line of ink, the vermilion nib still writing */
+.dv-ink-voice { display: block; width: 100%; height: 112px; overflow: visible; }
+.dv-ink-voice .iv-ink { fill: none; stroke: #f2eee6; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dv-ink-voice .iv-rest { stroke: rgba(242,238,230,0.18); stroke-width: 1; stroke-dasharray: 2 5; stroke-linecap: round; }
+.dv-ink-voice .iv-nib { fill: #ff5c39; }
+.dv-ink-voice .iv-glow { fill: rgba(255,92,57,0.22); }
+.dv-sm-base.is-hidden { visibility: hidden; }
+.dv-ink-voice { height: 130px; } .dv-ink-voice .iv-ink { stroke-width: 2.6; }
+.dv-ink-voice .iv-ink { stroke: url(#ivFade); stroke-width: 2.4; }
