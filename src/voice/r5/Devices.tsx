@@ -14,7 +14,7 @@ function SignMark({ className }: { className?: string }) {
 }
 
 /** The approval exactly as each direction draws it on the ceiling, set inside an iOS app frame. */
-const TURN_TIDE = ["#ff8fb1", "#ffc48a", "#e2668c", "#c0266d"];
+const TURN_TIDE = ["#3f97d6", "#4fc0b8", "#f0a24a", "#e2668c"];
 function ThemedApproval({ voice }: { voice: Voice }) {
   const sig = voice === "sig";
   return (
@@ -70,7 +70,7 @@ function ThemedApproval({ voice }: { voice: Voice }) {
       ) : voice === "day" ? (
         <div className="dv-ov dv-ov-dawn" aria-label="Daylight overlay">
           <span className="dv-ov-bloom" aria-hidden="true" />
-          <Tide width={300} height={46} phase="listen" colors={TURN_TIDE} />
+          <Tide width={300} height={130} phase="listen" colors={TURN_TIDE} />
           <span className="dv-ov-cap">Listening · say “send it”</span>
         </div>
       ) : (

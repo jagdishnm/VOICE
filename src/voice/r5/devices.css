@@ -513,3 +513,9 @@
 .dv-ov-listen > span { top: 10px; left: 18px; font-size: 13px; z-index: 2; }
 .dv-ov-listen .r5-thread { top: 26px; height: 44px; }
 .dv-ov-listen .r5-thread svg { height: 44px; }
+
+.dv-ov-dawn > svg.vf-tide { width: 280px; height: 84px; }
+.dv-ov-dawn { gap: 4px; }
+.dv-ta.is-day { padding-bottom: 196px; } .dv-ov-dawn { height: 260px; padding-bottom: 50px; }
+.dv-ov-dawn > svg.vf-tide { width: 300px !important; height: 96px !important; max-width: none !important; }
+.dv-ov-dawn > svg.vf-tide { height: 130px !important; margin-bottom: -10px; } .dv-ov-dawn { height: 280px; } .dv-ta.is-day { padding-bottom: 214px; }
