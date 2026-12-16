@@ -540,3 +540,6 @@
 /* Daylight Watch: no outline, no centre line, the aurora floats */
 .vcr-acc-day .dv-wsiri .dv-vo.is-watch.is-day { box-shadow: none; background: none; border-radius: 0; overflow: visible; }
 .vcr-acc-day .dv-wsiri .dv-vo.is-watch.is-day svg path[stroke] { display: none; }
+/* Signature Watch: no pill outline, no background, the thread floats */
+.dv-wlisten-thread { box-shadow: none; background: none; }
+.dv-wlisten-thread::after { background: linear-gradient(90deg, #000, rgba(0,0,0,0) 25%, rgba(0,0,0,0) 75%, #000); }
