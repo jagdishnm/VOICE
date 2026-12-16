@@ -852,3 +852,28 @@
 .dv-screen .dv-va.is-emb .dv-va-say, .dv-screen .dv-va.is-emb .dv-va-heard { font-size: 34px !important; }
 .dv-screen .dv-va .dv-va-letter { font-size: 20px !important; }
 .dv-va.is-emb.is-done .dv-va-presence { top: 50% !important; }
+
+/* Final polish: optical rhythm, softer secondary, refined accents */
+.dv-screen .dv-va .dv-va-say, .dv-screen .dv-va .dv-va-heard { letter-spacing: -0.025em !important; text-wrap: balance; }
+.dv-screen .dv-va .dv-va-letter { font-size: 19px !important; line-height: 1.45 !important; max-width: 300px; }
+.dv-va.is-day .dv-va-letter, .dv-va.is-emb .dv-va-letter { margin-left: auto !important; margin-right: auto !important; }
+.dv-va-act { gap: 6px !important; }
+.dv-va-act-say { font-size: 14px !important; text-transform: lowercase; }
+.dv-va-act-say i { width: 7px !important; height: 7px !important; }
+.dv-va-act b { font-size: 42px !important; font-weight: 600 !important; letter-spacing: -0.03em !important; }
+.dv-va-act-alt { font-size: 14px !important; }
+/* Signature: a touch more air at the foot, crisper countdown */
+.dv-va.is-sig { padding-bottom: 72px !important; }
+.dv-va.is-sig .dv-va-count b { font-weight: 600 !important; letter-spacing: -0.06em !important; }
+.dv-va.is-sig .dv-va-presence { opacity: 0.9; }
+/* Daylight: softer panel edge, words sit lower in the light */
+.dv-va.is-day::after { border-radius: 48px !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25); }
+.dv-va.is-day .dv-va-say, .dv-va.is-day .dv-va-heard { margin-top: 28px !important; }
+.dv-va.is-day .dv-va-act { bottom: 44px !important; }
+/* Ember: warmer, quieter glow and a calmer headline */
+.dv-va.is-emb { background: radial-gradient(55% 30% at 50% 50%, rgba(255,140,60,0.16), rgba(12,8,6,0) 70%), #0c0806 !important; }
+.dv-screen .dv-va.is-emb .dv-va-say, .dv-screen .dv-va.is-emb .dv-va-heard { font-weight: 500 !important; }
+.dv-va.is-emb .dv-va-presence svg { filter: drop-shadow(0 0 18px rgba(255,140,60,0.25)); }
+/* Watch: refined spoken word */
+.dv-wv-say b { font-weight: 600 !important; letter-spacing: -0.02em; }
+.dv-wv h3 { font-weight: 600 !important; }
