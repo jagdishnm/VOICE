@@ -330,3 +330,14 @@
 .dv-vo.is-watch.is-sig .r5-thread .t-ink { stroke-width: 3px; }
 /* Daylight's yes is ink on paper; on the black Watch face it inverts to paper */
 .vcr-acc-day .dv-watch.is-ios .dv-wyes { background: #f6f1ea; color: #14161b; }
+
+/* Watch: the voice object lives in the top bar beside the label, like a watchOS activity indicator */
+.dv-watch .dv-wbar > b { display: inline-flex; align-items: center; gap: 7px; }
+.dv-wbar .dv-vo.is-watch { width: 34px; height: 16px; margin: 0; flex: none; }
+.dv-wbar .dv-vo.is-watch.is-sig .r5-thread, .dv-wbar .dv-vo.is-watch.is-sig .r5-thread svg { height: 16px; }
+.dv-wbar .dv-vo.is-watch.is-sig .r5-thread .t-ink { stroke-width: 2.4px; }
+.dv-wbar .dv-vo.is-watch.is-day svg { width: 34px; height: 16px; }
+.dv-wbar .dv-vo.is-watch.is-emb { width: 18px; }
+.dv-wbar .dv-vo.is-watch.is-emb svg { width: 18px; height: 18px; }
+.dv-wscreen .dv-wyes { margin-top: auto; }
+.dv-wscreen .dv-wmeta { margin-top: 6px; }

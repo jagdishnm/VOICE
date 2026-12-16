@@ -251,7 +251,10 @@ export function R5Watch({ screen, scale = 1, look = "signature", voice }: { scre
       <div className="dv-case">
         <div className={`dv-wscreen is-${screen}`}>
           <header className="dv-wbar">
-            <b className={screen === "delivered" ? "is-done" : ""}>{screen === "approve" ? "Your turn" : screen === "wasThatYou" || screen === "check" ? "Payment" : "Done"}</b>
+            <b className={screen === "delivered" ? "is-done" : ""}>
+              {voice && screen === "approve" ? <VoiceObject voice={voice} size="watch" /> : null}
+              {screen === "approve" ? "Your turn" : screen === "wasThatYou" || screen === "check" ? "Payment" : "Done"}
+            </b>
             <span>9:41</span>
           </header>
           {screen === "approve" ? (
@@ -259,7 +262,6 @@ export function R5Watch({ screen, scale = 1, look = "signature", voice }: { scre
               <h3>Send to Sam?</h3>
               <p className="dv-wplat">“Tuesday works. 10, in my office.”</p>
               <p className="dv-wmeta">+ signed letter, PDF</p>
-              <VoiceObject voice={voice} size="watch" />
               <button type="button" className="dv-wyes">
                 Send it
               </button>
