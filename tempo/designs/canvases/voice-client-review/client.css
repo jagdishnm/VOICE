@@ -211,3 +211,18 @@
 .vcr-dev { align-items: flex-end; justify-content: space-around; gap: 24px; }
 
 .vcr-dev.vcr-dev-flow { justify-content: flex-start; gap: 56px; margin-top: 64px; }
+
+/* Device board: story-ordered rows */
+.vcr-dev-h { margin: 8px 0 28px; font-size: 18px; font-weight: 600; color: var(--muted); }
+.vcr-dev-h ~ .vcr-dev-h { margin-top: 64px; }
+.vcr-dev.vcr-dev-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; align-items: end; justify-items: center; margin: 0; }
+.vcr-dev.vcr-dev-row.is-watch { grid-template-columns: repeat(5, 1fr); }
+.vcr-dev.vcr-dev-row figcaption { margin-top: 18px; max-width: 250px; }
+.vcr-dev.vcr-dev-row .vcr-cap b { font-size: 17px; }
+.vcr-dev.vcr-dev-row .vcr-cap span { font-size: 15px; }
+
+.vcr-dev-bottom { display: grid; grid-template-columns: 2fr 3fr; gap: 64px; align-items: end; margin-top: 64px; padding-top: 0; }
+.vcr-dev-bottom .vcr-dev-h { margin-top: 0 !important; }
+.vcr-dev.vcr-dev-row.is-watch { grid-template-columns: 1fr 1fr; align-items: start; }
+.vcr-dev.vcr-dev-row.is-watch .dv-watch { margin-top: 78px; margin-bottom: 78px; }
+.vcr-rules.is-stack { display: grid; grid-template-columns: 1fr; gap: 28px; margin: 0 0 40px; padding: 0 0 0 48px; border-top: 0 !important; box-shadow: inset 1px 0 0 rgba(242,238,230,0.1); }

@@ -549,65 +549,63 @@ function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "a
   const voice = finish === "vcr-acc-sig" ? "sig" : finish === "vcr-acc-day" ? "day" : finish === "vcr-acc-emb" ? "emb" : undefined;
   return (
     <Board {...p} className={`${finish ?? ""} ${className ?? ""}`} wide="is-wide" n={n} title="The same approval on iPhone and Apple Watch." lede="For when Brent is away from the ceiling. Nothing sends without his yes.">
-      <div className="vcr-dev">
+      <h3 className="vcr-dev-h">iPhone · the reply to Sam, start to finish</h3>
+      <div className="vcr-dev vcr-dev-row">
         <figure>
-          <R5Phone screen="lock" scale={0.76} look="ios" />
-          <figcaption className="vcr-cap">
-            <b>iPhone · a quiet notice</b>
-            <span>No names or words until Face ID.</span>
-          </figcaption>
+          <R5Phone screen="lock" scale={0.6} look="ios" />
+          <figcaption className="vcr-cap"><b>1 · A quiet notice</b><span>No names until Face ID.</span></figcaption>
         </figure>
+        {voice ? (
+          <figure>
+            <R5Phone screen="vListen" scale={0.6} look="ios" voice={voice} />
+            <figcaption className="vcr-cap"><b>2 · Listening</b><span>His words appear as he speaks.</span></figcaption>
+          </figure>
+        ) : null}
         <figure>
-          <R5Phone screen="approve" scale={0.76} look="ios" voice={voice} />
-          <figcaption className="vcr-cap">
-            <b>iPhone · read and approve</b>
-            <span>The whole letter; Brent says “send it”.</span>
-          </figcaption>
+          <R5Phone screen="approve" scale={0.6} look="ios" voice={voice} />
+          <figcaption className="vcr-cap"><b>3 · Ready for his yes</b><span>Brent says “send it”.</span></figcaption>
         </figure>
-        <figure>
-          <R5Watch screen="approve" scale={1.0} look="ios" voice={voice} />
-          <figcaption className="vcr-cap">
-            <b>Watch · one decision</b>
-            <span>One decision, said aloud. Shown above true size.</span>
-          </figcaption>
-        </figure>
-        <figure>
-          <R5Watch screen="wasThatYou" scale={1.0} look="ios" voice={voice} />
-          <figcaption className="vcr-cap">
-            <b>Watch · was that you?</b>
-            <span>Watch proves it’s him, then “pay it”.</span>
-          </figcaption>
-        </figure>
+        {voice ? (
+          <>
+            <figure>
+              <R5Phone screen="vSend" scale={0.6} look="ios" voice={voice} />
+              <figcaption className="vcr-cap"><b>4 · Time to stop</b><span>Anyone can say “stop”.</span></figcaption>
+            </figure>
+            <figure>
+              <R5Phone screen="vDone" scale={0.6} look="ios" voice={voice} />
+              <figcaption className="vcr-cap"><b>5 · Confirmed</b><span>Each fact, and what email can’t tell.</span></figcaption>
+            </figure>
+          </>
+        ) : null}
       </div>
-      {voice ? (
-        <div className="vcr-dev vcr-dev-flow">
+      <div className="vcr-dev-bottom">
+        <div>
+      <h3 className="vcr-dev-h">Apple Watch · one decision at a time</h3>
+        <div className="vcr-dev vcr-dev-row is-watch">
           <figure>
-            <R5Phone screen="vListen" scale={0.76} look="ios" voice={voice} />
-            <figcaption className="vcr-cap"><b>iPhone · listening</b><span>His words appear as he speaks.</span></figcaption>
+            <R5Watch screen="approve" scale={1.0} look="ios" voice={voice} />
+            <figcaption className="vcr-cap"><b>Send to Sam</b><span>One decision, said aloud.</span></figcaption>
           </figure>
           <figure>
-            <R5Phone screen="vSend" scale={0.76} look="ios" voice={voice} />
-            <figcaption className="vcr-cap"><b>iPhone · time to stop</b><span>A real countdown; anyone can say “stop”.</span></figcaption>
-          </figure>
-          <figure>
-            <R5Phone screen="vDone" scale={0.76} look="ios" voice={voice} />
-            <figcaption className="vcr-cap"><b>iPhone · confirmed</b><span>Each fact, and what email can’t tell.</span></figcaption>
+            <R5Watch screen="wasThatYou" scale={1.0} look="ios" voice={voice} />
+            <figcaption className="vcr-cap"><b>Pay Kestrel</b><span>The Watch proves it’s him; he says “pay it”.</span></figcaption>
           </figure>
         </div>
-      ) : null}
-      <div className="vcr-rules">
-        <div>
-          <b>Voice only</b>
-          <span>Nothing to tap. Every action is spoken.</span>
         </div>
-        <div>
-          <b>Built to spec</b>
-          <span>iPhone 16 Pro and Watch Series 10, 46 mm. Targets 44 pt+, text 7:1 contrast.</span>
-        </div>
-        <div>
-          <b>Same rules</b>
-          <span>iOS and watchOS around it; the VOICE app, its icon and its Watch app in this direction’s theme.</span>
-        </div>
+      <div className="vcr-rules is-stack">
+          <div>
+            <b>Voice only</b>
+            <span>Nothing to tap. Every action is spoken.</span>
+          </div>
+          <div>
+            <b>Built to spec</b>
+            <span>iPhone 16 Pro and Watch Series 10, 46 mm. Targets 44 pt+, text 7:1 contrast.</span>
+          </div>
+          <div>
+            <b>Same rules</b>
+            <span>iOS and watchOS around it; the VOICE app, its icon and its Watch app in this direction’s theme.</span>
+          </div>
+      </div>
       </div>
     </Board>
   );
