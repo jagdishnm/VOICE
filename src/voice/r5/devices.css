@@ -1029,3 +1029,51 @@
 .dv-vr.is-day .dv-vr-say { white-space: nowrap; }
 .dv-vr.is-day .dv-vr-alt { position: absolute; left: 0; right: 0; top: calc(100% + 10px); margin: 0; text-align: center; font-size: 14px; }
 .dv-vr.is-day.is-approve .dv-vr-foot { margin-bottom: 74px; }
+
+/* =====================================================================================
+   Rethink: Signature = the line; Daylight = the light. (Ember keeps the card.)
+   ===================================================================================== */
+
+/* ---------- Signature: one line divides question from answer ---------- */
+.dv-vr.is-sig { padding: 0; background: #0b0b0c; }
+.dv-vr.is-sig::before { display: none; }
+.dv-vr.is-sig .dv-vr-card { flex: 1 1 50%; justify-content: flex-end; padding: 0 32px; color: #f2eee6; background: none !important; overflow: visible; }
+.dv-vr.is-sig .dv-vr-text { order: 1; }
+.dv-vr.is-sig .dv-vr-count { order: 0; margin: 0 0 8px; font-size: 96px; color: #ff5c39; }
+.dv-vr.is-sig .dv-vr-title { font-size: 36px; font-weight: 600; }
+.dv-vr.is-sig .dv-vr-kick, .dv-vr.is-sig .dv-vr-sub { color: rgba(242,238,230,0.55); }
+.dv-vr.is-sig .dv-vr-orb { order: 2; position: static; height: 96px; margin: 26px -32px 0; display: flex; align-items: center; justify-content: flex-start; }
+.dv-vr.is-sig .dv-vr-orb .r5-thread { width: 100%; height: 80px; color: #f2eee6; }
+.dv-vr.is-sig .dv-vr-orb .r5-thread svg { height: 80px; }
+.dv-vr.is-sig .dv-vr-orb .dv-signmark { width: 230px; height: 70px; margin-left: 32px; }
+.dv-vr.is-sig .dv-vr-orb .dv-signmark .s-ink { stroke: #f2eee6; }
+.dv-vr.is-sig.is-approve .dv-vr-orb, .dv-vr.is-sig.is-vDone .dv-vr-orb { border-bottom: 1px solid rgba(242,238,230,0.25); margin-left: 0; margin-right: 0; }
+.dv-vr.is-sig.is-approve .dv-vr-orb .dv-signmark, .dv-vr.is-sig.is-vDone .dv-vr-orb .dv-signmark { margin-left: 0; }
+.dv-vr.is-sig .dv-vr-foot { flex: 1 1 50%; height: auto; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 6px; padding: 26px 32px 0; color: #f2eee6; }
+.dv-vr.is-sig .dv-vr-puck { display: none; }
+.dv-vr.is-sig .dv-vr-say { margin: 0; font-size: 34px; font-weight: 600; letter-spacing: -0.02em; color: rgba(242,238,230,0.55); }
+.dv-vr.is-sig .dv-vr-say b { color: #ff5c39; font-weight: 600; }
+.dv-vr.is-sig .dv-vr-say.is-quiet { font-size: 19px; font-weight: 500; color: rgba(242,238,230,0.55); }
+.dv-vr.is-sig .dv-vr-alt { flex-basis: auto; padding: 0; margin: 0; font-size: 16px; color: rgba(242,238,230,0.45); opacity: 1; }
+
+/* ---------- Daylight: one soft orb of morning light ---------- */
+.dv-vr.is-day { padding: 0; background: #fbfbfd !important; }
+.dv-vr.is-day .dv-vr-card { padding: 112px 32px 0; text-align: center; color: #1d1d1f; background: none !important; }
+.dv-vr.is-day .dv-vr-text { align-items: center; }
+.dv-vr.is-day .dv-vr-title { font-size: 34px; }
+.dv-vr.is-day .dv-vr-orb { position: relative; height: 330px; margin: auto 0 0; }
+.dv-vr.is-day .dv-vr-orb::before { content: ""; position: absolute; left: 50%; top: 50%; width: 280px; height: 280px; transform: translate(-50%, -50%); inset: auto; border-radius: 50%;
+  background: radial-gradient(circle at 32% 34%, #8fc2ff 0%, rgba(143,194,255,0) 58%), radial-gradient(circle at 70% 46%, #ffa9cc 0%, rgba(255,169,204,0) 58%), radial-gradient(circle at 48% 76%, #ffd0a0 0%, rgba(255,208,160,0) 60%), radial-gradient(circle, rgba(255,255,255,0.6), rgba(255,255,255,0) 70%);
+  filter: blur(16px); }
+.dv-vr.is-day .dv-vr-orb svg.vf-tide { position: relative; width: 240px; height: 100px; }
+.dv-vr.is-day .dv-vr-foot { position: static; height: auto; margin: 0; padding: 10px 0 64px; flex-direction: column; justify-content: flex-start; gap: 6px; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; }
+.dv-vr.is-day.is-approve .dv-vr-foot { margin-bottom: 0; }
+.dv-vr.is-day .dv-vr-puck { display: none; }
+.dv-vr.is-day .dv-vr-say { margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; color: rgba(60,60,67,0.6); white-space: nowrap; }
+.dv-vr.is-day .dv-vr-say b { color: #c0266d; font-weight: 600; }
+.dv-vr.is-day .dv-vr-say.is-quiet { font-size: 18px; font-weight: 500; }
+.dv-vr.is-day .dv-vr-alt { position: static; margin: 0; font-size: 16px; color: rgba(60,60,67,0.5); }
+.vcr-acc-day .dv-phone.is-ios .dv-screen:is(.is-approve, .is-vListen, .is-vSend, .is-vDone) { background: #fbfbfd !important; }
+.dv-vr.is-day .dv-vr-orb::before { inset: auto !important; left: 50% !important; top: 50% !important; width: 300px; height: 300px; }
+.dv-vr.is-sig .dv-vr-card { flex: 0 0 auto; height: 540px; }
+.dv-vr.is-sig .dv-vr-foot { flex: 1 1 auto; padding-top: 30px; }
