@@ -206,3 +206,6 @@
 .vcr-intro-facts > div > ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
 .vcr-intro-facts > div > ul > li { display: flex; align-items: center; gap: 10px; font-size: 16px; }
 .vcr-intro-facts > div > ul > li > i { width: 22px; height: 22px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
+
+/* Device board: phones and watches at a calmer relative scale, bottoms aligned */
+.vcr-dev { align-items: flex-end; justify-content: space-around; gap: 24px; }

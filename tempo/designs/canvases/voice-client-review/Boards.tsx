@@ -550,28 +550,28 @@ function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "a
     <Board {...p} className={`${finish ?? ""} ${className ?? ""}`} wide="is-wide" n={n} title="The same approval on iPhone and Apple Watch." lede="For when Brent is away from the ceiling. Nothing sends without his yes.">
       <div className="vcr-dev">
         <figure>
-          <R5Phone screen="lock" scale={0.7} look={look} />
+          <R5Phone screen="lock" scale={0.76} look={look} />
           <figcaption className="vcr-cap">
             <b>iPhone · a quiet notice</b>
             <span>No names or words until Face ID.</span>
           </figcaption>
         </figure>
         <figure>
-          <R5Phone screen="approve" scale={0.7} look={look} />
+          <R5Phone screen="approve" scale={0.76} look={look} />
           <figcaption className="vcr-cap">
             <b>iPhone · read and approve</b>
             <span>The whole letter, one clear yes.</span>
           </figcaption>
         </figure>
         <figure>
-          <R5Watch screen="approve" scale={1.3} look={look} />
+          <R5Watch screen="approve" scale={1.0} look={look} />
           <figcaption className="vcr-cap">
             <b>Watch · one decision</b>
             <span>One large target. Shown above true size.</span>
           </figcaption>
         </figure>
         <figure>
-          <R5Watch screen="wasThatYou" scale={1.3} look={look} />
+          <R5Watch screen="wasThatYou" scale={1.0} look={look} />
           <figcaption className="vcr-cap">
             <b>Watch · was that you?</b>
             <span>Watch proves it’s him, then “pay it”.</span>

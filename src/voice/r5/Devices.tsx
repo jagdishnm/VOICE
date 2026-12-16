@@ -168,7 +168,8 @@ export function R5Watch({ screen, scale = 1, look = "signature" }: { screen: Wat
           {screen === "approve" ? (
             <>
               <h3>Send to Sam?</h3>
-              <p>Reply and signed letter</p>
+              <p className="dv-wplat">“Tuesday works. 10, in my office.”</p>
+              <p className="dv-wmeta">+ signed letter, PDF</p>
               <button type="button" className="dv-wyes">
                 Send it
               </button>
@@ -187,7 +188,7 @@ export function R5Watch({ screen, scale = 1, look = "signature" }: { screen: Wat
           ) : screen === "wasThatYou" ? (
             <>
               <h3>Pay Kestrel $2,400?</h3>
-              <p>From checking ··4410</p>
+              <p className="dv-wplat">Invoice 2291 · from checking ··4410</p>
               <p className="dv-wcheck">
                 <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.3l2.6 2.5L11 4.2" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 It’s you
