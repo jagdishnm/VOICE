@@ -247,3 +247,10 @@
 .dv-wscreen .dv-wplat { margin-top: 6px; padding: 8px 11px; font-size: 14px; }
 .dv-wscreen .dv-wmeta { font-size: 13px; }
 .dv-wscreen h3 { margin-top: 4px; }
+
+/* Signature line: the same gesture as the ceiling, at phone size */
+.dv-sig { display: flex; align-items: center; gap: 10px; margin: 2px 2px 4px; }
+.dv-sig .dv-sigline { flex: 1; width: auto; height: 44px; margin: 0; }
+.dv-sig .dv-sigline path { stroke-width: 2.6; vector-effect: non-scaling-stroke; }
+.dv-sig > span { flex: none; font-size: 14px; font-weight: 600; color: var(--signal-text, var(--signal)); }
+.dv-sig .dv-sigline path { stroke-width: 3.2; }

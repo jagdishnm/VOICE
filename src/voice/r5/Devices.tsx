@@ -139,7 +139,12 @@ export function R5Phone({ screen, scale = 1, look = "signature", voice }: { scre
                   </span>
                 )}
                 {voice === "sig" ? (
-                  <svg className="dv-sigline" viewBox="0 0 300 30" aria-hidden="true"><path d="M2 22 C 80 20, 160 24, 228 21 C 240 20, 246 12, 240 9 C 233 6, 228 16, 236 22 L 246 26 L 270 6" /></svg>
+                  <div className="dv-sig" aria-hidden="true">
+                    <svg className="dv-sigline" viewBox="0 0 280 44" preserveAspectRatio="xMinYMid meet">
+                      <path d="M4 32 C 60 30, 120 34, 176 31 C 192 30, 204 27, 208 20 C 212 12, 204 8, 199 13 C 194 19, 200 29, 212 33 L 222 37 L 250 9" />
+                    </svg>
+                    <span>Your yes signs it</span>
+                  </div>
                 ) : null}
                 <button type="button" className="dv-ios-yes">Send it</button>
                 <div className="dv-ios-plain">
