@@ -103,57 +103,56 @@ function tidePetal(t: number, i: number) {
   return v;
 }
 
-/** Daylight · Tide. listen: three tints swell. think: they braid across each other. done: they settle into one calm band.
-    Each tint is densest on the waterline and thins toward its edge, with a hairline rim, so overlaps read as clean colour. */
-export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d6", "#f0a24a", "#e2668c"] }: { width?: number; height?: number; calm?: boolean; phase?: Phase; colors?: string[] }) {
+/** Daylight · Tide. Rounded capsules filled with one flowing gradient through Daylight's tints.
+    listen: capsules rise with each phrase and rest as dots in the pause. think: a slow swell travels across.
+    done: they settle into one even, calm band. */
+export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d6", "#4fc0b8", "#f0a24a", "#e2668c"] }: { width?: number; height?: number; calm?: boolean; phase?: Phase; colors?: string[] }) {
   const ph: Phase = phase ?? (calm ? "rest" : "listen");
   const uid = useId().replace(/:/g, "");
   const mid = height / 2;
-  const step = Math.max(2, Math.round(width / 190));
-  const layer = (i: number) => {
-    const k = 1 - i * 0.22;
-    let top = `M0 ${mid}`;
-    let bot = "";
-    for (let x = 0; x <= width; x += step) {
-      const t = x / width;
-      let up: number;
-      let off = 0;
-      if (ph === "listen") up = tidePetal(t, i) * height * 0.44;
-      else if (ph === "think") {
-        up = height * 0.1 * Math.sin(Math.PI * t);
-        off = height * 0.22 * Math.sin(t * 9 + (i * 2 * Math.PI) / 3) * Math.sin(Math.PI * t);
-      } else if (ph === "done") up = height * (0.07 - i * 0.02) * Math.sin(Math.PI * t);
-      else up = height * 0.04 * Math.sin(Math.PI * t);
-      top += ` L${x} ${(mid + off - up).toFixed(1)}`;
-      bot = ` L${x} ${(mid + off + up).toFixed(1)}` + bot;
-    }
-    return top + bot + "Z";
-  };
-  const cols = ph === "done" ? [colors[0]] : colors;
-  const core = ph === "done" ? 0.62 : 0.5;
+  const small = width < 200;
+  const bw = small ? 3.2 : 11;
+  const gapW = small ? 2.4 : 7;
+  const n = Math.max(6, Math.floor((width + gapW) / (bw + gapW)));
+  const x0 = (width - (n * bw + (n - 1) * gapW)) / 2;
+  const minH = bw;
+  const bars = Array.from({ length: n }, (_, j) => {
+    const t = (j + 0.5) / n;
+    let h: number;
+    if (ph === "listen") {
+      const v = Math.max(tidePetal(t, 0), tidePetal(t, 1) * 1.05, tidePetal(t, 2) * 1.1);
+      h = v * height * 0.92 * (0.8 + 0.2 * Math.abs(Math.sin(t * 41 + 0.6)));
+    } else if (ph === "think") h = height * (0.12 + 0.52 * Math.pow(Math.sin(t * 6.2 + 0.4), 2)) * Math.pow(Math.sin(Math.PI * t), 0.8);
+    else if (ph === "done") h = height * 0.16 * Math.pow(Math.sin(Math.PI * t), 0.35);
+    else h = 0;
+    h = Math.max(minH, h);
+    return { x: x0 + j * (bw + gapW), h };
+  });
   return (
     <svg className={`vf vf-tide is-${ph}`} viewBox={`0 0 ${width} ${height}`} width={width} height={height} aria-hidden="true">
       <defs>
-        {cols.map((col, i) => (
-          <linearGradient key={i} id={`${uid}t${i}`} x1="0" y1="0" x2="0" y2={height} gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor={col} stopOpacity={0.2} />
-            <stop offset="0.5" stopColor={col} stopOpacity={core} />
-            <stop offset="1" stopColor={col} stopOpacity={0.2} />
-          </linearGradient>
-        ))}
-        <linearGradient id={`${uid}ax`} x1="0" y1="0" x2={width} y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="currentColor" stopOpacity={0} />
-          <stop offset="0.12" stopColor="currentColor" stopOpacity={0.22} />
-          <stop offset="0.88" stopColor="currentColor" stopOpacity={0.22} />
-          <stop offset="1" stopColor="currentColor" stopOpacity={0} />
+        <linearGradient id={`${uid}g`} x1="0" y1="0" x2={width} y2="0" gradientUnits="userSpaceOnUse">
+          {colors.map((c, i) => (
+            <stop key={i} offset={i / (colors.length - 1)} stopColor={c} />
+          ))}
+        </linearGradient>
+        <linearGradient id={`${uid}s`} x1="0" y1="0" x2="0" y2={height} gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#ffffff" stopOpacity={0.35} />
+          <stop offset="0.5" stopColor="#ffffff" stopOpacity={0} />
         </linearGradient>
       </defs>
-      <g className="f-tints">
-        {cols.map((col, i) => (
-          <path key={i} d={layer(i)} fill={`url(#${uid}t${i})`} stroke={col} strokeOpacity={0.7} strokeWidth={width > 300 ? 1 : 0.6} strokeLinejoin="round" />
-        ))}
+      <g className="f-tints" fill={`url(#${uid}g)`} opacity={ph === "rest" ? 0.45 : 1}>
+        {ph === "done" ? (
+          <rect x={x0} y={mid - bw * 0.75} width={width - 2 * x0} height={bw * 1.5} rx={bw * 0.75} />
+        ) : (
+          bars.map((b, j) => <rect key={j} x={b.x} y={mid - b.h / 2} width={bw} height={b.h} rx={bw / 2} />)
+        )}
       </g>
-      <path d={`M0 ${mid} H${width}`} className="f-axis" style={{ stroke: `url(#${uid}ax)`, opacity: 1 }} />
+      {small || ph === "done" ? null : (
+        <g fill={`url(#${uid}s)`}>
+          {bars.map((b, j) => (b.h > minH * 2 ? <rect key={j} x={b.x} y={mid - b.h / 2} width={bw} height={b.h} rx={bw / 2} /> : null))}
+        </g>
+      )}
     </svg>
   );
 }
