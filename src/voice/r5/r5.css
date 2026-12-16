@@ -875,3 +875,5 @@
 .r5-thread .t-mesh { stroke-width: 0.8px !important; }
 .r5-thread.is-listen svg { filter: drop-shadow(0 0 6px rgba(125,140,255,0.35)); }
 .r5-thread .t-mesh { stroke-width: 0.6px !important; }
+.r5-thread.is-think svg, .r5-thread.is-done svg { filter: drop-shadow(0 0 5px rgba(125,140,255,0.3)); }
+.r5-thread.is-done .t-mesh, .r5-thread.is-think .t-mesh { stroke-dasharray: none !important; animation: none !important; }

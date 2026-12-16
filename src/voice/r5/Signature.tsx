@@ -82,23 +82,39 @@ const RIBBONS = [
   { c: "#8796ff", y: 41, amp: 18, f: 1.8, p: 2.1, w: 14, n: 20, o: 0.42 },
   { c: "#5fc7b8", y: 50, amp: 13, f: 2.7, p: 3.6, w: 18, n: 20, o: 0.3 },
 ];
-const LISTEN_STRANDS = RIBBONS.flatMap((r) =>
-  Array.from({ length: r.n }, (_, k) => {
-    const u = k / (r.n - 1) - 0.5;
-    let d = "";
-    for (let x = 0; x <= 1000; x += 5) {
-      const t = x / 1000;
-      const band = BANDS.find(([a0, z]) => x > a0 && x < z);
-      const g = band ? band[2] * Math.sin((Math.PI * (x - band[0])) / (band[1] - band[0])) : 0;
-      const env = (0.3 + 0.7 * g) * Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, t))), 0.5);
-      const flow = Math.sin(2 * Math.PI * r.f * t + r.p) * 0.75 + Math.sin(2 * Math.PI * r.f * 2.1 * t + r.p * 1.7) * 0.25;
-      const twist = Math.sin(2 * Math.PI * 1.3 * t + r.p);
-      const y = r.y - r.amp * env * flow + r.w * u * twist * (0.5 + 0.5 * env);
-      d += `${x ? " L" : "M"}${x} ${y.toFixed(1)}`;
-    }
-    return { d, o: r.o * (0.35 + 0.65 * (1 - Math.abs(u) * 1.5)), c: r.c };
-  }),
-);
+/** mode: listen (swelling with speech), think (ribbons braid and converge into one line on the right),
+    done (all three lie flat as one bright line). */
+function meshStrands(mode: "listen" | "think" | "done") {
+  return RIBBONS.flatMap((r, ri) =>
+    Array.from({ length: r.n }, (_, k) => {
+      const u = k / (r.n - 1) - 0.5;
+      let d = "";
+      for (let x = 0; x <= 1000; x += 5) {
+        const t = x / 1000;
+        let y: number;
+        if (mode === "listen") {
+          const band = BANDS.find(([a0, z]) => x > a0 && x < z);
+          const g = band ? band[2] * Math.sin((Math.PI * (x - band[0])) / (band[1] - band[0])) : 0;
+          const env = (0.3 + 0.7 * g) * Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, t))), 0.5);
+          const flow = Math.sin(2 * Math.PI * r.f * t + r.p) * 0.75 + Math.sin(2 * Math.PI * r.f * 2.1 * t + r.p * 1.7) * 0.25;
+          const twist = Math.sin(2 * Math.PI * 1.3 * t + r.p);
+          y = r.y - r.amp * env * flow + r.w * u * twist * (0.5 + 0.5 * env);
+        } else if (mode === "think") {
+          const conv = Math.pow(Math.max(0, 1 - t / 0.82), 1.2); // 1 at left, 0 by 82%
+          const braid = Math.sin(2 * Math.PI * 1.6 * t + ri * 2.1);
+          y = 40 + ((r.y - 40) * 0.6 + 19 * braid) * conv + r.w * 0.6 * u * conv * Math.cos(2 * Math.PI * 1.6 * t + ri);
+        } else {
+          y = 40 + r.w * 0.12 * u + (ri - 1) * 1.2;
+        }
+        d += `${x ? " L" : "M"}${x} ${y.toFixed(1)}`;
+      }
+      return { d, o: r.o * (0.35 + 0.65 * (1 - Math.abs(u) * 1.5)) * (mode === "done" ? 0.55 : 1), c: r.c };
+    }),
+  );
+}
+const LISTEN_STRANDS = meshStrands("listen");
+const THINK_MESH = meshStrands("think");
+const DONE_MESH = meshStrands("done");
 const THINK_BASE: [number, number, number][] = [[14, 64, 50], [40, 16, 26], [66, 28, 34]];
 const THINK_STRANDS = THINK_BASE.flatMap(([a, b2, c], i) =>
   [-6, -3, 0, 3, 6].map((o) => ({
@@ -120,14 +136,17 @@ export function Thread({ state }: { state: ThreadState }) {
           : null}
         {state === "think" ? (
           <>
-            {THINK_STRANDS.map((st, i) => (
-              <path key={i} className={`t-hair s${st.s}`} d={st.d} style={{ opacity: st.o }} />
-            ))}
+            {THINK_MESH.map((st, i) => <path key={i} className="t-hair t-mesh" d={st.d} style={{ opacity: st.o, stroke: st.c }} />)}
             <path className="t-main" d="M820 40 H1000" />
           </>
         ) : null}
         {state === "sign" ? <path className="t-main t-ink" d={SIGN_D} /> : null}
-        {state === "done" ? <path className="t-main" d="M0 40 H1000" /> : null}
+        {state === "done" ? (
+          <>
+            {DONE_MESH.map((st, i) => <path key={i} className="t-hair t-mesh" d={st.d} style={{ opacity: st.o, stroke: st.c }} />)}
+            <path className="t-main" d="M0 40 H1000" />
+          </>
+        ) : null}
         {state === "open" ? (
           <>
             <path className="t-main" d="M0 40 H620" />
