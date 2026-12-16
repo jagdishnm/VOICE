@@ -350,3 +350,20 @@
 .r4b .r4-watch { zoom: 0.78; }
 .r4b .r4-devices.is-watch .r4-watch { zoom: 0.8; }
 .r4c .r4-devices.is-watch .r4-watch { zoom: 1.2; }
+
+/* Daylight · cross-check, decluttered: a shorter lede, a ruled table instead of filled rows,
+   and quieter secondary commands so the one next step leads. */
+.r4c.is-crossCheck .r4c-split { grid-template-columns: 430px 1fr; gap: 80px; }
+.r4c.is-crossCheck .r4c-split > section:first-child { gap: 26px; }
+.r4c.is-crossCheck .r4-say { font-size: 54px; line-height: 1.06; }
+.r4c.is-crossCheck .r4-more { font-size: 23px; line-height: 1.5; color: var(--muted); max-width: 400px; }
+.r4c.is-crossCheck .r4c-card { padding: 28px 40px 20px; }
+.r4c.is-crossCheck .r4-compare { border-spacing: 0; }
+.r4c.is-crossCheck .r4-compare tbody tr > * { background: none; border-radius: 0 !important; padding: 20px 14px; border-top: 1px solid #ebe7e0; }
+.r4c.is-crossCheck .r4-compare thead th { padding-bottom: 14px; }
+.r4c.is-crossCheck .r4-compare th:first-child, .r4c.is-crossCheck .r4-compare td:first-child { padding-left: 0; }
+.r4c.is-crossCheck .r4-compare td { color: var(--muted); }
+.r4c.is-crossCheck .r4-compare td:last-child { color: var(--text); font-weight: 600; }
+.r4c.is-crossCheck .r4c-caption span { color: var(--muted); font-size: 20px; }
+.r4c.is-crossCheck .r4-cmd { height: 58px; padding: 0 24px; font-size: 22px; }
+.r4c.is-crossCheck .r4-cmd:not(.is-primary) { background: none; box-shadow: inset 0 0 0 1.5px #dcd8d0; }

@@ -178,7 +178,7 @@ export function Daylight({ screen }: { screen: R4Screen }) {
         <main className="r4c-split">
           <section>
             <h1 className="r4-say">{s.say}</h1>
-            {s.more ? <p className="r4-more">{s.more}</p> : null}
+            {s.short ?? s.more ? <p className="r4-more">{s.short ?? s.more}</p> : null}
           </section>
           <section className="r4c-card">
             <SceneObject obj={s.obj} />

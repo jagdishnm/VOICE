@@ -40,6 +40,8 @@ export interface Scene {
   say: string;
   /** The plain-language follow-up line. */
   more?: string;
+  /** A shorter supporting line for layouts with a narrow text column. */
+  short?: string;
   /** Who is talking in the caption. */
   who?: "VOICE" | "Brent";
   obj: Obj;
@@ -191,6 +193,7 @@ export const SCENES: Record<R4Screen, Scene> = {
   },
   crossCheck: {
     status: "Contract read · 2 open questions", tone: "turn", right: "Wed, Dec 16 · 7:52 am MST", say: "Two details need checking before you sign.", more: "You asked what changed in the Northwind contract. Claude and Gemini read it separately; your files and Arizona Corporation Commission settle three points. I can’t give legal advice.",
+    short: "Claude and Gemini read the Northwind contract separately. Your files settle three points. I can’t give legal advice.",
     obj: { kind: "compare" }, cmds: [{ word: "Ask Sam about Schedule 2", spoken: true, primary: true }, { word: "Read me clause 7" }, { word: "Not now" }], hint: "Or say it your own way.", rail: -1,
   },
   payment: {
