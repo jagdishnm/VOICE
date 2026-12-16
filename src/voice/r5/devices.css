@@ -1255,3 +1255,14 @@
 .dv-sm-base.is-hidden { visibility: hidden; }
 .dv-ink-voice { height: 130px; } .dv-ink-voice .iv-ink { stroke-width: 2.6; }
 .dv-ink-voice .iv-ink { stroke: url(#ivFade); stroke-width: 2.4; }
+
+/* Signature Watch: the same ink idea as the phone, a ghost signature on the line, the nib waiting */
+.dv-wsig { position: relative; display: block; width: 150px; }
+.dv-wsig .dv-signmark.is-watch { width: 150px !important; height: 42px !important; margin: 0 !important; }
+.dv-wsig .dv-signmark .s-ink { stroke: rgba(242,238,230,0.42) !important; stroke-dasharray: 0.6 1.3; stroke-width: 2 !important; }
+.dv-wsig .dv-signmark .s-tick { stroke: transparent !important; }
+.dv-wsig-base { display: block; margin-top: 4px; height: 1px; background: rgba(242,238,230,0.22); }
+.dv-wsig-nib { position: absolute; left: 6px; bottom: -3px; width: 7px; height: 7px; border-radius: 50%; background: #ff5c39; box-shadow: 0 0 0 4px rgba(255,92,57,0.18); }
+.dv-wv.is-sig .dv-wv-presence { height: 56px !important; align-content: end; }
+.dv-wsig .dv-signmark .s-ink { stroke: rgba(242,238,230,0.58) !important; }
+.dv-wv.is-sig .dv-wv-presence { margin-bottom: 16px !important; }

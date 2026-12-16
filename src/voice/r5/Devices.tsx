@@ -338,7 +338,7 @@ export function R5Watch({ screen, scale = 1, look = "signature", voice }: { scre
               <h3>Send to Sam?</h3>
               <p className="dv-wv-sub">Tuesday, 10 am</p>
               <div className="dv-wv-presence" aria-hidden="true">
-                {voice === "sig" ? <SignMark className="is-watch" /> : voice === "day" ? <Tide width={160} height={70} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={64} rings={9} phase="rest" />}
+                {voice === "sig" ? <span className="dv-wsig"><SignMark className="is-watch" /><i className="dv-wsig-base" /><i className="dv-wsig-nib" /></span> : voice === "day" ? <Tide width={160} height={70} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={64} rings={9} phase="rest" />}
               </div>
               <p className="dv-wv-say">Say <b>“send it”</b></p>
             </div>
@@ -362,7 +362,7 @@ export function R5Watch({ screen, scale = 1, look = "signature", voice }: { scre
               <h3>Pay Kestrel $2,400?</h3>
               <p className="dv-wv-sub">✓ It’s you</p>
               <div className="dv-wv-presence" aria-hidden="true">
-                {voice === "sig" ? <MiniSilk /> : voice === "day" ? <Tide width={160} height={70} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={64} rings={9} phase="listen" />}
+                {voice === "sig" ? <span className="dv-wsig"><SignMark className="is-watch" /><i className="dv-wsig-base" /><i className="dv-wsig-nib" /></span> : voice === "day" ? <Tide width={160} height={70} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={64} rings={9} phase="listen" />}
               </div>
               <p className="dv-wv-say">Say <b>“pay it”</b></p>
             </div>
