@@ -33,55 +33,51 @@ function SignMark({ className }: { className?: string }) {
 
 /** The approval exactly as each direction draws it on the ceiling, set inside an iOS app frame. */
 const TURN_TIDE = ["#3f97d6", "#4fc0b8", "#f0a24a", "#e2668c"];
-/** The other voice-only moments on iPhone: listening, the stop window, and the honest outcome. */
-function VoiceFlow({ voice, step }: { voice: Voice; step: "vListen" | "vSend" | "vDone" }) {
-  const presence = (phase: "listen" | "think" | "done" | "rest") =>
-    voice === "sig" ? (phase === "done" ? <SignMark /> : <Thread state={phase === "think" ? "think" : "listen"} />)
-    : voice === "day" ? <Tide width={300} height={130} phase={phase} colors={TURN_TIDE} />
-    : <ContourHalo size={120} rings={11} phase={phase} />;
-  if (step === "vListen")
-    return (
-      <div className={`dv-va is-${voice} is-listen`}>
-        <p className="dv-va-who">VOICE · listening</p>
-        <h2 className="dv-va-heard">“Reply to Sam. <span>Tuesday works…</span>”</h2>
-        <div className="dv-va-presence" aria-hidden="true">{presence("listen")}</div>
-        <div className="dv-va-act"><span className="dv-va-act-say"><i aria-hidden="true" />say</span><b>“stop”</b></div>
-      </div>
-    );
-  if (step === "vSend")
-    return (
-      <div className={`dv-va is-${voice} is-send`}>
-        <p className="dv-va-who">VOICE</p>
-        <h2 className="dv-va-say">Sending to Sam.</h2>
-        <p className="dv-va-count"><b>4</b><span>seconds to stop</span></p>
-        <div className="dv-va-presence" aria-hidden="true">{presence("think")}</div>
-        <div className="dv-va-act"><span className="dv-va-act-say"><i aria-hidden="true" />say</span><b>“stop”</b></div>
-      </div>
-    );
+/** Reference-led voice screens: one soft gradient card, calm type, the presence glowing inside,
+    and beneath it a single listening puck with the word to say. */
+type VStep = "vListen" | "approve" | "vSend" | "vDone";
+function VoiceCard({ voice, step }: { voice: Voice; step: VStep }) {
+  const phase = step === "vListen" ? "listen" : step === "vSend" ? "think" : step === "vDone" ? "done" : "rest";
+  const presence =
+    voice === "sig" ? (step === "vDone" || step === "approve" ? <SignMark /> : <Thread state={step === "vSend" ? "think" : "listen"} />)
+    : voice === "day" ? <Tide width={280} height={110} phase={phase === "rest" ? "listen" : phase} colors={TURN_TIDE} />
+    : <ContourHalo size={150} rings={11} phase={phase} />;
+  const copy = {
+    vListen: { t: "“Reply to Sam. Tuesday works…”", s: "Listening", say: "stop", alt: "" },
+    approve: { t: "Send to Sam?", s: "Tuesday at 10, with the signed letter.", say: "send it", alt: "or “change” · “cancel”" },
+    vSend: { t: "Sending to Sam", s: "", say: "stop", alt: "" },
+    vDone: { t: "Sent to Sam", s: "Delivered and filed. Opened: email can’t tell.", say: "", alt: "" },
+  }[step];
   return (
-    <div className={`dv-va is-${voice} is-done`}>
-      <p className="dv-va-who">VOICE</p>
-      <h2 className="dv-va-say">Sent to Sam.</h2>
-      <p className="dv-va-letter">Delivered and filed. Opened: email can’t tell.</p>
-      <div className="dv-va-presence" aria-hidden="true">{presence("done")}</div>
-      
+    <div className={`dv-vr is-${voice} is-${step}`}>
+      <div className="dv-vr-card">
+        <div className="dv-vr-text">
+          {copy.s && step === "vListen" ? <p className="dv-vr-kick">{copy.s}</p> : null}
+          <h2 className="dv-vr-title">{copy.t}</h2>
+          {copy.s && step !== "vListen" ? <p className="dv-vr-sub">{copy.s}</p> : null}
+        </div>
+        {step === "vSend" ? <p className="dv-vr-count">4<span>seconds to stop</span></p> : null}
+        <div className="dv-vr-orb" aria-hidden="true">{presence}</div>
+      </div>
+      <div className="dv-vr-foot">
+        <span className={`dv-vr-puck${step === "vDone" ? " is-done" : ""}`} aria-hidden="true">
+          {step === "vDone" ? (
+            <svg width="22" height="22" viewBox="0 0 22 22"><path d="M5 11.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          ) : (
+            <><i /><i /><i /><i /></>
+          )}
+        </span>
+        {copy.say ? <p className="dv-vr-say">Say <b>“{copy.say}”</b></p> : <p className="dv-vr-say is-quiet">I’ll tell you when Sam replies</p>}
+        {copy.alt ? <p className="dv-vr-alt">{copy.alt}</p> : null}
+      </div>
     </div>
   );
 }
-
+function VoiceFlow({ voice, step }: { voice: Voice; step: "vListen" | "vSend" | "vDone" }) {
+  return <VoiceCard voice={voice} step={step} />;
+}
 function ThemedApproval({ voice }: { voice: Voice }) {
-  return (
-    <div className={`dv-va is-${voice}`}>
-      <p className="dv-va-who">VOICE</p>
-      <h2 className="dv-va-say">Send to Sam?</h2>
-      <p className="dv-va-letter">Tuesday at 10, with the signed letter.</p>
-      <p className="dv-va-meta">To Sam Whitfield · files to Correspondence</p>
-      <div className="dv-va-presence" aria-hidden="true">
-        {voice === "sig" ? <SignMark /> : voice === "day" ? <Tide width={300} height={130} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={120} rings={11} phase="rest" />}
-      </div>
-      <div className="dv-va-act"><span className="dv-va-act-say"><i aria-hidden="true" />say</span><b>“send it”</b><span className="dv-va-act-alt">or “change” · “cancel”</span></div>
-    </div>
-  );
+  return <VoiceCard voice={voice} step="approve" />;
 }
 
 /** The direction's own voice object, drawn small inside the VOICE app. */
