@@ -336,13 +336,14 @@ export { R5Identity as Identity } from "../voice-design-exploration/Round5";
 
 /* ---------- 03 What changes between the two directions ---------- */
 const DIFF: [string, string, string][] = [
-  ["Ground", "Night #0E0E0D, one open stage", "Navy #0B0D14, one main column; tasks switch on request"],
-  ["“Your yes” colour", "Vermilion #FF5C39, nowhere else", "Lavender #A99EFF, nowhere else"],
+  ["Ground", "Night #0E0E0D, one open stage", "Day: a light blue-grey ledger #F2F4F7 with white sheets; tasks switch on request"],
+  ["“Your yes” colour", "Vermilion #FF5C39, nowhere else", "Near-black buttons; one blue #1D5FBF marks only the live step"],
   ["What VOICE says", "Atkinson Next SemiBold 80, one sentence", "Atkinson Next Bold 62, with a supporting line"],
-  ["Approval", "A bone paper letter and a hand-drawn signature line", "A structured dark card; the rail lights “Your yes”"],
+  ["Approval", "A bone paper letter and a hand-drawn signature line", "A white sheet with a 1px edge; the rail lights “Your yes” in blue"],
   ["Progress", "Stations on the line; dot-matrix countdown", "A five-stop rail and the same stations; a numeric countdown"],
   ["Resting", "A dot-matrix clock and a clear “ready” and privacy line", "A large clock; other tasks only when asked"],
-  ["Voice bar", "A caption under a hairline", "A pill with a live waveform"],
+  ["Voice bar", "A caption under a hairline", "A bordered bar with a live dot field"],
+  ["When it suits", "Night and a dim room: warm dark, low glare", "Daytime, family or carers in the room: the light ledger"],
 ];
 
 export function Differences(p: P) {

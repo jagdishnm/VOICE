@@ -20,7 +20,8 @@
 .vcon-card em { font-style: normal; font-size: 15px; color: #77726a; }
 /* each concept sits on its own direction's ground */
 .t-night .vcon-draw { background: #0e0e0d; color: #f2eee6; }
-.t-navy .vcon-draw { background: #0b0d14; color: #a99eff; }
+.t-navy .vcon-draw { background: #f2f4f7; color: #1d5fbf; }
+.t-navy .vcon-draw figcaption { color: #0a0a0a; }
 .t-ember .vcon-draw { background: #1a0f0a; color: #ff9b45; }
 .t-day .vcon-draw { background: #f4f1ec; }
 .t-ink .vcon-draw { background: #0f0e0c; color: #f2eee6; }
@@ -56,3 +57,6 @@
 .vcon:not(.is-pair) .vcon-card:first-child > small { padding-top: 32px !important; }
 .vcon:not(.is-pair) .vcon-card:first-child .vcon-draw figure { min-height: 260px; }
 .vcon-draw .r5-thread .t-knot svg { width: 18px !important; height: 18px !important; flex: none; }
+/* Premium pass: sentence-case labels, no tracking. */
+.vcon-card small { letter-spacing: 0; text-transform: none; font-size: 17px; font-weight: 600; }
+.vcon-draw figcaption b { letter-spacing: 0; text-transform: none; font-size: 13px; font-weight: 700; opacity: 0.85; }

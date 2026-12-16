@@ -672,3 +672,68 @@
 .r5.q-quiet .r5-top, .r5.q-quiet .r5-cap { opacity: 0.8; }
 .r5.q-quiet .r5-rest .r5-say { color: var(--muted); }
 .r5.q-quiet .r5-dots .is-on { fill: var(--muted); }
+
+/* =====================================================================================
+   Premium pass (design-taste app rules, 2026-12-16)
+   Signature: nothing floats at rest, sentence-case labels, one tracked label at most.
+   Console becomes "the Ledger": a light, achromatic daytime screen. Ink chrome, white sheets
+   with a 1px edge, one blue on the live step only, near-black primary. No navy, no violet.
+   ===================================================================================== */
+.r5-sheet, .r5-folio { box-shadow: inset 0 0 0 1px rgba(22, 21, 18, 0.06); }
+.r5-folio-ghost { box-shadow: none; }
+.r5-folio-ghost span, .r5-folio-exec dt, .r5-ed-cols h3, .r5-ed-kicker { text-transform: none; letter-spacing: 0; }
+.r5-folio-k { text-transform: none; letter-spacing: 0; font-size: 19px; font-weight: 700; }
+.r5-folio-exec dt { font-size: 15px; font-weight: 600; }
+.r5-ed-kicker { font-size: 20px; font-weight: 600; }
+.r5-ed-cols h3 { font-size: 18px; font-weight: 600; }
+.r5-caption b { letter-spacing: 0; }
+
+.r5.r5c {
+  --ground: #f2f4f7; --surface: #ffffff; --raised: #e9ecf1; --text: #0a0a0a; --ink: #0a0a0a; --bg: #ffffff;
+  --muted: #474c55; --faint: #676c76; --hair: #dde1e7; --line: #c6ccd4;
+  --signal: #1d5fbf; --negative: #c4242a; --paper: #ffffff; --paper-ink: #0a0a0a;
+  background: var(--ground); color: var(--text);
+}
+.r5c-side { background: var(--ground); }
+.r5c-side li.is-current { background: var(--surface); box-shadow: inset 0 0 0 1px var(--hair); }
+.r5c-rail li { background: var(--surface); box-shadow: inset 0 0 0 1px var(--hair); color: var(--faint); }
+.r5c-rail li.is-now { background: var(--text); color: #fff; box-shadow: none; }
+.r5c-rail li.is-turn { background: var(--signal); color: #fff; box-shadow: none; }
+.r5c-rail li.is-fail { background: #fdecea; color: #8a1a1e; box-shadow: none; }
+.r5c .r5-sheet, .r5c .r5-object, .r5c .r5-folio { background: var(--surface); border-radius: 12px; box-shadow: none; border: 1px solid var(--hair); }
+.r5c .r5-sheet .r4-badge { background: #e7effa; color: #123f80; }
+.r5c.tone-turn .r5-sheet .r4-badge { background: #e7effa; color: #123f80; }
+.r5c .r5-sheet .r4-letter ins { background: rgba(29, 95, 191, 0.12); }
+.r5c .r5-sheet .r4-av { background: var(--raised); }
+.r5c .r4-letter footer .r4-doc > i { background: #0a0a0a; color: #fff; }
+.r5c .r5-cap { background: var(--surface); box-shadow: inset 0 0 0 1px var(--hair); border-radius: 12px; }
+.r5c .r5-caption b { color: var(--muted); }
+.r5c .r4-cmd { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 10px; }
+.r5c .r4-cmd.is-primary, .r5c .r4-cmd.is-spoken.is-primary { background: var(--text); color: #fff; border-color: var(--text); }
+.r5c .r4-dec, .r5c .r4-key, .r5c .r4-compare tbody tr > * { background: var(--raised); }
+.r5c .r5-dots .is-off { fill: rgba(10, 10, 10, 0.07); }
+.r5c.q-quiet .r5-dots .is-on { fill: rgba(10, 10, 10, 0.4); }
+.r5c .r5-bubble.is-them { background: var(--raised); }
+.r5c .r5-bubble.is-me { background: var(--text); color: #fff; }
+.r5c .r5-avail i { box-shadow: 0 0 0 5px rgba(10, 10, 10, 0.08); }
+.r5c .r5-dot { box-shadow: 0 0 0 8px rgba(10, 10, 10, 0.06); }
+.r5c .r5-unsure { text-decoration-color: var(--signal); }
+.r5c .r5-vrow { background: var(--surface); box-shadow: inset 0 0 0 1px var(--hair); }
+.r5c .r5-vgroup.is-fail .r5-vrow { box-shadow: inset 3px 0 0 var(--negative), inset 0 0 0 1px var(--hair); }
+.r5c .r5-vgroup.is-unknown .r5-vrow { box-shadow: inset 3px 0 0 var(--muted), inset 0 0 0 1px var(--hair); }
+.r5c .r5-card { background: var(--surface); box-shadow: inset 0 0 0 1px var(--hair); border-radius: 12px; }
+.r5c .r5-object { border: 1px solid var(--hair); }
+
+/* Console devices follow the Ledger */
+.r5d-console { --ground: #f2f4f7; --raised: #ffffff; --text: #0a0a0a; --muted: #474c55; --signal: #1d5fbf; --negative: #c4242a; }
+.r5d-console .r5d-sheet { background: #ffffff; color: #0a0a0a; box-shadow: inset 0 0 0 1px #dde1e7; }
+.r5d-console .r5d-sheet footer { border-top-color: #e6e9ee; }
+.r5d-console .r5d-sheet small { color: #676c76; }
+.r5d-console .r5d-actions button { background: #ffffff; color: #0a0a0a; border: 1px solid #c6ccd4; }
+.r5d-console .r5d-actions button.is-yes, .r5d-console .r5d-wscreen button.is-yes { background: #0a0a0a; color: #fff; border-color: #0a0a0a; }
+.r5d-console .r5d-note { background: #ffffff; box-shadow: inset 0 0 0 1px #dde1e7; }
+.r5d-console .r5d-wscreen button.is-me, .r5d-console .r5d-tick { background: #0a0a0a; color: #fff; }
+/* The Watch face stays black in both directions; Console keeps its blue, lifted for black. */
+.r5d-watch.r5d-console { --ground: #000; --raised: #1c1c1e; --text: #ffffff; --muted: #a1a1a6; --signal: #5b9bff; }
+.r5d-watch.r5d-console .r5d-wscreen button.is-yes, .r5d-watch.r5d-console .r5d-wscreen button.is-me { background: #ffffff; color: #000; border-color: #ffffff; }
+.r5d-watch.r5d-console .r5d-tick { background: #ffffff; color: #000; }
