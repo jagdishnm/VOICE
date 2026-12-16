@@ -72,7 +72,7 @@ export function Principles(p: P) {
 /* ---------- 02 Direction comparison ---------- */
 const DIRS: { name: string; tag: string; rec?: boolean; proves: string; risk: string; look: (s: R4Screen) => ReactNode }[] = [
   { name: "Signature", tag: "Direction 01 · Recommended", rec: true, proves: "Calm, personal, distinctive. One thing at a time; VOICE is a line that ends in Brent’s signature, and vermilion only ever means “your yes”.", risk: "The most restrained, so it depends on the type and the line being executed precisely.", look: (s) => <Signature screen={s} /> },
-  { name: "Daylight", tag: "Direction 02", proves: "Friendly and open, for the day. Warm morning paper, Hanken Grotesk, and a tide of gradient capsules that rise with Brent’s voice.", risk: "A capsule meter is a familiar voice object, and a bright screen is hard on the eyes in a dark room at night.", look: (s) => <Daylight screen={s} /> },
+  { name: "Daylight", tag: "Direction 02", proves: "Friendly and open, for the day. Warm morning paper, Hanken Grotesk, and an aurora of soft light that swells with Brent’s voice.", risk: "An aurora waveform is close to Siri’s, and a bright screen is hard on the eyes in a dark room at night.", look: (s) => <Daylight screen={s} /> },
   { name: "Ember", tag: "Direction 03", proves: "Warm and human, for the evening. A dark room, Instrument Sans, and one glowing ember that is VOICE. During the stop window its ring drains, so the time left to stop is the light itself.", risk: "The halo can read as an orb, the category default. Two columns hold less, so long letters scroll on the card.", look: (s) => <Ember screen={s} /> },
 ];
 
@@ -340,7 +340,7 @@ const DIFF: [string, string, string, string][] = [
   ["Ground", "Night #0E0E0D, one open stage", "Warm morning paper #F6F1EA with white sheets", "A warm dark room #0C0806, with a dark card beside the words"],
   ["“Your yes” colour", "Vermilion #FF5C39, nowhere else", "Rose #C0266D, on the one main command", "Amber #FF9F45, only on the one main command"],
   ["What VOICE says", "Atkinson Hyperlegible Next SemiBold 80, one sentence", "Hanken Grotesk, one sentence under the tide", "Instrument Sans 60–80, a subtitle in the left column"],
-  ["Voice object", "The Living Thread: one fine line", "The Tide: gradient capsules that rise, swell and join into one band", "The Ember: a halo that ripples, turns and seals"],
+  ["Voice object", "The Living Thread: one fine line", "The Tide: four strands of light that swell, braid and join into one band", "The Ember: a halo that ripples, turns and seals"],
   ["Approval", "A bone paper letter and a hand-drawn signature line", "A white sheet you could pick up; version 1 fanned behind version 2", "The letter on a dark card beside what VOICE is saying"],
   ["Progress", "Stations on the line; dot-matrix countdown", "The same stations, with the tide in the bottom bar", "The same stations; the ring around the ember drains during the stop window"],
   ["When it suits", "Night and a dim room: warm dark, low glare", "Daytime, with family or carers in the room", "Evenings: the warmest, most human of the three"],
@@ -441,11 +441,11 @@ export function K6Access(p: P) { return <Look4 {...p} screen="permissions" dir="
 type Intro = { tint?: string; n: string; title: string; lede: string; ground: string; ink: string; font: string; object: (ph: "listen" | "think" | "done") => ReactNode; acts: [string, string, string]; swatches: [string, string][]; sample: string; best: string; risk: string };
 const INTROS: Record<"day" | "emb", Intro> = {
   day: {
-    n: "04 — Daylight · The idea", title: "Daylight. Morning light on paper.", lede: "A bright, friendly room. VOICE is a row of light: rounded capsules in one gradient that rise with Brent’s words. The letter is a sheet you could pick up.",
+    n: "04 — Daylight · The idea", title: "Daylight. Morning light on paper.", lede: "A bright, friendly room. VOICE is an aurora: four soft strands of light that swell and overlap as Brent speaks. The letter is a sheet you could pick up.",
     ground: "#F6F1EA", ink: "#14161B", font: "\"Hanken Grotesk\", system-ui, sans-serif",
-    object: (ph) => <Tide width={300} height={110} phase={ph} />, acts: ["Listening · capsules rise", "Thinking · a swell travels", "Done · one calm band"],
+    object: (ph) => <Tide width={300} height={110} phase={ph} />, acts: ["Listening · strands swell", "Thinking · strands braid", "Done · one calm band"],
     swatches: [["#F6F1EA", "Paper"], ["#14161B", "Ink"], ["#C0266D", "Your yes"], ["#1F6FB8", "Listening"]],
-    sample: "Your reply to Sam is ready.", best: "Daytime, with family or carers in the room.", risk: "Bright at night; a capsule meter is a familiar voice object.",
+    sample: "Your reply to Sam is ready.", best: "Daytime, with family or carers in the room.", risk: "Bright at night; the aurora is close to Siri’s waveform.",
   },
   emb: {
     n: "05 — Ember · The idea", title: "Ember. One warm light in a dark room.", lede: "A calm evening room. VOICE is a single glowing ember beside its words; during the stop window its ring drains, so the time left is the light itself.",
