@@ -3,7 +3,7 @@ import "../runbook.css";
 import "../envoy.css";
 import "./r4.css";
 import { ContourHalo, DotField, Tide, phaseOf } from "../VoiceForms";
-import { Commands, Compare, SCENES, SceneObject, Steps, type R4Screen, type Scene } from "./scenes";
+import { Commands, Compare, Mark, SCENES, SceneObject, Steps, type R4Screen, type Scene } from "./scenes";
 import { R5Access, R5Chat, R5Event } from "../r5/Signature";
 
 /** A misheard word: Brent's sentence, the one unsure word marked, then VOICE's question. */
@@ -22,12 +22,35 @@ function Clarify({ s }: { s: Scene }) {
   );
 }
 
+/** Progress and confirmation as a short ledger: one line per fact, and who confirmed it. */
+const OUTCOME: { k: string; by: string; st: "done" | "unknown" }[] = [
+  { k: "Approved", by: "By you, 9:41", st: "done" },
+  { k: "Sent", by: "Your mail service", st: "done" },
+  { k: "Delivered", by: "Sam’s mail service", st: "done" },
+  { k: "Filed", by: "01 Executive Office / Correspondence", st: "done" },
+  { k: "Opened", by: "Email can’t tell", st: "unknown" },
+];
+function Outcome() {
+  return (
+    <ol className="r4-outcome">
+      {OUTCOME.map((o) => (
+        <li key={o.k} className={`is-${o.st}`}>
+          <Mark state={o.st} />
+          <b>{o.k}</b>
+          <span>{o.by}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /** Calendar, Messages and access have their own objects; everything else uses the shared scene object. */
 function Body({ screen, s }: { screen: R4Screen; s: Scene }) {
   if (screen === "calendar") return <R5Event />;
   if (screen === "message") return <R5Chat />;
   if (screen === "permissions") return <R5Access />;
   if (screen === "crossCheck") return <Compare compact />;
+  if (screen === "delivered") return <Outcome />;
   return <SceneObject obj={s.obj} />;
 }
 

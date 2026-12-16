@@ -116,7 +116,7 @@ export const SCENES: Record<R4Screen, Scene> = {
     ] }, cmds: [{ word: "Stop", primary: true }], hint: "Nothing has left yet. Anyone can say “stop”.", rail: 3,
   },
   delivered: {
-    status: "Done", tone: "done", right: NOW, say: "Sent, delivered and filed.", more: "Each step below says who confirmed it. Email can’t tell me if Sam has opened it, so I’ll tell you when he replies.",
+    status: "Done", tone: "done", right: NOW, say: "Sent, delivered and filed.", more: "Each step below says who confirmed it. Email can’t tell me if Sam has opened it, so I’ll tell you when he replies.", short: "Each step shows who confirmed it.",
     obj: { kind: "journey", steps: [
       { label: "Approved", sub: "By you, 9:41", state: "done" },
       { label: "Sent", sub: "Your mail service confirmed", state: "done" },
@@ -293,7 +293,7 @@ export function Letter({ mode }: { mode: "plain" | "reading" | "changed" | "draf
   );
 }
 
-function Mark({ state }: { state: StepState }) {
+export function Mark({ state }: { state: StepState }) {
   return (
     <i className={`r4-mark is-${state}`} aria-hidden="true">
       {state === "done" ? (

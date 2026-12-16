@@ -414,3 +414,14 @@
 
 .r4-compare.is-compact th:first-child, .r4-compare.is-compact td:first-child { width: 28%; }
 .r4-compare.is-compact td:last-child { width: 30%; }
+
+/* Progress and confirmation: a short ledger */
+.r4-outcome { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.r4-outcome li { display: grid; grid-template-columns: 30px 150px 1fr; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid var(--hair, rgba(127, 127, 127, 0.18)); font-size: 21px; }
+.r4-outcome li:first-child { border-top: 0; padding-top: 4px; }
+.r4-outcome li:last-child { padding-bottom: 4px; }
+.r4-outcome .r4-mark { width: 26px; height: 26px; }
+.r4-outcome b { font-weight: 600; }
+.r4-outcome span { color: var(--muted); font-size: 19px; }
+.r4-outcome li.is-unknown b, .r4-outcome li.is-unknown span { color: var(--faint, var(--muted)); }
+.r4c.is-delivered .r4c-card, .r4a.is-delivered .r4a-card { padding: 30px 40px; }
