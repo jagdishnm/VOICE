@@ -545,7 +545,8 @@ export function Journey({ className, style }: P) {
 }
 
 /* ---------- 6 · iPhone and Apple Watch approval, per direction ---------- */
-function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "auto"; n: string; finish?: string }) {
+function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "auto" | "ios"; n: string; finish?: string }) {
+  const voice = finish === "vcr-acc-sig" ? "sig" : finish === "vcr-acc-day" ? "day" : finish === "vcr-acc-emb" ? "emb" : undefined;
   return (
     <Board {...p} className={`${finish ?? ""} ${className ?? ""}`} wide="is-wide" n={n} title="The same approval on iPhone and Apple Watch." lede="For when Brent is away from the ceiling. Nothing sends without his yes.">
       <div className="vcr-dev">
@@ -557,14 +558,14 @@ function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "a
           </figcaption>
         </figure>
         <figure>
-          <R5Phone screen="approve" scale={0.76} look="ios" />
+          <R5Phone screen="approve" scale={0.76} look="ios" voice={voice} />
           <figcaption className="vcr-cap">
             <b>iPhone · read and approve</b>
             <span>The whole letter, one clear yes.</span>
           </figcaption>
         </figure>
         <figure>
-          <R5Watch screen="approve" scale={1.0} look="ios" />
+          <R5Watch screen="approve" scale={1.0} look="ios" voice={voice} />
           <figcaption className="vcr-cap">
             <b>Watch · one decision</b>
             <span>One large target. Shown above true size.</span>

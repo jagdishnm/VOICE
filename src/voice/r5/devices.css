@@ -227,3 +227,23 @@
 .dv-ios-group > li { padding: 0 16px; }
 .dv-ios-foot { margin: -12px 8px 0; }
 .dv-phone .dv-screen .dv-ios-msg p { margin: 0 0 12px; } .dv-phone .dv-screen .dv-ios-msg p:last-child { margin: 0; }
+
+/* ---------- Each direction's voice object inside the VOICE app ---------- */
+.dv-ios-voice { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.dv-ios-voice > span:last-child { font-size: 15px; color: var(--muted); }
+.dv-vo { display: flex; align-items: center; justify-content: center; color: var(--signal); }
+.dv-vo.is-phone { width: 300px; height: 56px; }
+.dv-vo.is-watch { width: 100%; height: 34px; margin: 6px 0 2px; }
+.dv-vo.is-sig .r5-thread { height: 56px; color: var(--text); }
+.dv-vo.is-sig .r5-thread svg { height: 56px; }
+.dv-vo.is-watch.is-sig .r5-thread, .dv-vo.is-watch.is-sig .r5-thread svg { height: 34px; }
+.dv-vo.is-day svg { width: 100%; height: auto; }
+.dv-vo.is-emb { color: var(--signal); }
+.dv-sigline { width: 100%; height: 30px; margin: -2px 0 2px; }
+.dv-sigline path { fill: none; stroke: var(--signal); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.dv-wscreen .dv-wmeta { margin-top: 2px; }
+.dv-vo.is-watch { height: 24px; margin: 4px 0 0; }
+.dv-vo.is-watch.is-sig .r5-thread, .dv-vo.is-watch.is-sig .r5-thread svg { height: 24px; }
+.dv-wscreen .dv-wplat { margin-top: 6px; padding: 8px 11px; font-size: 14px; }
+.dv-wscreen .dv-wmeta { font-size: 13px; }
+.dv-wscreen h3 { margin-top: 4px; }

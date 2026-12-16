@@ -1,5 +1,18 @@
 import { SAM } from "../data";
-import { VoiceMark } from "./Signature";
+import { Thread, VoiceMark } from "./Signature";
+import { ContourHalo, Tide } from "../VoiceForms";
+
+export type Voice = "sig" | "day" | "emb";
+/** The direction's own voice object, drawn small inside the VOICE app. */
+function VoiceObject({ voice, size = "phone" }: { voice?: Voice; size?: "phone" | "watch" }) {
+  if (!voice) return null;
+  const w = size === "watch" ? 160 : 300;
+  return (
+    <span className={`dv-vo is-${voice} is-${size}`} aria-hidden="true">
+      {voice === "sig" ? <Thread state="listen" /> : voice === "day" ? <Tide width={w} height={size === "watch" ? 34 : 52} phase="listen" /> : <ContourHalo size={size === "watch" ? 40 : 64} rings={8} phase="listen" />}
+    </span>
+  );
+}
 import "./r5.css";
 import "./devices.css";
 
@@ -48,7 +61,7 @@ function AppIcon({ look }: { look: Look }) {
   );
 }
 
-export function R5Phone({ screen, scale = 1, look = "signature" }: { screen: PhoneScreen; scale?: number; look?: Look }) {
+export function R5Phone({ screen, scale = 1, look = "signature", voice }: { screen: PhoneScreen; scale?: number; look?: Look; voice?: Voice }) {
   return (
     <div className={`dv-phone is-${look}`} style={{ zoom: scale }} role="img" aria-label={`iPhone 16 Pro showing VOICE, ${screen === "lock" || screen === "lockDelivered" ? "lock screen notification" : screen === "approve" ? "reply waiting for your yes" : "delivered"}`}>
       <span className="dv-btn is-action" aria-hidden="true" />
@@ -114,10 +127,20 @@ export function R5Phone({ screen, scale = 1, look = "signature" }: { screen: Pho
               </div>
               <p className="dv-ios-foot">Version 1 · files to Correspondence after it sends.</p>
               <div className="dv-ios-actions">
-                <span className="dv-ios-listen">
-                  <i aria-hidden="true" />
-                  Listening · say “send it”
-                </span>
+                {voice ? (
+                  <div className="dv-ios-voice">
+                    <VoiceObject voice={voice} />
+                    <span>Listening · say “send it”</span>
+                  </div>
+                ) : (
+                  <span className="dv-ios-listen">
+                    <i aria-hidden="true" />
+                    Listening · say “send it”
+                  </span>
+                )}
+                {voice === "sig" ? (
+                  <svg className="dv-sigline" viewBox="0 0 300 30" aria-hidden="true"><path d="M2 22 C 80 20, 160 24, 228 21 C 240 20, 246 12, 240 9 C 233 6, 228 16, 236 22 L 246 26 L 270 6" /></svg>
+                ) : null}
                 <button type="button" className="dv-ios-yes">Send it</button>
                 <div className="dv-ios-plain">
                   <button type="button">Change</button>
@@ -148,7 +171,7 @@ export function R5Phone({ screen, scale = 1, look = "signature" }: { screen: Pho
   );
 }
 
-export function R5Watch({ screen, scale = 1, look = "signature" }: { screen: WatchScreen; scale?: number; look?: Look }) {
+export function R5Watch({ screen, scale = 1, look = "signature", voice }: { screen: WatchScreen; scale?: number; look?: Look; voice?: Voice }) {
   return (
     <div className={`dv-watch is-${look}`} style={{ zoom: scale }} role="img" aria-label={`Apple Watch Series 10 showing VOICE, ${screen === "approve" ? "send to Sam" : screen === "wasThatYou" ? "payment, waiting for your spoken yes" : screen === "check" ? "payment, waiting to confirm it is Brent" : "delivered"}`}>
       <span className="dv-band is-top" aria-hidden="true" />
@@ -166,6 +189,7 @@ export function R5Watch({ screen, scale = 1, look = "signature" }: { screen: Wat
               <h3>Send to Sam?</h3>
               <p className="dv-wplat">“Tuesday works. 10, in my office.”</p>
               <p className="dv-wmeta">+ signed letter, PDF</p>
+              <VoiceObject voice={voice} size="watch" />
               <button type="button" className="dv-wyes">
                 Send it
               </button>
