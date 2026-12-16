@@ -500,3 +500,16 @@
 .dv-wlisten-thread .r5-thread { height: 16px; color: #f2eee6; }
 .dv-wlisten-thread .r5-thread svg { height: 16px; }
 .dv-ta.is-sig { padding-bottom: 252px; }
+
+/* Signature listening, as a glass overlay: full-width silk thread inside a frosted night panel */
+.dv-ov-listen { position: relative; width: 100%; height: 64px; margin: 0 0 14px; border-radius: 22px; overflow: hidden; background: rgba(34, 32, 29, 0.62); -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3); box-shadow: inset 0 0 0 1px rgba(242, 238, 230, 0.1), inset 0 1px 0 rgba(242, 238, 230, 0.12); display: block; }
+.dv-ov-listen .r5-thread { position: absolute; left: 12px; right: 12px; top: 12px; width: auto; height: 46px; color: rgba(242, 238, 230, 0.9); }
+.dv-ov-listen .r5-thread svg { height: 46px; }
+.dv-ov-listen .r5-thread path { stroke-width: 1px !important; }
+.dv-ov-listen > span { position: absolute; left: 16px; top: 8px; font-size: 12px; font-weight: 600; color: rgba(242, 238, 230, 0.75); }
+.dv-ov-listen > span i { width: 6px; height: 6px; }
+.dv-ov-listen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(34,32,29,0.9), rgba(34,32,29,0) 18%, rgba(34,32,29,0) 82%, rgba(34,32,29,0.9)); pointer-events: none; }
+.dv-ov-listen { height: 78px; }
+.dv-ov-listen > span { top: 10px; left: 18px; font-size: 13px; z-index: 2; }
+.dv-ov-listen .r5-thread { top: 26px; height: 44px; }
+.dv-ov-listen .r5-thread svg { height: 44px; }
