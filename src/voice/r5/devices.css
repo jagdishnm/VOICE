@@ -455,3 +455,22 @@
 .dv-ta-body p { margin: 0 0 10px; }
 .dv-ta-body p:last-child { margin: 0; }
 .dv-ta-head h2, .dv-ta-body p { text-wrap: pretty; }
+
+/* Signature overlay, simplified: one signature on a signing line, nothing on the bezel */
+.dv-ov-sig { left: 0; right: 0; bottom: 0; padding: 70px 26px 48px; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(to top, #0e0e0d 62%, rgba(14, 14, 13, 0)); }
+.dv-ov-sigline { display: flex; align-items: flex-end; gap: 10px; height: 64px; border-bottom: 1px solid rgba(242, 238, 230, 0.32); }
+.dv-ov-sigline .dv-ov-x { font-size: 22px; line-height: 1; color: rgba(242, 238, 230, 0.55); padding-bottom: 8px; }
+.dv-ov-sigline .r5-thread { flex: 1; height: 64px; color: #f2eee6; --signal: #ff5c39; }
+.dv-ov-sigline .r5-thread svg { height: 64px; }
+.dv-ov-sigline .r5-thread .t-ink { stroke-width: 3px; }
+.dv-ov-sigcap { font-size: 16px; font-weight: 600; color: #ff7a59; text-align: center; }
+/* Watch: signature line under the button */
+.vcr-acc-sig .dv-wsiri { visibility: visible; width: 100%; justify-content: flex-start; gap: 6px; padding: 0 0 2px; border-bottom: 1px solid rgba(242, 238, 230, 0.32); }
+.vcr-acc-sig .dv-wsiri .dv-vo { display: flex; flex: 1; width: auto; height: 22px; }
+.vcr-acc-sig .dv-wsiri .dv-vo .r5-thread, .vcr-acc-sig .dv-wsiri .dv-vo .r5-thread svg { height: 22px; }
+.vcr-acc-sig .dv-wsiri small { display: none; }
+.vcr-acc-sig .dv-wsiri::before { content: "×"; font-size: 13px; color: rgba(242, 238, 230, 0.55); }
+.dv-ov-sig { padding-top: 26px; background: linear-gradient(to top, #0e0e0d 80%, rgba(14, 14, 13, 0)); }
+.vcr-acc-sig .dv-wsiri .dv-vo { flex: none; width: 120px; height: 26px; }
+.vcr-acc-sig .dv-wsiri .dv-vo .r5-thread, .vcr-acc-sig .dv-wsiri .dv-vo .r5-thread svg { height: 26px; }
+.vcr-acc-sig .dv-wsiri { width: 150px; align-self: center; }
