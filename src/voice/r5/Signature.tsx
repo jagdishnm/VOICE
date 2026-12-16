@@ -670,7 +670,7 @@ export function Signature({ screen, look = "signature", onCommand, count }: Sign
   const stage = STAGE.includes(screen);
   const letter = s.obj.kind === "letter";
   const layout = screen === "readback" && !con ? "lyrics" : stage ? "stage" : letter ? "letter" : "split";
-  const clock = s.right.split("· ").pop() ?? "9:41";
+  const clock = (s.right.split("· ").pop() ?? "9:41").replace(/\s*(am|pm)\b.*$/i, "");
   // The stage already writes VOICE's words; the caption carries the next spoken line, never a repeat.
   const caption = s.obj.kind === "heard" ? s.more : (s.hint ?? (screen === "rest" ? s.more : s.status));
   const spec = LINE[screen];
