@@ -83,6 +83,31 @@ function PayRows({ voice }: { voice?: Voice } = {}) {
       </div>
     );
   }
+  if (voice === "day") {
+    /* Daylight: one calm white card, the payee first, then three plain facts */
+    return (
+      <div className="dv-day-pay">
+        <p className="dv-dp-amt">$2,400<small>.00</small></p>
+        <div className="dv-dp-card">
+          <div className="dv-dp-payee">
+            <span className="dv-dp-av" aria-hidden="true">KS</span>
+            <div>
+              <p className="dv-dp-name">Kestrel Studio LLC</p>
+              <p className="dv-dp-ver">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" strokeWidth="1.4" /><path d="M5.2 8.2l1.9 1.9 3.7-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                Verified payee
+              </p>
+            </div>
+          </div>
+          <dl className="dv-dp-facts">
+            <div><dt>For</dt><dd>Invoice 2291</dd></div>
+            <div><dt>From</dt><dd>Checking ··4410</dd></div>
+            <div><dt>When</dt><dd>Today · no fees</dd></div>
+          </dl>
+        </div>
+      </div>
+    );
+  }
   const rows: [string, string, boolean?][] = [
     ["To", "Kestrel Studio LLC", true],
     ["For", "Invoice 2291 · March retainer"],
