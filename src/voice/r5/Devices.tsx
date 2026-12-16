@@ -36,9 +36,33 @@ const TURN_TIDE = ["#3f97d6", "#4fc0b8", "#f0a24a", "#e2668c"];
 /** Reference-led voice screens: one soft gradient card, calm type, the presence glowing inside,
     and beneath it a single listening puck with the word to say. */
 type VStep = "vListen" | "approve" | "auth" | "vSend" | "vDone";
+/** Payment read-back as a short ledger: amount first, then one fact per row, the payee marked verified. */
+function PayRows() {
+  const rows: [string, string, boolean?][] = [
+    ["To", "Kestrel Studio LLC", true],
+    ["For", "Invoice 2291 · March retainer"],
+    ["From", "Checking ··4410"],
+    ["When", "Today · one-time"],
+    ["Fees", "None"],
+  ];
+  return (
+    <div className="dv-pay">
+      <p className="dv-pay-amt">$2,400<small>.00</small></p>
+      <dl>
+        {rows.map(([k, v, ok]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>{v}{ok ? <span className="dv-pay-ok">Verified</span> : null}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="dv-pay-note">Read to you in full</p>
+    </div>
+  );
+}
 /** The payment to Kestrel: a second request, read back in full, then proof it is Brent before anything moves. */
 const PAY: Record<Exclude<VStep, "vListen">, { t: string; s: string; say: string; quiet?: string }> = {
-  approve: { t: "Pay Kestrel $2,400?", s: "Kestrel Studio LLC · invoice 2291, March retainer, paid in full. Today, from checking ··4410 to their saved account ··7781. No fees. Read to you in full.", say: "pay it" },
+  approve: { t: "Pay Kestrel?", s: "Kestrel Studio LLC · invoice 2291, March retainer, paid in full. Today, from checking ··4410 to their saved account ··7781. No fees. Read to you in full.", say: "pay it" },
   auth: { t: "Your bank asks: is this Brent?", s: "Face ID on the iPhone stand, no hands needed. A voice or an unlocked Watch isn’t proof. Nothing is paid yet.", say: "", quiet: "Nothing moves until the bank confirms it’s you." },
   vSend: { t: "Paying Kestrel", s: "Not paid yet. Say “stop” to hold it.", say: "stop" },
   vDone: { t: "Paid Kestrel", s: "Accepted by the bank at 9:44. Receipt filed to Kestrel · Invoices.", say: "", quiet: "It usually arrives in one business day." },
@@ -70,7 +94,7 @@ function VoiceCard({ voice, step, task = "sam" }: { voice: Voice; step: VStep; t
       <div className={`dv-sm is-${step}`}>
         <div className="dv-sm-top">
           <h2 className="dv-sm-title">{t}</h2>
-          {sub ? <p className="dv-sm-sub">{sub}</p> : null}
+          {pay && step === "approve" ? <PayRows /> : sub ? <p className="dv-sm-sub">{sub}</p> : null}
           {step === "vSend" ? <span className="dv-sm-bar" aria-label="Sending, still possible to hold"><i /></span> : null}
         </div>
         <div className="dv-sm-mark" aria-hidden="true">
@@ -89,7 +113,7 @@ function VoiceCard({ voice, step, task = "sam" }: { voice: Voice; step: VStep; t
         <div className="dv-vr-text">
           {copy.s && step === "vListen" ? <p className="dv-vr-kick">{copy.s}</p> : null}
           <h2 className="dv-vr-title">{copy.t}</h2>
-          {copy.s && step !== "vListen" ? <p className="dv-vr-sub">{copy.s}</p> : null}
+          {pay && step === "approve" ? <PayRows /> : copy.s && step !== "vListen" ? <p className="dv-vr-sub">{copy.s}</p> : null}
         </div>
         <div className="dv-vr-orb" aria-hidden="true">
           {voice === "sig" ? (

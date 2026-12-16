@@ -1320,3 +1320,18 @@
 .dv-sm-thread .r5-thread.is-listen svg { filter: drop-shadow(0 0 8px rgba(125,140,255,0.28)); }
 .dv-sm-thread .r5-thread.is-listen svg { filter: none !important; }
 .dv-wv-meta + .dv-wv-meta { margin-top: 0 !important; }
+
+/* Payment read-back as a ledger (after Zopa, N26, Lloyds): amount, then one fact per row */
+.dv-pay { margin-top: 14px; width: 100%; text-align: left; }
+.dv-pay-amt { margin: 0 0 14px; font-size: 52px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.dv-pay-amt small { font-size: 0.45em; letter-spacing: 0; opacity: 0.6; }
+.dv-pay dl { margin: 0; border-top: 1px solid currentColor; border-color: rgba(127,127,127,0.25); }
+.dv-pay dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(127,127,127,0.22); }
+.dv-pay dt { font-size: 15px; opacity: 0.6; }
+.dv-pay dd { margin: 0; font-size: 16px; font-weight: 500; text-align: right; }
+.dv-pay-ok { margin-left: 8px; padding: 2px 7px; border-radius: 99px; font-size: 12px; font-weight: 600; background: rgba(76,175,120,0.18); color: #4caf78; }
+.dv-pay-note { margin: 10px 0 0; font-size: 14px; opacity: 0.55; }
+.dv-vr.is-day .dv-pay, .dv-vr.is-emb .dv-pay { text-align: left; }
+.dv-vr.is-day .dv-pay-ok { color: #1f8a55; background: rgba(31,138,85,0.12); }
+.dv-vr.is-day .dv-pay-amt, .dv-vr.is-emb .dv-pay-amt { text-align: center; } .dv-vr.is-emb .dv-vr-orb svg.vf-ribbon { margin-top: 8px; }
+.dv-vr.is-day:has(.dv-pay) .dv-vr-orb, .dv-vr.is-emb:has(.dv-pay) .dv-vr-orb { transform: scale(0.72) translateY(36px); }

@@ -578,7 +578,6 @@ export function C1Captions(p: P) { return <Screen {...p} screen="captions" look=
 export function C2Background(p: P) { return <Screen {...p} screen="background" look="signature" />; }
 export function C3Evidence(p: P) { return <Screen {...p} screen="evidence" look="signature" />; }
 export function C4Notice(p: P) { return <Screen {...p} screen="notice" look="signature" />; }
-export function C5Message(p: P) { return <Screen {...p} screen="message" look="signature" />; }
 export function C6Document(p: P) { return <Screen {...p} screen="document" look="signature" />; }
 export function C7Calendar(p: P) { return <Screen {...p} screen="calendar" look="signature" />; }
 export function C8Permissions(p: P) { return <Screen {...p} screen="permissions" look="signature" />; }
