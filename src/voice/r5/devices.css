@@ -877,3 +877,58 @@
 /* Watch: refined spoken word */
 .dv-wv-say b { font-weight: 600 !important; letter-spacing: -0.02em; }
 .dv-wv h3 { font-weight: 600 !important; }
+
+/* =====================================================================================
+   Apple-native patterns. P = .dv-phone .dv-screen for specificity.
+   ===================================================================================== */
+.dv-phone .dv-screen .dv-va { font-family: -apple-system, "SF Pro Display", "SF Pro Text", system-ui, sans-serif !important; align-items: center !important; text-align: center !important; }
+.dv-phone .dv-screen .dv-va .dv-va-say, .dv-phone .dv-screen .dv-va .dv-va-heard { font-size: 34px !important; font-weight: 700 !important; letter-spacing: -0.02em !important; line-height: 1.12 !important; padding: 0 !important; }
+.dv-phone .dv-screen .dv-va .dv-va-letter { font-size: 17px !important; line-height: 1.4 !important; margin: 10px auto 0 !important; padding: 0 !important; max-width: 290px; }
+.dv-phone .dv-screen .dv-va .dv-va-act { position: static !important; align-items: center !important; text-align: center !important; border: 0 !important; padding: 0 !important; margin-top: 28px !important; }
+.dv-phone .dv-screen .dv-va .dv-va-act b { font-size: 34px !important; font-weight: 600 !important; letter-spacing: -0.02em !important; }
+.dv-phone .dv-screen .dv-va .dv-va-act-say { font-size: 15px !important; text-transform: none !important; letter-spacing: 0 !important; }
+.dv-phone .dv-screen .dv-va .dv-va-act-alt { font-size: 15px !important; }
+
+/* ---------- Signature: Apple Pay–style sheet ---------- */
+.dv-phone .dv-screen .dv-va.is-sig { background: #000 !important; justify-content: flex-end !important; padding: 0 20px 64px !important; }
+.dv-phone .dv-screen .dv-va.is-sig::before { content: ""; position: absolute; z-index: 0; left: 8px; right: 8px; bottom: 8px; height: 400px; border-radius: 48px; background: #1c1c1e; }
+.dv-phone .dv-screen .dv-va.is-sig > * { position: relative; z-index: 1; }
+.dv-phone .dv-screen .dv-va.is-sig .dv-va-presence { position: absolute !important; top: 150px !important; left: 0; right: 0; height: 90px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; display: flex !important; justify-content: center !important; align-items: center; opacity: 1; }
+.dv-phone .dv-screen .dv-va.is-sig .dv-va-presence .r5-thread { width: 260px !important; height: 70px !important; flex: none; }
+.dv-phone .dv-screen .dv-va.is-sig .dv-va-presence .r5-thread svg { height: 70px !important; }
+.dv-phone .dv-screen .dv-va.is-sig .dv-va-presence .dv-signmark { width: 220px !important; height: 64px !important; }
+.dv-phone .dv-screen .dv-va.is-sig .dv-va-count { position: static !important; margin: 18px 0 0 !important; align-items: center !important; }
+.dv-phone .dv-screen .dv-va.is-sig .dv-va-count b { font-size: 88px !important; font-weight: 600 !important; line-height: 1 !important; }
+.dv-phone .dv-screen .dv-va.is-sig .dv-va-letter { color: rgba(235,235,245,0.6) !important; }
+.dv-phone .dv-screen .dv-va.is-sig .dv-va-act-say, .dv-phone .dv-screen .dv-va.is-sig .dv-va-act-alt { color: rgba(235,235,245,0.6) !important; }
+.dv-phone .dv-screen .dv-va.is-sig.is-done::before { height: 250px; }
+.dv-phone .dv-screen .dv-va.is-sig.is-listen::before { height: 330px; }
+
+/* ---------- Daylight: Siri-style glowing edge on white ---------- */
+.dv-phone .dv-screen .dv-va.is-day { background: #fff !important; justify-content: flex-start !important; padding: 150px 28px 64px !important; }
+.dv-phone .dv-screen .dv-va.is-day::after { content: "" !important; inset: 0 !important; border-radius: 0 !important; padding: 10px; background: conic-gradient(from 210deg, #3f97d6, #4fc0b8, #f0a24a, #e2668c, #a35bd6, #3f97d6) !important; box-shadow: none !important;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; filter: blur(12px); opacity: 0.9; z-index: 0 !important; }
+.dv-phone .dv-screen .dv-va.is-day .dv-va-say, .dv-phone .dv-screen .dv-va.is-day .dv-va-heard, .dv-phone .dv-screen .dv-va.is-day .dv-va-count b { color: #1d1d1f !important; text-shadow: none !important; }
+.dv-phone .dv-screen .dv-va.is-day .dv-va-heard span, .dv-phone .dv-screen .dv-va.is-day .dv-va-letter { color: rgba(60,60,67,0.6) !important; }
+.dv-phone .dv-screen .dv-va.is-day .dv-va-count { margin-top: 20px !important; }
+.dv-phone .dv-screen .dv-va.is-day .dv-va-count b { font-size: 88px !important; font-weight: 600 !important; }
+.dv-phone .dv-screen .dv-va.is-day .dv-va-presence { margin: auto 0 0 !important; height: 110px !important; }
+.dv-phone .dv-screen .dv-va.is-day .dv-va-presence svg.vf-tide { width: 260px !important; height: 110px !important; filter: none !important; }
+.dv-phone .dv-screen .dv-va.is-day .dv-va-act-say, .dv-phone .dv-screen .dv-va.is-day .dv-va-act-alt { color: rgba(60,60,67,0.6) !important; }
+.dv-phone .dv-screen .dv-va.is-day .dv-va-act b { color: #c0266d !important; }
+.dv-phone .dv-screen .dv-va.is-day .dv-va-act { margin-top: 12px !important; }
+
+/* ---------- Ember: Now Playing–style ---------- */
+.dv-phone .dv-screen .dv-va.is-emb { background: #000 !important; justify-content: flex-start !important; padding: 120px 28px 64px !important; }
+.dv-phone .dv-screen .dv-va.is-emb .dv-va-presence { position: static !important; transform: none !important; order: -1; width: 240px; height: 240px !important; margin: 0 auto 36px !important; border-radius: 28px; background: radial-gradient(60% 60% at 50% 50%, rgba(255,140,60,0.22), rgba(28,20,14,0) 75%), #120c08; display: grid !important; place-items: center; }
+.dv-phone .dv-screen .dv-va.is-emb .dv-va-presence svg { width: 170px !important; height: 170px !important; filter: none !important; }
+.dv-phone .dv-screen .dv-va.is-emb .dv-va-say, .dv-phone .dv-screen .dv-va.is-emb .dv-va-heard { font-size: 28px !important; font-weight: 700 !important; }
+.dv-phone .dv-screen .dv-va.is-emb .dv-va-letter { color: rgba(235,235,245,0.6) !important; }
+.dv-phone .dv-screen .dv-va.is-emb .dv-va-count { position: static !important; transform: none !important; order: -1; margin: -276px auto 160px !important; z-index: 2; }
+.dv-phone .dv-screen .dv-va.is-emb .dv-va-count b { width: auto !important; height: auto !important; background: none !important; font-size: 64px !important; text-shadow: 0 0 24px #120c08; }
+.dv-phone .dv-screen .dv-va.is-emb .dv-va-act { margin-top: auto !important; }
+.dv-phone .dv-screen .dv-va.is-emb .dv-va-act-say, .dv-phone .dv-screen .dv-va.is-emb .dv-va-act-alt { color: rgba(235,235,245,0.6) !important; }
+.dv-phone .dv-screen .dv-va.is-emb .dv-va-count { order: 0 !important; position: absolute !important; top: 198px !important; left: 0; right: 0; margin: 0 !important; transform: none !important; }
+.dv-phone .dv-screen .dv-va.is-emb .dv-va-count b { display: block !important; font-size: 72px !important; color: #fff !important; text-shadow: 0 0 30px #120c08, 0 0 12px #120c08; }
+.dv-phone .dv-screen .dv-va.is-emb.is-send .dv-va-presence svg { opacity: 0.55; }
+.dv-phone .dv-screen .dv-va.is-emb .dv-va-say, .dv-phone .dv-screen .dv-va.is-emb .dv-va-heard { font-size: 30px !important; }
