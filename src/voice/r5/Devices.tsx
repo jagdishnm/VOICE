@@ -90,7 +90,7 @@ function VoiceObject({ voice, size = "phone" }: { voice?: Voice; size?: "phone" 
   const w = size === "watch" ? 160 : 300;
   return (
     <span className={`dv-vo is-${voice} is-${size}`} aria-hidden="true">
-      {voice === "sig" ? <Thread state="sign" /> : voice === "day" ? <Tide width={w} height={size === "watch" ? 34 : 52} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={size === "watch" ? 40 : 64} rings={8} phase="rest" />}
+      {voice === "sig" ? <Thread state="sign" /> : voice === "day" ? <Tide width={size === "watch" ? 200 : w} height={size === "watch" ? 70 : 52} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={size === "watch" ? 40 : 64} rings={8} phase="rest" />}
     </span>
   );
 }

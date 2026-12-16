@@ -531,3 +531,8 @@
 .dv-wlisten-thread .r5-thread svg { height: 18px; }
 .dv-wlisten-thread .r5-thread path { stroke-width: 0.8px !important; }
 .dv-wlisten-thread::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(44,42,38,0.9), rgba(44,42,38,0) 25%, rgba(44,42,38,0) 75%, rgba(44,42,38,0.9)); }
+/* Daylight Watch: aurora in a small glass pill */
+.vcr-acc-day .dv-wsiri { gap: 8px; }
+.vcr-acc-day .dv-wsiri .dv-vo.is-watch.is-day { position: relative; width: 64px; height: 24px; border-radius: 12px; overflow: hidden; background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14); }
+.vcr-acc-day .dv-wsiri .dv-vo.is-watch.is-day svg { width: 64px !important; height: 24px !important; }
+.vcr-acc-day .dv-wscreen:has(.dv-wsiri) { background: radial-gradient(120% 55% at 50% 118%, rgba(240, 162, 74, 0.35), rgba(226, 102, 140, 0.28) 35%, #000 70%); }
