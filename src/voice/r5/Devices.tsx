@@ -38,7 +38,13 @@ function ThemedApproval({ voice }: { voice: Voice }) {
           <span>Files to Correspondence</span>
         </footer>
       </article>
-      <div className="dv-ta-voice">
+      <div className="dv-ta-cmds">
+        <span className="dv-ta-say">Say</span>
+        <button type="button" className="is-yes">“Send it”</button>
+        <button type="button">“Change”</button>
+        <button type="button">“Cancel”</button>
+      </div>
+      <div className="dv-ta-voice is-dock">
         {sig ? (
           <>
             <Thread state="sign" />
@@ -55,12 +61,6 @@ function ThemedApproval({ voice }: { voice: Voice }) {
             <span className="dv-ta-cap">Only your voice can say yes.</span>
           </>
         )}
-      </div>
-      <div className="dv-ta-cmds">
-        <span className="dv-ta-say">Say</span>
-        <button type="button" className="is-yes">“Send it”</button>
-        <button type="button">“Change”</button>
-        <button type="button">“Cancel”</button>
       </div>
     </div>
   );
@@ -252,7 +252,6 @@ export function R5Watch({ screen, scale = 1, look = "signature", voice }: { scre
         <div className={`dv-wscreen is-${screen}`}>
           <header className="dv-wbar">
             <b className={screen === "delivered" ? "is-done" : ""}>
-              {voice && screen === "approve" ? <VoiceObject voice={voice} size="watch" /> : null}
               {screen === "approve" ? "Your turn" : screen === "wasThatYou" || screen === "check" ? "Payment" : "Done"}
             </b>
             <span>9:41</span>
@@ -265,7 +264,14 @@ export function R5Watch({ screen, scale = 1, look = "signature", voice }: { scre
               <button type="button" className="dv-wyes">
                 Send it
               </button>
-              <small>Or say “send it”</small>
+              {voice ? (
+                <div className="dv-wsiri">
+                  <VoiceObject voice={voice} size="watch" />
+                  <small>Say “send it”</small>
+                </div>
+              ) : (
+                <small>Or say “send it”</small>
+              )}
             </>
           ) : screen === "check" ? (
             <>

@@ -341,3 +341,25 @@
 .dv-wbar .dv-vo.is-watch.is-emb svg { width: 18px; height: 18px; }
 .dv-wscreen .dv-wyes { margin-top: auto; }
 .dv-wscreen .dv-wmeta { margin-top: 6px; }
+
+/* Siri-style placement: voice presence docks at the bottom, words and decision above it */
+.dv-ta-cmds { margin-top: auto; }
+.dv-ta-voice.is-dock { margin-top: 4px; flex-direction: row; justify-content: center; gap: 10px; min-height: 40px; }
+.dv-ta-voice.is-dock .r5-thread { width: 120px; flex: none; height: 30px; }
+.dv-ta-voice.is-dock .r5-thread svg { height: 30px; }
+.dv-ta-voice.is-dock > svg.vf-tide { width: 120px; height: 28px; }
+.dv-ta-voice.is-dock .vf-halo, .dv-ta-voice.is-dock > svg:not(.vf-tide) { width: 30px; height: 30px; }
+.dv-ta-voice.is-dock .dv-ta-cap { font-size: 15px; }
+.dv-wsiri { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; }
+.dv-wsiri .dv-vo.is-watch { width: 40px; height: 18px; margin: 0; flex: none; }
+.dv-wsiri .dv-vo.is-watch.is-sig .r5-thread, .dv-wsiri .dv-vo.is-watch.is-sig .r5-thread svg { height: 18px; }
+.dv-wsiri .dv-vo.is-watch.is-day svg { width: 40px; height: 18px; }
+.dv-wsiri .dv-vo.is-watch.is-emb { width: 20px; }
+.dv-wsiri .dv-vo.is-watch.is-emb svg { width: 20px; height: 20px; }
+.dv-wsiri small { margin: 0 !important; font-size: 14px; color: var(--muted); }
+.dv-ta-voice.is-dock { flex-direction: column; gap: 2px; margin-top: 10px; }
+.dv-ta-voice.is-dock .r5-thread { width: 240px; height: 44px; }
+.dv-ta-voice.is-dock .r5-thread svg { height: 44px; }
+.dv-ta-voice.is-dock > svg.vf-tide { width: 240px; height: 44px; }
+.dv-ta-voice.is-dock > svg.vf-halo { width: 48px; height: 48px; }
+.dv-ta-cmds { margin-top: auto; }
