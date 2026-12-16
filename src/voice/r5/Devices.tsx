@@ -347,7 +347,7 @@ export function R5Watch({ screen, scale = 1, look = "signature", voice }: { scre
           ) : screen === "wasThatYou" && voice ? (
             <div className={`dv-wv is-${voice}`}>
               <h3>Pay Kestrel $2,400?</h3>
-              <p className="dv-wv-meta">Invoice 2291 · Face ID on iPhone</p>
+              <p className="dv-wv-meta">Then Face ID on iPhone</p>
               <div className="dv-wv-presence" aria-hidden="true">
                 {voice === "sig" ? <span className="dv-wsig"><SignMark className="is-watch" /><i className="dv-wsig-base" /><i className="dv-wsig-nib" /></span> : voice === "day" ? <Tide width={160} height={70} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={64} rings={9} phase="listen" />}
               </div>
