@@ -126,7 +126,7 @@ const TOKENS = [
 
 export function Foundations(p: P) {
   return (
-    <Board {...p} n="03 — Signature · Foundations" title="One set of foundations behind every screen." lede="Colour, type roles, spacing and status are defined once here. Every screen in the core experience uses only these.">
+    <Board {...p} n="07 — Signature system · Foundations" title="One set of foundations behind every screen." lede="Colour, type roles, spacing and status are defined once here. Every screen in the core experience uses only these.">
       <div className="vcr-fd">
         <div>
           <h2>Colour</h2>
@@ -231,7 +231,7 @@ export function Foundations(p: P) {
 /* ---------- 03 Components ---------- */
 export function Components(p: P) {
   return (
-    <Board {...p} n="03 — Signature · Components" title="Eight components express every state. No screen has its own." lede="Each state on the core experience is one of these components in a different variant. Listed with when to use it and when not to.">
+    <Board {...p} n="07 — Signature system · Components" title="Eight components express every state. No screen has its own." lede="Each state on the core experience is one of these components in a different variant. Listed with when to use it and when not to.">
       <div className="vcr-cp">
         <section>
           <header>
@@ -650,7 +650,7 @@ const THREADS: [ThreadState, string, string, string][] = [
 const SEQ: [R4Screen, string][] = [["listening", "Listening"], ["working", "Thinking"], ["yourTurn", "Approval"], ["delivered", "Completed"]];
 export function LivingThread(p: P) {
   return (
-    <Board {...p} wide="is-xwide" n="03 — Signature · The visual idea" title="A thought becoming an action." lede="One fine line is VOICE’s understanding of Brent. It is the only thing on the ceiling that moves, and it is never an orb, a glow or a gradient. It rests, listens, resolves, waits for his signature and ties off, so Brent can read the state from across the room before reading a word.">
+    <Board {...p} wide="is-xwide" n="07 — Signature system · The Living Thread" title="A thought becoming an action." lede="One fine line is VOICE’s understanding of Brent. It is the only thing on the ceiling that moves, and it is never an orb, a glow or a gradient. It rests, listens, resolves, waits for his signature and ties off, so Brent can read the state from across the room before reading a word.">
       <div className="vcr-threads">
         {THREADS.map(([st, t, d, m]) => (
           <div key={st} className={`vcr-thread-cell is-${st}`}>
