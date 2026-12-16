@@ -3,7 +3,7 @@ import "../runbook.css";
 import "../envoy.css";
 import "./r4.css";
 import { ContourHalo, DotField, Tide, phaseOf } from "../VoiceForms";
-import { Commands, SCENES, SceneObject, Steps, type R4Screen, type Scene } from "./scenes";
+import { Commands, Compare, SCENES, SceneObject, Steps, type R4Screen, type Scene } from "./scenes";
 import { R5Access, R5Chat, R5Event } from "../r5/Signature";
 
 /** A misheard word: Brent's sentence, the one unsure word marked, then VOICE's question. */
@@ -27,6 +27,7 @@ function Body({ screen, s }: { screen: R4Screen; s: Scene }) {
   if (screen === "calendar") return <R5Event />;
   if (screen === "message") return <R5Chat />;
   if (screen === "permissions") return <R5Access />;
+  if (screen === "crossCheck") return <Compare compact />;
   return <SceneObject obj={s.obj} />;
 }
 

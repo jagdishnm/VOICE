@@ -381,20 +381,20 @@ export function Decisions() {
 
 const ROWS: { k: string; a: string; b: string; v: string; s: StepState }[] = [
   { k: "Fee", a: "$4,500 a month", b: "$4,500 a month", v: "Agree", s: "done" },
-  { k: "Notice", a: "90 days", b: "60 days", v: "Both right", s: "now" },
+  { k: "Notice", a: "90 days", b: "60 days", v: "Claude right", s: "now" },
   { k: "Company", a: "On the register", b: "On the register", v: "Verified", s: "done" },
   { k: "Sales tax", a: "Excluded?", b: "Excluded?", v: "Assumed", s: "unknown" },
   { k: "Schedule 2", a: "Not attached", b: "Not attached", v: "Can’t check", s: "unknown" },
 ];
 
-export function Compare() {
+/** compact: one "what they read" column, both answers shown only where Claude and Gemini differ. */
+export function Compare({ compact }: { compact?: boolean } = {}) {
   return (
-    <table className="r4-compare">
+    <table className={`r4-compare${compact ? " is-compact" : ""}`}>
       <thead>
         <tr>
-          <th>Northwind letter</th>
-          <th>Claude</th>
-          <th>Gemini</th>
+          <th>{compact ? "Contract" : "Northwind letter"}</th>
+          {compact ? <th>What they read</th> : <><th>Claude</th><th>Gemini</th></>}
           <th>Verdict</th>
         </tr>
       </thead>
@@ -402,8 +402,14 @@ export function Compare() {
         {ROWS.map((r) => (
           <tr key={r.k} className={`is-${r.s}`}>
             <th>{r.k}</th>
-            <td>{r.a}</td>
-            <td>{r.b}</td>
+            {compact ? (
+              <td>{r.a === r.b ? r.a.replace("?", "") : `Claude ${r.a.replace(" days", "")} · Gemini ${r.b}`}</td>
+            ) : (
+              <>
+                <td>{r.a}</td>
+                <td>{r.b}</td>
+              </>
+            )}
             <td>
               <Mark state={r.s} />
               {r.v}

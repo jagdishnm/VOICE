@@ -411,3 +411,6 @@
 .r4a.is-crossCheck .r4-compare thead th { padding-bottom: 12px; font-size: 15px; }
 .r4a.is-crossCheck .r4-compare td { color: var(--muted); }
 .r4a.is-crossCheck .r4-compare td:last-child { color: var(--text); font-weight: 600; }
+
+.r4-compare.is-compact th:first-child, .r4-compare.is-compact td:first-child { width: 28%; }
+.r4-compare.is-compact td:last-child { width: 30%; }
