@@ -1175,3 +1175,6 @@
 .dv-sw-quiet { margin-top: 28px; font-size: 20px; line-height: 1.35; color: rgba(242,238,230,0.62); }
 .dv-sw.is-vDone .dv-sw-mid { border-bottom: 0; }
 .dv-sw.is-vDone .dv-sw-mid .dv-signmark { color: #f2eee6; }
+
+/* Daylight: the countdown is a quiet line under the title; the light keeps breathing */
+.dv-vr.is-day .dv-day-in b { font-weight: 600; color: #c0266d; font-variant-numeric: tabular-nums; }

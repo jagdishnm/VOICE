@@ -41,8 +41,7 @@ function VoiceCard({ voice, step }: { voice: Voice; step: VStep }) {
   const presence =
     voice === "sig" ? (step === "vDone" || step === "approve" ? <SignMark /> : <Thread state={step === "vSend" ? "think" : "listen"} />)
     : voice === "day" ? (
-        step === "vSend" ? <span className="dv-day-n">4</span>
-        : step === "vDone" ? <svg className="dv-day-tick" viewBox="0 0 56 56"><path d="M16 29l8 8 16-18" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        step === "vDone" ? <svg className="dv-day-tick" viewBox="0 0 56 56"><path d="M16 29l8 8 16-18" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         : <Tide width={280} height={110} phase={phase === "rest" ? "listen" : phase} colors={TURN_TIDE} />
       )
     : <ContourHalo size={150} rings={11} phase={phase} />;
@@ -80,6 +79,7 @@ function VoiceCard({ voice, step }: { voice: Voice; step: VStep }) {
           {copy.s && step === "vListen" ? <p className="dv-vr-kick">{copy.s}</p> : null}
           <h2 className="dv-vr-title">{copy.t}</h2>
           {copy.s && step !== "vListen" ? <p className="dv-vr-sub">{copy.s}</p> : null}
+          {voice === "day" && step === "vSend" ? <p className="dv-vr-sub dv-day-in">in <b>4</b> seconds</p> : null}
         </div>
         {step === "vSend" ? <p className="dv-vr-count">4<span>seconds to stop</span></p> : null}
         <div className="dv-vr-orb" aria-hidden="true">
