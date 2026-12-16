@@ -105,11 +105,11 @@ export const SCENES: Record<R4Screen, Scene> = {
     cmds: [{ word: "Send it", spoken: true, primary: true }, { word: "Change" }, { word: "Cancel" }], hint: "Only Brent can send. Anyone can pause again.", rail: 2,
   },
   notSure: {
-    status: "Paused · can’t confirm it’s you", tone: "fail", right: "Wed, Dec 16 · 9:52 am MST", say: "I can’t confirm that this is Brent.", more: "Someone asked me to pay Kestrel $2,400. Nothing has been paid. Brent, look at the iPhone on its stand or wear your Watch, and I’ll read the payment back. If neither can check it’s you, nothing is paid.", obj: { kind: "watch" },
+    status: "Paused · can’t confirm it’s you", tone: "fail", right: "Tue, Dec 15 · 10:40 am MST", say: "I can’t confirm that this is Brent.", more: "Someone asked me to pay Kestrel $2,400. Nothing has been paid. Brent, look at the iPhone on its stand for Face ID and I’ll read the payment back. A familiar voice or an unlocked Watch isn’t proof, so without Face ID nothing is paid.", obj: { kind: "watch" },
     cmds: [{ word: "Cancel", primary: true }], hint: "A voice I recognise isn’t proof. Nothing happens until you confirm.", rail: 2,
   },
   sending: {
-    status: "Sending · you can still stop it", tone: "work", right: STOP, say: "Sending to Sam.", more: "I heard “send it” in your voice. Your mail service holds it for 30 seconds; anyone in the room can say “stop” until then. After that it can’t be unsent.",
+    status: "Sending · you can still stop it", tone: "work", right: STOP, say: "Sending to Sam.", more: "I heard “send it” in your voice. Your mail service holds it for 30 seconds before it leaves. Anyone can say “stop” to pause it; only you can resume or cancel. Once it leaves, it can’t be unsent.",
     obj: { kind: "journey", count: 30, steps: [
       { label: "Approved", sub: "By Brent, 9:41", state: "done" },
       { label: "Held", sub: "Stoppable · mail service’s undo window", state: "now" },
@@ -123,7 +123,7 @@ export const SCENES: Record<R4Screen, Scene> = {
       { label: "Approved", sub: "By you, 9:41", state: "done" },
       { label: "Sent", sub: "Your mail service", state: "done" },
       { label: "Delivered", sub: "Sam’s mail service", state: "done" },
-      { label: "Filed", sub: "In Correspondence", state: "done" },
+      { label: "Filed", sub: "01 Executive Office / Correspondence", state: "done" },
       { label: "Opened", sub: "Email can’t tell", state: "unknown" },
     ] }, hint: "I’ll tell you when Sam replies.", rail: 4,
   },
@@ -191,15 +191,15 @@ export const SCENES: Record<R4Screen, Scene> = {
   },
   morning: {
     status: "Good morning · A light day", tone: "idle", right: MORNING.date, say: "Good morning, Brent. Two decisions for you.", more: "Physio at 9:30, board prep with Sam at 11, Dr. Patel at 2. Three things can wait.", sayShort: "Good morning, Brent.", short: "Two decisions today. Otherwise a light day.",
-    obj: { kind: "decisions" }, cmds: [{ word: "Start with Sam", spoken: true, primary: true }, { word: "Ask about Maria", spoken: true }], hint: "Say a name to begin.", rail: -1,
+    obj: { kind: "decisions" }, cmds: [{ word: "Start with Sam", spoken: true, primary: true }, { word: "Ask about Maria", spoken: true }], hint: "Say “Start with Sam”, or name another.", rail: -1,
   },
   crossCheck: {
-    status: "Contract read · 2 open questions", tone: "turn", right: "Wed, Dec 16 · 7:52 am MST", say: "Two details need checking before you sign.", more: "You asked what changed in the Northwind contract. Claude and Gemini read it separately; your files and Arizona Corporation Commission settle three points. I can’t give legal advice.",
-    short: "Claude and Gemini read the Northwind contract separately. Your files settle three points. I can’t give legal advice.",
+    status: "Contract read · 2 open questions", tone: "turn", right: "Tue, Dec 15 · 10:20 am MST", say: "Two details need checking before you sign.", more: "You asked what changed in the Northwind contract. Claude and Gemini read it separately; two points match their sources. They disagreed on notice; clause 7.2 says 90 days. Sales tax and Schedule 2 have no evidence. I can’t give legal advice.",
+    short: "Claude and Gemini read the Northwind contract separately. Two points match their sources; notice is a conflict. Sales tax and Schedule 2 have no evidence. I can’t give legal advice.",
     obj: { kind: "compare" }, cmds: [{ word: "Ask Sam about Schedule 2", spoken: true, primary: true }, { word: "Read me clause 7" }, { word: "Not now" }], hint: "Nothing signs without you.", rail: -1,
   },
   payment: {
-    status: "Your turn, payment", tone: "turn", right: "Wed, Dec 16 · 9:52 am MST", say: "Pay $2,400 to Kestrel?", more: "Invoice 2291, from your business checking account ending 4410, to the same bank details as the last three payments.",
+    status: "Your turn, payment", tone: "turn", right: "Tue, Dec 15 · 10:40 am MST", say: "Pay $2,400 to Kestrel?", more: "Kestrel Studio LLC, invoice 2291: the March design retainer, $2,400 in full. One payment today, from business checking ··4410 to Kestrel’s saved account ··7781, the same as the last three payments. No fees. Face ID first, then your yes.",
     obj: { kind: "keys" }, cmds: [{ word: "Pay it", spoken: true, primary: true }, { word: "Not now" }, { word: "Cancel" }], hint: "“Not now” keeps it for later. “Cancel” drops it.", rail: 2,
   },
   away: {
@@ -381,11 +381,11 @@ export function Decisions() {
 }
 
 const ROWS: { k: string; a: string; b: string; v: string; s: StepState }[] = [
-  { k: "Fee", a: "$4,500 a month", b: "$4,500 a month", v: "Agree", s: "done" },
-  { k: "Notice", a: "90 days", b: "60 days", v: "Claude right", s: "now" },
-  { k: "Company", a: "On the register", b: "On the register", v: "Verified", s: "done" },
-  { k: "Sales tax", a: "Excluded?", b: "Excluded?", v: "Assumed", s: "unknown" },
-  { k: "Schedule 2", a: "Not attached", b: "Not attached", v: "Can’t check", s: "unknown" },
+  { k: "Fee", a: "$4,500 a month", b: "$4,500 a month", v: "Matches · clause 4.1", s: "done" },
+  { k: "Notice", a: "90 days", b: "60 days", v: "Conflict · clause says 90", s: "fail" },
+  { k: "Company", a: "On the register", b: "On the register", v: "Matches · register", s: "done" },
+  { k: "Sales tax", a: "Excluded?", b: "Excluded?", v: "Not found · your call", s: "unknown" },
+  { k: "Schedule 2", a: "Not attached", b: "Not attached", v: "Not found · ask Sam", s: "unknown" },
 ];
 
 /** compact: one "what they read" column, both answers shown only where Claude and Gemini differ. */
@@ -436,7 +436,7 @@ export function Keys() {
         <Mark state="now" />
         <div>
           <b>Checked by Face ID or Watch, then your yes</b>
-          <span>Face ID or your unlocked Watch checks it’s you, then say “pay it”. If neither can check, nothing is paid.</span>
+          <span>Face ID on your iPhone checks it’s you, then say “pay it”. Without Face ID, nothing is paid.</span>
         </div>
       </div>
     </div>

@@ -34,6 +34,7 @@ import {
   VoiceTests,
   Recovery,
   RecoveryDay,
+  Scope,
   RecoveryEmb,
 } from "./Boards";
 
@@ -78,12 +79,13 @@ export default function VoiceClientReviewCanvas() {
       <Storyboard id="RecoveryEmb" name="05 — Ember · When things go wrong" component={RecoveryEmb} layout={{ x: 11320, y: 7000 }} />
 
       <Storyboard id="Recommendation" name="06 — Recommendation" component={Recommendation} layout={{ x: 0, y: 9600 }} />
-      <Storyboard id="Journey" name="06 — Playable Sam flow · simulated prototype (clicks stand in for voice)" component={Journey} layout={{ x: 1600, y: 9600 }} />
-      <Storyboard id="VoiceTests" name="06 — Voice-only test script and accessibility sheet" component={VoiceTests} layout={{ x: 3200, y: 9600 }} />
+      <Storyboard id="Scope" name="07 — Phase 1 scope · designed, simulated, to validate" component={Scope} layout={{ x: 1600, y: 9600 }} />
+      <Storyboard id="Journey" name="08 — Playable Sam flow · simulated prototype (clicks stand in for voice)" component={Journey} layout={{ x: 3200, y: 9600 }} />
+      <Storyboard id="VoiceTests" name="08 — Voice-only test script and accessibility sheet" component={VoiceTests} layout={{ x: 4800, y: 9600 }} />
 
-      <Storyboard id="LivingThread" name="07 — Signature system · The Living Thread" component={LivingThread} layout={{ x: 0, y: 11400 }} />
-      <Storyboard id="Foundations" name="07 — Signature system · Foundations" component={Foundations} layout={{ x: 2320, y: 11400 }} />
-      <Storyboard id="Components" name="07 — Signature system · Components" component={Components} layout={{ x: 3920, y: 11400 }} />
+      <Storyboard id="LivingThread" name="09 — Signature system · The Living Thread" component={LivingThread} layout={{ x: 0, y: 11400 }} />
+      <Storyboard id="Foundations" name="09 — Signature system · Foundations" component={Foundations} layout={{ x: 2320, y: 11400 }} />
+      <Storyboard id="Components" name="09 — Signature system · Components" component={Components} layout={{ x: 3920, y: 11400 }} />
     </Canvas>
   );
 }

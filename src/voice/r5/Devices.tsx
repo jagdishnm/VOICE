@@ -38,8 +38,8 @@ const TURN_TIDE = ["#3f97d6", "#4fc0b8", "#f0a24a", "#e2668c"];
 type VStep = "vListen" | "approve" | "auth" | "vSend" | "vDone";
 /** The payment to Kestrel: a second request, read back in full, then proof it is Brent before anything moves. */
 const PAY: Record<Exclude<VStep, "vListen">, { t: string; s: string; say: string; quiet?: string }> = {
-  approve: { t: "Pay Kestrel $2,400?", s: "Invoice 2291 to Kestrel Studio, a verified payee. From checking ··4410, today. Read to you in full.", say: "pay it" },
-  auth: { t: "Is this Brent?", s: "Unlock your Watch, or look at your iPhone for Face ID. Nothing is paid yet.", say: "", quiet: "Nothing moves until it’s you." },
+  approve: { t: "Pay Kestrel $2,400?", s: "Kestrel Studio LLC · invoice 2291, March retainer, paid in full. Today, from checking ··4410 to their saved account ··7781. No fees. Read to you in full.", say: "pay it" },
+  auth: { t: "Face ID to confirm", s: "Look at your iPhone. A voice or an unlocked Watch isn’t proof. Nothing is paid yet.", say: "", quiet: "Nothing moves until Face ID confirms it’s you." },
   vSend: { t: "Paying Kestrel", s: "Not paid yet. Say “stop” to hold it.", say: "stop" },
   vDone: { t: "Paid Kestrel", s: "Accepted by the bank at 9:44. Receipt filed to Kestrel · Invoices.", say: "", quiet: "It usually arrives in one business day." },
 };
@@ -347,7 +347,7 @@ export function R5Watch({ screen, scale = 1, look = "signature", voice }: { scre
           ) : screen === "wasThatYou" && voice ? (
             <div className={`dv-wv is-${voice}`}>
               <h3>Pay Kestrel $2,400?</h3>
-              <p className="dv-wv-meta">Invoice 2291 · from ··4410</p>
+              <p className="dv-wv-meta">Invoice 2291 · Face ID on iPhone</p>
               <div className="dv-wv-presence" aria-hidden="true">
                 {voice === "sig" ? <span className="dv-wsig"><SignMark className="is-watch" /><i className="dv-wsig-base" /><i className="dv-wsig-nib" /></span> : voice === "day" ? <Tide width={160} height={70} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={64} rings={9} phase="listen" />}
               </div>

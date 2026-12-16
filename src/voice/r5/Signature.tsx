@@ -55,7 +55,7 @@ const LINE: Record<R4Screen, LineSpec> = {
   delivered: { kind: "stations", steps: [] },
   failed: { kind: "stations", steps: [] },
   morning: { kind: "thread", state: "rest", label: "Two decisions waiting" },
-  crossCheck: { kind: "thread", state: "open", label: "Two threads still open" },
+  crossCheck: { kind: "thread", state: "open", label: "Open: sales tax, Schedule 2" },
   payment: { kind: "sign", style: "turn", label: "Recognised, checked, then your yes" },
   away: { kind: "sign", style: "turn", label: "Signs on your phone or your watch" },
   clarify: { kind: "thread", state: "listen", label: "One word unclear" },
@@ -280,7 +280,7 @@ function Lyrics() {
 }
 
 /* ---------- Review fixes, Signature only ---------- */
-/** Payment: recognised (not proof), checked by Face ID or an unlocked Watch, then Brent’s spoken yes. */
+/** Payment: recognised (not proof), checked by Face ID, then Brent’s spoken yes. */
 function R5Keys() {
   const tick = (
     <svg viewBox="0 0 20 20" width="100%" height="100%">
@@ -300,7 +300,7 @@ function R5Keys() {
         <i className="r4-mark is-done" aria-hidden="true">{tick}</i>
         <div>
           <b>2 · It’s you · checked by your device</b>
-          <span>Face ID on the stand, or your unlocked Watch. No tapping.</span>
+          <span>Face ID on the iPhone stand. A voice or an unlocked Watch is not proof. No tapping.</span>
         </div>
       </div>
       <div className="r4-key is-now">
@@ -500,11 +500,11 @@ export function Folio({ mode }: { mode: FolioMode }) {
 /* ---------- Convergence Map: model readings travel toward evidence; only evidence closes a thread ---------- */
 type Conv = { k: string; c: string; g: string; st: "verified" | "diverge" | "open"; src: string; q: string };
 const CONV: Conv[] = [
-  { k: "Fee", c: "$4,500 a month", g: "$4,500 a month", st: "verified", src: "Contract, clause 4.1", q: "“a monthly fee of $4,500”" },
-  { k: "Company", c: "Northwind Ltd", g: "Northwind Ltd", st: "verified", src: "State register", q: "Active, entity 23104455" },
-  { k: "Notice", c: "90 days", g: "60 days", st: "diverge", src: "Contract, clause 7.2", q: "“ninety (90) days”" },
-  { k: "Sales tax", c: "Excluded", g: "Excluded", st: "open", src: "No evidence", q: "Not in contract or files" },
-  { k: "Schedule 2", c: "Not attached", g: "Not attached", st: "open", src: "Missing", q: "Named in clause 3" },
+  { k: "Fee", c: "$4,500 a month", g: "$4,500 a month", st: "verified", src: "Matches · clause 4.1", q: "“a monthly fee of $4,500”" },
+  { k: "Company", c: "Northwind Ltd", g: "Northwind Ltd", st: "verified", src: "Matches · state register", q: "Active, entity 23104455" },
+  { k: "Notice", c: "90 days", g: "60 days", st: "diverge", src: "Conflict · clause says 90", q: "Read clause 7.2 before you sign" },
+  { k: "Sales tax", c: "Both assumed excluded", g: "Both assumed excluded", st: "open", src: "Not found · your call", q: "Not in the contract or files" },
+  { k: "Schedule 2", c: "Not attached", g: "Not attached", st: "open", src: "Not found · ask Sam", q: "Named in clause 3, not attached" },
 ];
 function ConvPaths({ st }: { st: Conv["st"] }) {
   return (
@@ -522,8 +522,8 @@ function ConvPaths({ st }: { st: Conv["st"] }) {
           <path className="c-a" d="M0 14 C 90 14, 150 30, 262 30" />
           <path className="c-b c-off" d="M0 46 H190" />
           <path className="c-cut" d="M196 38 L188 54" />
-          <circle className="c-ev" cx="276" cy="30" r="12" />
-          <path className="c-tick" d="M270 30.5l4 4 8-9" />
+          <circle className="c-conflict" cx="276" cy="30" r="11" />
+          <path className="c-conflict-mark" d="M276 23 V31 M276 36 V37" />
         </>
       ) : (
         <>
@@ -561,8 +561,8 @@ export function Convergence() {
 }
 
 /* ---------- The daily edition: needs you, coming up, already prepared ---------- */
-const PREPARED = ["Reply to Sam drafted", "Board pack read, five points", "Thursday free for Dr. Patel"];
-const NEEDS_SHORT: Record<string, string> = { "Sam Whitfield": "Your reply is ready", "Maria Lopez": "March budget approval" };
+const PREPARED = ["Reply to Sam · drafted, not sent", "Board pack · five points to hear", "Dr. Patel · Thursday 2 pm held"];
+const NEEDS_SHORT: Record<string, string> = { "Sam Whitfield": "Your reply is ready", "Maria Lopez": "March budget · due today at 5" };
 function Edition() {
   return (
     <main className="r5-edition">
@@ -595,11 +595,11 @@ function Edition() {
             </div>
           ))}
         </section>
-        <section className="is-done">
-          <h3>Already prepared</h3>
+        <section className="is-prepared">
+          <h3>Prepared for you</h3>
           {PREPARED.map((t) => (
             <div key={t} className="r5-ed-item">
-              <StatusMark done />
+              <i className="r5-prep-mark" aria-hidden="true" />
               <div>
                 <span>{t}</span>
               </div>

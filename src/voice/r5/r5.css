@@ -864,3 +864,10 @@
 .r5 .r4-cmd.is-primary { color: var(--signal) !important; }
 .r5p .r4-cmd { cursor: pointer; }
 .r5 .r4-cmd.is-spoken.is-primary { color: var(--signal) !important; }
+/* A conflict never looks verified: an open ring with a mark, never a tick */
+.r5-conv-svg .c-conflict { fill: none; stroke: var(--alarm, #f2545b); stroke-width: 2px; }
+.r5-conv-svg .c-conflict-mark { stroke: var(--alarm, #f2545b); stroke-width: 2.6px; stroke-linecap: round; fill: none; }
+.r5-conv-row.is-diverge .r5-conv-src { color: var(--alarm, #f2545b); }
+/* Prepared is not done: a quiet hollow mark, never a tick */
+.r5-prep-mark { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; border: 1.6px solid currentColor; opacity: 0.55; }
+.r5-conv-src { min-width: 0; }

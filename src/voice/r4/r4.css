@@ -518,3 +518,8 @@
 .r4a-foot .r4-cmd, .r4c .r4c-dock .r4-cmd { font-size: 26px !important; }
 .r4a .r4-cmd.is-spoken.is-primary { color: #ff9f45 !important; }
 .r4c .r4-cmd.is-spoken.is-primary { color: #c0266d !important; }
+/* Verdicts are longer now ("Conflict · clause says 90"): keep row labels on one line and the card inside the frame */
+.r4-compare tbody th { white-space: nowrap; }
+.r4-compare td:last-child { white-space: nowrap; }
+.r4-compare.is-compact td:nth-child(2) { white-space: nowrap; }
+.r4-compare { font-size: 0.94em; }

@@ -42,7 +42,7 @@ const PRINCIPLES = [
   { t: "Say only what is true", d: "Sent, delivered, opened and filed are separate facts, each with its evidence. When a service can’t report one, VOICE says it doesn’t know.", s: "Moment 4 · Progress" },
   { t: "Models believe, sources verify", d: "Two AIs agreeing is not proof. Only a named source, a clause or a public register, counts as verified. Unknowns are named, not hidden.", s: "Moment 5 · Cross-check" },
   { t: "Brent approves. Anyone can pause.", d: "Everything works by voice alone. Anyone nearby can pause; a pause keeps the draft and its state. Only Brent can resume, send or cancel.", s: "Moment 2 · Listening" },
-  { t: "Recognising isn’t proving", d: "A familiar voice can be replayed or overheard. For payments and signatures, Brent confirms with Face ID or his unlocked Watch. Doubt pauses; it never guesses.", s: "Moment 6 · iPhone and Watch" },
+  { t: "Recognising isn’t proving", d: "A familiar voice can be replayed or overheard. For payments and signatures, Brent confirms with Face ID on his iPhone; an unlocked Watch isn’t proof. Doubt pauses; it never guesses.", s: "Moment 6 · iPhone and Watch" },
 ];
 
 export function Principles(p: P) {
@@ -118,15 +118,15 @@ const TOKENS = [
   { c: "#0e0e0d", n: "Night", u: "Ground. The ceiling, never pure black." },
   { c: "#161614", n: "Surface", u: "Objects VOICE shows: tables, keys." },
   { c: "#1f1e1b", n: "Raised", u: "Rows inside a surface." },
-  { c: "#f2eee6", n: "Bone", u: "Words, paper, confirmed. 17.6:1 on Night." },
-  { c: "#a39e94", n: "Stone", u: "Secondary text, metadata. 7.4:1." },
+  { c: "#f2eee6", n: "Bone", u: "Words, paper, confirmed. 16.7:1 on Night (measured)." },
+  { c: "#a39e94", n: "Stone", u: "Secondary text, metadata. 7.2:1 on Night (measured)." },
   { c: "#ff5c39", n: "Vermilion", u: "Waiting for Brent’s yes. Nowhere else." },
   { c: "#f2555a", n: "Alarm", u: "Failed. Always with a broken shape." },
 ];
 
 export function Foundations(p: P) {
   return (
-    <Board {...p} n="07 — Signature system · Foundations" title="One set of foundations behind every screen." lede="Colour, type roles, spacing and status are defined once here. Every screen in the core experience uses only these.">
+    <Board {...p} n="09 — Signature system · Foundations" title="One set of foundations behind every screen." lede="Colour, type roles, spacing and status are defined once here. Every screen in the core experience uses only these.">
       <div className="vcr-fd">
         <div>
           <h2>Colour</h2>
@@ -231,7 +231,7 @@ export function Foundations(p: P) {
 /* ---------- 03 Components ---------- */
 export function Components(p: P) {
   return (
-    <Board {...p} n="07 — Signature system · Components" title="Eight components express every state. No screen has its own." lede="Each state on the core experience is one of these components in a different variant. Listed with when to use it and when not to.">
+    <Board {...p} n="09 — Signature system · Components" title="Eight components express every state. No screen has its own." lede="Each state on the core experience is one of these components in a different variant. Listed with when to use it and when not to.">
       <div className="vcr-cp">
         <section>
           <header>
@@ -513,12 +513,12 @@ export function G5Timeout(p: P) { return <Look4 {...p} screen="timeout" dir="emb
 /* ---------- 08 Recommendation ---------- */
 const BORROW = [
   ["Keep from Signature", "One decision at a time, the paper approval, the signature line, outcome stations, the calm resting room."],
-  ["Borrow from Daylight and Ember", "Daylight’s paper for a daytime mode when family or carers are in the room; Ember’s visible stop window, the time left shown as light."],
+  ["Borrow from Daylight", "Its paper, as an optional daytime mode when family or carers are in the room. Nothing from Ember’s timer: VOICE shows a hold only when the mail service really holds the message."],
   ["Leave behind", "Orbs and glows, and colour as the only signal. Lying down, Brent should read words, not decode colours."],
 ];
 export function Recommendation(p: P) {
   return (
-    <Board {...p} n="06 — Recommendation" title="Build Signature. Borrow Daylight’s day mode and Ember’s stop window." lede="Signature is the more distinctive, calmer and more readable foundation for an overhead screen. The differentiator isn’t the line itself; it’s that VOICE never acts on an assumption and always proves what happened.">
+    <Board {...p} n="06 — Recommendation" title="Build Signature. Add Daylight’s paper as a daytime mode." lede="Signature is the more distinctive, calmer and more readable foundation for an overhead screen. The differentiator isn’t the line itself; it’s that VOICE never acts on an assumption and always proves what happened.">
       <div className="vcr-pr vcr-rec">
         {BORROW.map(([t, d]) => (
           <div key={t}>
@@ -529,8 +529,45 @@ export function Recommendation(p: P) {
       </div>
       <div className="vcr-next">
         <b>Next step</b>
-        <p>Test the five voice scenarios with Brent (send, maybe later, change, misheard word, stop) on a real overhead screen with a scripted voice prototype.</p>
+        <p>Test the six voice scenarios with Brent (send, misheard word, correct one word, change of mind, someone pauses, Brent resumes) on a real overhead screen with a scripted voice prototype.</p>
         <span>The clickable journey on this canvas is a simulation: clicks stand in for his voice.</span>
+      </div>
+    </Board>
+  );
+}
+
+/* ---------- 07 Phase 1 scope: what we build, what is simulated, what still needs proof ---------- */
+const SCOPE = [
+  ["Voice and read-back", "The wake word, Brent’s words on screen as he speaks, and every draft read back in full before he’s asked."],
+  ["Draft and explicit approval", "One version, one spoken yes. Any change makes version 2 and needs a new yes."],
+  ["Email, sent and proven", "The mail service’s hold, sent, delivered and filed, each shown with the service that confirmed it."],
+  ["Morning brief and status", "Decisions that need him, what’s coming up, what’s prepared but not sent."],
+  ["iPhone and Apple Watch", "The same decision away from the ceiling. Payments need Face ID on iPhone; the Watch never pays alone."],
+  ["Failure and permissions", "Partly done, lost connection, expired access, duplicate requests and service timeouts, each with one spoken way forward."],
+];
+const PROOF = [
+  ["Designed", "All six, on this canvas, in Signature."],
+  ["Simulated", "The playable flow: clicks stand in for Brent’s voice. No real accounts, speech recognition or service confirmations."],
+  ["To build and validate", "Speech accuracy in Brent’s room, readability from his bed, Gmail and bank integrations, the Face ID step, and VoiceOver."],
+];
+export function Scope(p: P) {
+  return (
+    <Board {...p} n="07 — Phase 1 scope" title="What we propose to build first." lede="Six capabilities, all in Signature. This canvas shows them designed and simulated; nothing here should be read as already working.">
+      <div className="vcr-pr vcr-rec vcr-scope">
+        {SCOPE.map(([t, d]) => (
+          <div key={t}>
+            <b>{t}</b>
+            <span>{d}</span>
+          </div>
+        ))}
+      </div>
+      <div className="vcr-pr vcr-rec vcr-proof">
+        {PROOF.map(([t, d]) => (
+          <div key={t}>
+            <b>{t}</b>
+            <span>{d}</span>
+          </div>
+        ))}
       </div>
     </Board>
   );
@@ -588,7 +625,7 @@ function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "a
             </figure>
             <figure>
               <R5Phone screen="pAuth" scale={0.6} look="ios" voice={voice} />
-              <figcaption className="vcr-cap"><b>2 · Is this Brent?</b><span>Unlocked Watch or Face ID. A voice alone is not proof.</span></figcaption>
+              <figcaption className="vcr-cap"><b>2 · Face ID</b><span>Face ID on iPhone. A voice or an unlocked Watch is not proof.</span></figcaption>
             </figure>
             <figure>
               <R5Phone screen="pSend" scale={0.6} look="ios" voice={voice} />
@@ -611,7 +648,7 @@ function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "a
           </figure>
           <figure>
             <R5Watch screen="wasThatYou" scale={1.0} look="ios" voice={voice} />
-            <figcaption className="vcr-cap"><b>Pay Kestrel</b><span>The same payment as on iPhone. Read back in full; his unlocked Watch confirms it’s him.</span></figcaption>
+            <figcaption className="vcr-cap"><b>Pay Kestrel</b><span>The same payment as on iPhone. Read back in full, then Face ID on iPhone. The Watch never pays alone.</span></figcaption>
           </figure>
         </div>
         </div>
@@ -688,7 +725,7 @@ const THREADS: [ThreadState, string, string, string][] = [
 const SEQ: [R4Screen, string][] = [["listening", "Listening"], ["working", "Thinking"], ["yourTurn", "Approval"], ["delivered", "Completed"]];
 export function LivingThread(p: P) {
   return (
-    <Board {...p} wide="is-xwide" n="07 — Signature system · The Living Thread" title="A thought becoming an action." lede="One fine line is VOICE’s understanding of Brent. It is the only thing on the ceiling that moves, and it is never an orb, a glow or a gradient. It rests, listens, resolves, waits for his signature and ties off, so Brent can read the state from across the room before reading a word.">
+    <Board {...p} wide="is-xwide" n="09 — Signature system · The Living Thread" title="A thought becoming an action." lede="One fine line is VOICE’s understanding of Brent. It is the only thing on the ceiling that moves, and it is never an orb, a glow or a gradient. It rests, listens, resolves, waits for his signature and ties off, so Brent can read the state from across the room before reading a word.">
       <div className="vcr-threads">
         {THREADS.map(([st, t, d, m]) => (
           <div key={st} className={`vcr-thread-cell is-${st}`}>
@@ -810,7 +847,7 @@ const A11Y: [string, string, string][] = [
 ];
 export function VoiceTests(p: P) {
   return (
-    <Board {...p} wide="is-xwide" n="06 — Voice-only test script" title="Six spoken scenarios, and the sheet we’ll test them against." lede="The clickable journey is a simulation: clicks stand in for Brent’s voice and it does not test speech recognition. This script is what a recorded walkthrough and the first test with Brent will run. Anything marked ‘needs a test’ has not yet been validated.">
+    <Board {...p} wide="is-xwide" n="08 — Voice-only test script" title="Six spoken scenarios, and the sheet we’ll test them against." lede="The clickable journey is a simulation: clicks stand in for Brent’s voice and it does not test speech recognition. This script is what a recorded walkthrough and the first test with Brent will run. Anything marked ‘needs a test’ has not yet been validated.">
       <div className="vcr-script">
         {SCRIPT.map(([t, a, b]) => (
           <section key={t}>

@@ -46,7 +46,7 @@ function Outcome() {
 }
 
 /** Morning brief, simply: the two decisions, then the day in one row. */
-const BRIEF_NEEDS: Record<string, string> = { "Sam Whitfield": "Your reply is ready", "Maria Lopez": "March budget approval" };
+const BRIEF_NEEDS: Record<string, string> = { "Sam Whitfield": "Your reply is ready", "Maria Lopez": "March budget · due today at 5" };
 function Brief() {
   return (
     <div className="r4-brief">
