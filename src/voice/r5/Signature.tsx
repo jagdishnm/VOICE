@@ -3,6 +3,7 @@ import { MORNING, SAM } from "../data";
 import { R5Away, R5Watch } from "./Devices";
 import { DotField, phaseOf } from "../VoiceForms";
 import "./r5.css";
+import "./console.css";
 
 /* ---------------------------------------------------------------------------------------------
    Round 5 · Signature. The brand: VOICE is a line, not an orb.
@@ -733,7 +734,7 @@ export function Signature({ screen, look = "signature", onCommand, count }: Sign
           <h1 className="r5-say">{s.say}</h1>
         )}
         {s.obj.kind !== "heard" && s.obj.kind !== "clarify" && s.more ? <p className="r5-more">{s.more}</p> : null}
-        {con && (screen === "listening" || screen === "clarify") ? <DotField cols={52} rows={9} width={1000} height={170} /> : null}
+        {con && (screen === "listening" || screen === "clarify") ? <DotField cols={72} rows={6} width={1200} height={84} /> : null}
         {s.obj.kind === "journey" && s.obj.count !== undefined ? (
           con ? (
             <p className="r5c-count">
@@ -801,20 +802,22 @@ export function Signature({ screen, look = "signature", onCommand, count }: Sign
     <div className={`r5 r5c tone-${s.tone} is-${screen} at-${layout}`}>
       <div className="r5c-main">
         {top}
-        {screen !== "rest" && screen !== "morning" && screen !== "permissions" ? (
-          <p className="r5c-switch">
-            <b>2 more</b> waiting · say “what’s next” to switch
-          </p>
-        ) : null}
         {s.rail >= 0 ? (
-          <ol className="r5c-rail" aria-label="Task progress">
-            {RAIL.map((r, i) => (
-              <li key={r} className={i < s.rail ? "is-done" : i === s.rail ? (s.railFail ? "is-fail" : s.tone === "turn" ? "is-turn" : "is-now") : undefined}>
-                <i />
-                {r}
-              </li>
-            ))}
-          </ol>
+          <div className="r5c-progress">
+            <ol className="r5c-rail" aria-label="Task progress">
+              {RAIL.map((r, i) => (
+                <li key={r} className={i < s.rail ? "is-done" : i === s.rail ? (s.railFail ? "is-fail" : s.tone === "turn" ? "is-turn" : "is-now") : undefined}>
+                  <i />
+                  {r}
+                </li>
+              ))}
+            </ol>
+            {screen !== "rest" && screen !== "morning" && screen !== "permissions" ? (
+              <p className="r5c-switch">
+                <b>2 more</b> waiting · say “what’s next”
+              </p>
+            ) : null}
+          </div>
         ) : null}
         {body}
         {line}

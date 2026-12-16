@@ -67,7 +67,7 @@ export function Principles(p: P) {
 /* ---------- 02 Direction comparison ---------- */
 const DIRS: { name: string; tag: string; rec?: boolean; proves: string; risk: string; look: (s: R4Screen) => ReactNode }[] = [
   { name: "Signature", tag: "Direction 01 · Recommended", rec: true, proves: "Calm, personal, distinctive. One thing at a time; VOICE is a line that ends in Brent’s signature, and vermilion only ever means “your yes”.", risk: "The most restrained, so it depends on the type and the line being executed precisely.", look: (s) => <Signature screen={s} /> },
-  { name: "Console", tag: "Direction 02", proves: "Structured and accountable. Every task has a rail of honest stops, and other tasks appear only when Brent asks.", risk: "It drifts toward a productivity dashboard. Lying down, more status labels means more to process.", look: (s) => <Signature screen={s} look="console" /> },
+  { name: "Console", tag: "Direction 02", proves: "Structured and accountable, in daylight. Geist set large on ruled paper; every task shows a five-part bar of honest stops, and other tasks appear only when Brent asks.", risk: "It drifts toward a productivity dashboard. Lying down, more status labels means more to process.", look: (s) => <Signature screen={s} look="console" /> },
 ];
 
 const CMP_SCREENS: [R4Screen, string][] = [
@@ -338,11 +338,11 @@ export { R5Identity as Identity } from "../voice-design-exploration/Round5";
 const DIFF: [string, string, string][] = [
   ["Ground", "Night #0E0E0D, one open stage", "Day: a light blue-grey ledger #F2F4F7 with white sheets; tasks switch on request"],
   ["“Your yes” colour", "Vermilion #FF5C39, nowhere else", "Near-black buttons; one blue #1D5FBF marks only the live step"],
-  ["What VOICE says", "Atkinson Next SemiBold 80, one sentence", "Atkinson Next Bold 62, with a supporting line"],
+  ["What VOICE says", "Atkinson Hyperlegible Next SemiBold 80, one sentence", "Geist SemiBold 76, set tight, with a supporting line"],
   ["Approval", "A bone paper letter and a hand-drawn signature line", "A white sheet with a 1px edge; the rail lights “Your yes” in blue"],
-  ["Progress", "Stations on the line; dot-matrix countdown", "A five-stop rail and the same stations; a numeric countdown"],
+  ["Progress", "Stations on the line; dot-matrix countdown", "A five-part segmented bar and the same stations; a numeric countdown"],
   ["Resting", "A dot-matrix clock and a clear “ready” and privacy line", "A large clock; other tasks only when asked"],
-  ["Voice bar", "A caption under a hairline", "A bordered bar with a live dot field"],
+  ["Voice bar", "A caption under a hairline", "A full-width bar along the bottom edge with a live dot meter"],
   ["When it suits", "Night and a dim room: warm dark, low glare", "Daytime, family or carers in the room: the light ledger"],
 ];
 

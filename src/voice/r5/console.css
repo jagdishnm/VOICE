@@ -1,0 +1,96 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap");
+
+/* =====================================================================================
+   Console · "the Instrument". The daylight direction, with a face of its own.
+   Geist set large and tight, ink on blue-grey paper, ruled like a well-made ledger.
+   One blue marks only what is live. Progress is a five-part segmented bar, the voice is a
+   single ink meter, and VOICE speaks from a full-width bar along the bottom edge.
+   ===================================================================================== */
+.r5.r5c {
+  --ui: "Geist", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --display: "Geist", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --letter: "Geist", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --ground: #f3f4f6; --surface: #ffffff; --raised: #eceef1; --hair: #e1e4e9; --line: #cfd4db;
+  --text: #0b0c0e; --ink: #0b0c0e; --muted: #4a4f58; --faint: #6b7079; --signal: #1f5fd1;
+  font-family: var(--ui); font-feature-settings: "ss01", "tnum"; letter-spacing: -0.005em;
+}
+.r5.r5c .r5c-main { padding: 44px 64px 0; }
+.r5.r5c .r5-top { gap: 22px; }
+.r5.r5c .r5-status { font-size: 20px; font-weight: 500; }
+.r5.r5c .r5-right { font-size: 18px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- Progress: a five-part segmented bar ---------- */
+.r5.r5c .r5c-progress { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 40px; margin-top: 36px; }
+.r5.r5c .r5c-rail { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 860px; }
+.r5.r5c .r5c-rail li { display: flex; flex-direction: column-reverse; gap: 10px; height: auto; padding: 0; border-radius: 0; background: none; box-shadow: none; font-size: 16px; font-weight: 500; color: var(--faint); }
+.r5.r5c .r5c-rail li i { display: block; width: 100%; height: 4px; border-radius: 2px; transform: none; background: var(--hair); box-shadow: none; }
+.r5.r5c .r5c-rail li.is-done { color: var(--text); }
+.r5.r5c .r5c-rail li.is-done i { background: var(--text); }
+.r5.r5c .r5c-rail li.is-now, .r5.r5c .r5c-rail li.is-turn { background: none; color: var(--text); font-weight: 600; }
+.r5.r5c .r5c-rail li.is-now i, .r5.r5c .r5c-rail li.is-turn i { background: var(--signal); }
+.r5.r5c .r5c-rail li.is-fail { background: none; color: #a3161c; font-weight: 600; }
+.r5.r5c .r5c-rail li.is-fail i { background: #c4242a; }
+.r5.r5c .r5c-switch { margin: 0; align-self: end; font-size: 16px; color: var(--muted); white-space: nowrap; }
+.r5.r5c .r5c-switch b { color: var(--text); font-weight: 600; }
+
+/* ---------- Type: large, tight, 600 ---------- */
+.r5.r5c .r5-say { font-family: var(--display); font-weight: 600; letter-spacing: -0.035em; }
+.r5.r5c .r5-stage .r5-say { font-size: 76px; line-height: 1.02; max-width: 1180px; }
+.r5.r5c .r5-split .r5-say, .r5.r5c .r5-paper .r5-say { font-size: 56px; line-height: 1.03; }
+.r5.r5c.is-crossCheck .r5-split .r5-say { font-size: 42px; }
+.r5.r5c .r5-more { color: var(--muted); }
+.r5.r5c .r5-heard { font-family: var(--display); font-size: 60px; font-weight: 600; line-height: 1.06; letter-spacing: -0.03em; }
+.r5.r5c .r5-heard-sm { font-size: 34px; font-weight: 500; color: var(--muted); }
+
+/* ---------- The voice: one ink meter ---------- */
+.r5.r5c .r5-stage .vf-dots { color: var(--text); width: 100%; height: auto; margin-top: 40px; }
+.r5.r5c .r5-stage .vf-dots .f-off { fill: #d9dde3; opacity: 1; }
+.r5.r5c .r5c-wave .vf-dots { color: var(--signal); }
+.r5.r5c .r5c-wave .vf-dots .f-off { fill: #d9dde3; opacity: 1; }
+
+/* ---------- Sheets and objects: paper on paper, one hairline ---------- */
+.r5.r5c .r5-sheet, .r5.r5c .r5-object { border-radius: 14px; border: 1px solid var(--hair); background: var(--surface); }
+.r5.r5c .r5-sheet .r4-letter-body { font-family: var(--letter); font-size: 26px; line-height: 1.42; letter-spacing: -0.01em; }
+.r5.r5c .r5-sheet .r4-av { background: var(--raised); color: var(--text); font-weight: 600; }
+
+/* ---------- Morning brief: a ruled list, no cards in cards ---------- */
+.r5.r5c.is-morning .r5-split { grid-template-columns: 420px 1fr; gap: 64px; }
+.r5.r5c.is-morning .r5-split .r5-say { font-size: 54px; }
+.r5.r5c.is-morning .r5-object { padding: 8px 32px 24px; }
+.r5.r5c .r4-dec { background: none !important; border-radius: 0; padding: 22px 0; border-bottom: 1px solid var(--hair); }
+.r5.r5c .r4-dec .r4-av { width: 52px; height: 52px; }
+.r5.r5c .r4-dec b { font-size: 26px; font-weight: 600; letter-spacing: -0.015em; }
+.r5.r5c .r4-dec em { color: var(--signal); font-weight: 600; font-size: 17px; }
+.r5.r5c .r4-day { padding-top: 22px; }
+.r5.r5c .r4-day b { font-variant-numeric: tabular-nums; }
+
+/* ---------- Resting: an instrument face ---------- */
+.r5.r5c .r5c-clock { font-family: var(--display); font-size: 200px; font-weight: 600; letter-spacing: -0.065em; line-height: 0.86; font-variant-numeric: tabular-nums; }
+.r5.r5c .r5-rest .r5-say { margin-top: 18px; font-size: 44px; font-weight: 500; color: var(--muted); letter-spacing: -0.025em; }
+.r5.r5c .r5-presence { margin-top: 36px; max-width: 900px; gap: 0; border-top: 1px solid var(--hair); }
+.r5.r5c .r5-presence li { padding: 18px 0; border-bottom: 1px solid var(--hair); font-size: 21px; }
+
+/* ---------- VOICE speaks from a full-width bar along the bottom edge ---------- */
+.r5.r5c .r5-cap { margin: auto -64px 0; padding: 22px 64px 26px; min-height: 104px; border: 0; border-top: 1px solid var(--hair); border-radius: 0; box-shadow: none; background: var(--surface); }
+.r5.r5c .r5-caption b { font-size: 15px; font-weight: 600; color: var(--muted); }
+.r5.r5c .r5-caption span { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
+.r5.r5c .r4-cmd { height: 58px; border-radius: 12px; font-family: var(--ui); font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.r5.r5c .r4-cmds-say { font-size: 16px; }
+
+/* stations keep their honest ticks, set in Geist */
+.r5.r5c .r5-stations li b { font-weight: 600; letter-spacing: -0.01em; }
+.r5.r5c .r5c-count b { font-family: var(--display); font-weight: 600; letter-spacing: -0.04em; border-radius: 16px; box-shadow: inset 0 0 0 1.5px var(--text); }
+.r5.r5c .r5c-rail li { align-items: flex-start; }
+.r5.r5c .r4-dec em { color: var(--muted); }
+/* Cross-check: a wider statement column, and ruled findings instead of boxes in a box */
+.r5.r5c.is-crossCheck .r5-split { grid-template-columns: 400px 1fr; gap: 48px; }
+.r5.r5c.is-crossCheck .r5-split .r5-say { font-size: 46px; line-height: 1.04; }
+.r5.r5c.is-crossCheck .r5-split .r5-more { font-size: 19px; line-height: 1.45; }
+.r5.r5c .r5-vrow { background: none; border-radius: 0; box-shadow: none !important; border-bottom: 1px solid var(--hair); padding: 14px 4px 14px 14px; }
+.r5.r5c .r5-vgroup.is-fail .r5-vrow { box-shadow: inset 3px 0 0 #c4242a !important; }
+.r5.r5c .r5-vgroup.is-unknown .r5-vrow { box-shadow: inset 3px 0 0 var(--faint) !important; }
+.r5.r5c .r5-vgroup { gap: 0; }
+.r5.r5c .r5-vgroup h3 { margin-bottom: 6px; }
+/* outcome stations: room to breathe above the bar */
+.r5.r5c .r5-stations { padding-bottom: 34px; }
+.r5.r5c .r5-mic { background: var(--signal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 18%, transparent); }
