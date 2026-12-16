@@ -195,9 +195,11 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
           </linearGradient>
         ))}
         <linearGradient id={`${uid}band`} x1="0" y1="0" x2={width} y2="0" gradientUnits="userSpaceOnUse">
-          {colors.map((c, i) => (
-            <stop key={i} offset={i / (colors.length - 1)} stopColor={c} />
-          ))}
+          <stop offset="0.05" stopColor="#ff3b4e" />
+          <stop offset="0.32" stopColor="#55c8ff" />
+          <stop offset="0.5" stopColor="#2a5cff" />
+          <stop offset="0.68" stopColor="#b84dff" />
+          <stop offset="0.95" stopColor="#2fd47a" />
         </linearGradient>
         <linearGradient id={`${uid}sheen`} x1="0" y1="0" x2="0" y2={height} gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#ffffff" stopOpacity={0.85} />
@@ -246,10 +248,12 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
         </filter>
       </defs>
       {ph === "done" || ph === "rest" ? (
-        <g opacity={ph === "rest" ? 0.5 : 1}>
-          {small ? null : <rect x={width * 0.06} y={mid - 14} width={width * 0.88} height={28} rx={14} fill={`url(#${uid}band)`} filter={`url(#${uid}blur)`} opacity={0.55} />}
-          <rect x={width * 0.06} y={mid - (ph === "done" ? 9 : 2)} width={width * 0.88} height={ph === "done" ? 18 : 4} rx={ph === "done" ? 9 : 2} fill={`url(#${uid}band)`} />
-          {ph === "done" ? <rect x={width * 0.06} y={mid - 9} width={width * 0.88} height={18} rx={9} fill={`url(#${uid}capsheen)`} stroke="#ffffff" strokeOpacity={0.55} strokeWidth={1} /> : null}
+        /* Settled: the colours lie still in one smooth lens of light around a bright line. No ripples. */
+        <g opacity={ph === "rest" ? 0.45 : 1}>
+          <ellipse cx={width / 2} cy={mid} rx={width * 0.44} ry={height * (ph === "done" ? 0.11 : 0.05)} fill={`url(#${uid}band)`} opacity={0.55} filter={small ? undefined : `url(#${uid}wglow)`} />
+          <ellipse cx={width / 2} cy={mid} rx={width * 0.42} ry={height * (ph === "done" ? 0.045 : 0.02)} fill={`url(#${uid}band)`} opacity={0.9} filter={small ? undefined : `url(#${uid}wsoft)`} />
+          <path d={`M0 ${mid} H${width}`} stroke={`url(#${uid}line)`} strokeWidth={small ? 1.6 : Math.max(2.4, height * 0.022)} strokeLinecap="round" filter={small ? undefined : `url(#${uid}wsoft)`} />
+          <path d={`M0 ${mid} H${width}`} stroke={`url(#${uid}line)`} strokeWidth={small ? 0.9 : Math.max(1.4, height * 0.012)} strokeLinecap="round" />
         </g>
       ) : (
         <>
