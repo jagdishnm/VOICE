@@ -254,3 +254,79 @@
 .dv-sig .dv-sigline path { stroke-width: 2.6; vector-effect: non-scaling-stroke; }
 .dv-sig > span { flex: none; font-size: 14px; font-weight: 600; color: var(--signal-text, var(--signal)); }
 .dv-sig .dv-sigline path { stroke-width: 3.2; }
+
+/* =====================================================================================
+   Themed approval inside the iOS frame: matches each direction's ceiling approval.
+   ===================================================================================== */
+.dv-ta { height: 100%; display: flex; flex-direction: column; gap: 14px; padding: 62px 18px 42px; font-family: var(--app); color: var(--text); }
+.dv-ta-head h2 { margin: 2px 0 0; font-size: 32px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+.dv-ta-turn { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--text); }
+.dv-ta-turn i { width: 9px; height: 9px; background: var(--signal); transform: rotate(45deg); border-radius: 1.5px; }
+.dv-ta-letter { display: flex; flex-direction: column; gap: 12px; padding: 18px 18px 14px; border-radius: 16px; }
+.dv-ta-body p { margin: 0 0 9px; font-size: 18px; line-height: 1.38; }
+.dv-ta-body p:last-child { margin: 0; }
+.dv-ta-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; padding-top: 12px; font-size: 14px; }
+.dv-ta-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.dv-ta-to { display: flex; align-items: center; gap: 10px; }
+.dv-ta-av { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.dv-ta-who { display: flex; flex-direction: column; line-height: 1.15; }
+.dv-ta-who small { font-size: 12px; opacity: 0.7; }
+.dv-ta-who b { font-size: 16px; font-weight: 600; }
+.dv-ta-badge { margin-left: auto; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.dv-ta-voice { margin-top: auto; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.dv-ta-voice .r5-thread { width: 100%; height: 52px; }
+.dv-ta-voice .r5-thread svg { height: 52px; }
+.dv-ta-cap { font-size: 14px; font-weight: 600; }
+.dv-ta-cmds { display: flex; align-items: center; gap: 8px; }
+.dv-ta-say { font-size: 13px; font-weight: 600; opacity: 0.7; margin-right: 2px; }
+.dv-ta-cmds button { flex: 1; height: 46px; padding: 0 8px; border: 0; border-radius: 999px; font: inherit; font-size: 15px; font-weight: 600; white-space: nowrap; background: none; color: var(--text); }
+/* Signature: night, bone paper folio, vermilion yes, thread signs */
+.dv-ta.is-sig { background: #0e0e0d; --text: #f2eee6; --signal: #ff5c39; }
+.dv-ta.is-sig .dv-ta-letter { background: #f2eee6; color: #161512; border-radius: 6px; box-shadow: inset 4px 0 0 #ff5c39; }
+.dv-ta.is-sig .dv-ta-folio { display: flex; justify-content: space-between; align-items: baseline; }
+.dv-ta.is-sig .dv-ta-folio b { font-size: 14px; font-weight: 700; color: #b8361a; }
+.dv-ta.is-sig .dv-ta-folio span { font-size: 12px; font-weight: 600; color: #5d5951; }
+.dv-ta.is-sig .dv-ta-sigto { margin: -4px 0 0; font-size: 14px; color: #5d5951; }
+.dv-ta.is-sig .dv-ta-sigto b { color: #161512; font-weight: 600; }
+.dv-ta.is-sig .dv-ta-body { padding-top: 10px; box-shadow: inset 0 1px 0 rgba(22, 21, 18, 0.12); }
+.dv-ta.is-sig .dv-ta-meta { color: #5d5951; box-shadow: inset 0 1px 0 rgba(22, 21, 18, 0.12); }
+.dv-ta.is-sig .dv-ta-cap { color: #ff5c39; }
+.dv-ta.is-sig .dv-ta-voice .r5-thread { color: #f2eee6; --signal: #ff5c39; }
+.dv-ta.is-sig .dv-ta-cmds button { box-shadow: inset 0 0 0 1.5px rgba(242, 238, 230, 0.28); }
+.dv-ta.is-sig .dv-ta-cmds button.is-yes { background: #ff5c39; color: #1a0a04; box-shadow: none; }
+/* Daylight: paper, white sheet, rose status, ink yes */
+.dv-ta.is-day { background: #f6f1ea; --text: #14161b; --signal: #c0266d; }
+.dv-ta.is-day .dv-ta-letter { background: #ffffff; box-shadow: 0 0 0 1px rgba(20, 22, 27, 0.06); }
+.dv-ta.is-day .dv-ta-av { background: #ffe2d4; color: #14161b; }
+.dv-ta.is-day .dv-ta-badge { background: #fde7ef; color: #c0266d; }
+.dv-ta.is-day .dv-ta-meta { color: #5b606a; box-shadow: inset 0 1px 0 #ece7df; }
+.dv-ta.is-day .dv-ta-cap { color: #5b606a; font-weight: 500; }
+.dv-ta.is-day .dv-ta-cmds button { box-shadow: inset 0 0 0 1.5px #dcd8d0; }
+.dv-ta.is-day .dv-ta-cmds button.is-yes { background: #14161b; color: #ffffff; box-shadow: none; }
+/* Ember: warm room, dark card, amber yes, the ember waits */
+.dv-ta.is-emb { background: #0c0806; --text: #f7eee6; --signal: #ff9f45; color: var(--text); }
+.dv-ta.is-emb .dv-ta-letter { background: #19100a; box-shadow: inset 0 0 0 1px rgba(255, 214, 178, 0.08); }
+.dv-ta.is-emb .dv-ta-av { background: #3a2415; color: #ffd8b2; }
+.dv-ta.is-emb .dv-ta-badge { background: rgba(255, 159, 69, 0.16); color: #ffc58a; }
+.dv-ta.is-emb .dv-ta-meta { color: #c9b6a5; box-shadow: inset 0 1px 0 rgba(255, 214, 178, 0.1); }
+.dv-ta.is-emb .dv-ta-voice { color: #ff9f45; }
+.dv-ta.is-emb .dv-ta-cap { color: #c9b6a5; font-weight: 500; }
+.dv-ta.is-emb .dv-ta-cmds button { box-shadow: inset 0 0 0 1.5px rgba(255, 224, 196, 0.2); }
+.dv-ta.is-emb .dv-ta-cmds button.is-yes { background: #ff9f45; color: #1b0d04; box-shadow: none; }
+
+/* Readable at Brent's distance */
+.dv-ta { gap: 16px; }
+.dv-ta-head h2 { font-size: 34px; }
+.dv-ta-turn { font-size: 16px; }
+.dv-ta-body p { font-size: 21px; line-height: 1.38; margin-bottom: 10px; }
+.dv-ta.is-sig .dv-ta-folio b { font-size: 16px; }
+.dv-ta.is-sig .dv-ta-folio span, .dv-ta.is-sig .dv-ta-sigto { font-size: 15px; }
+.dv-ta-meta { font-size: 15px; }
+.dv-ta-who b { font-size: 18px; }
+.dv-ta-badge { font-size: 13px; }
+.dv-ta-cap { font-size: 16px; }
+.dv-ta-cmds button { height: 54px; font-size: 18px; }
+.dv-ta-say { font-size: 15px; }
+.dv-vo.is-watch.is-sig .r5-thread .t-ink { stroke-width: 3px; }
+/* Daylight's yes is ink on paper; on the black Watch face it inverts to paper */
+.vcr-acc-day .dv-watch.is-ios .dv-wyes { background: #f6f1ea; color: #14161b; }

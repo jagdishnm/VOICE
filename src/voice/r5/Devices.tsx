@@ -3,13 +3,76 @@ import { Thread, VoiceMark } from "./Signature";
 import { ContourHalo, Tide } from "../VoiceForms";
 
 export type Voice = "sig" | "day" | "emb";
+/** The approval exactly as each direction draws it on the ceiling, set inside an iOS app frame. */
+const TURN_TIDE = ["#ff8fb1", "#ffc48a", "#e2668c", "#c0266d"];
+function ThemedApproval({ voice }: { voice: Voice }) {
+  const sig = voice === "sig";
+  return (
+    <div className={`dv-ta is-${voice}`}>
+      <header className="dv-ta-head">
+        <span className="dv-ta-turn"><i aria-hidden="true" />Your turn</span>
+        <h2>Reply to Sam</h2>
+      </header>
+      <article className="dv-ta-letter">
+        {sig ? (
+          <header className="dv-ta-folio">
+            <b>Ready for your yes</b>
+            <span>Version 1</span>
+          </header>
+        ) : (
+          <header className="dv-ta-to">
+            <span className="dv-ta-av">{SAM.initials}</span>
+            <span className="dv-ta-who"><small>To</small><b>{SAM.name}</b></span>
+            <span className="dv-ta-badge">Waiting for your yes</span>
+          </header>
+        )}
+        {sig ? <p className="dv-ta-sigto">To <b>{SAM.name}</b> · by email</p> : null}
+        <div className="dv-ta-body">
+          <p>{SAM.greeting}</p>
+          <p>{SAM.body}</p>
+          <p>{SAM.attachLine}</p>
+          <p>{SAM.signoff}</p>
+        </div>
+        <footer className="dv-ta-meta">
+          <span><svg width="12" height="15" viewBox="0 0 12 15" aria-hidden="true"><path d="M1.5 1h6l3 3v9.5a.5.5 0 0 1-.5.5h-8.5a.5.5 0 0 1-.5-.5v-12a.5.5 0 0 1 .5-.5zM7.5 1v3h3" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" /></svg>Signed letter, PDF</span>
+          <span>Files to Correspondence</span>
+        </footer>
+      </article>
+      <div className="dv-ta-voice">
+        {sig ? (
+          <>
+            <Thread state="sign" />
+            <span className="dv-ta-cap">Your yes signs it.</span>
+          </>
+        ) : voice === "day" ? (
+          <>
+            <Tide width={300} height={46} phase="listen" colors={TURN_TIDE} />
+            <span className="dv-ta-cap">Nothing is sent until you say yes.</span>
+          </>
+        ) : (
+          <>
+            <ContourHalo size={56} rings={9} phase="rest" />
+            <span className="dv-ta-cap">Only your voice can say yes.</span>
+          </>
+        )}
+      </div>
+      <div className="dv-ta-cmds">
+        <span className="dv-ta-say">Say</span>
+        <button type="button" className="is-yes">“Send it”</button>
+        <button type="button">“Change”</button>
+        <button type="button">“Cancel”</button>
+      </div>
+    </div>
+  );
+}
+
 /** The direction's own voice object, drawn small inside the VOICE app. */
 function VoiceObject({ voice, size = "phone" }: { voice?: Voice; size?: "phone" | "watch" }) {
   if (!voice) return null;
   const w = size === "watch" ? 160 : 300;
   return (
     <span className={`dv-vo is-${voice} is-${size}`} aria-hidden="true">
-      {voice === "sig" ? <Thread state="listen" /> : voice === "day" ? <Tide width={w} height={size === "watch" ? 34 : 52} phase="listen" /> : <ContourHalo size={size === "watch" ? 40 : 64} rings={8} phase="listen" />}
+      {voice === "sig" ? <Thread state="sign" /> : voice === "day" ? <Tide width={w} height={size === "watch" ? 34 : 52} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={size === "watch" ? 40 : 64} rings={8} phase="rest" />}
     </span>
   );
 }
@@ -97,6 +160,8 @@ export function R5Phone({ screen, scale = 1, look = "signature", voice }: { scre
                 </span>
               </div>
             </div>
+          ) : screen === "approve" && voice ? (
+            <ThemedApproval voice={voice} />
           ) : screen === "approve" ? (
             <div className="dv-ios">
               <header className="dv-ios-head">
