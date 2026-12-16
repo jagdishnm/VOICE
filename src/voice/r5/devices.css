@@ -1132,3 +1132,20 @@
 .dv-vr.is-day .dv-vr-sub { font-size: 18px !important; max-width: 300px; }
 .dv-vr.is-day .dv-vr-alt { font-size: 17px !important; color: #6e6e73 !important; }
 .dv-vr.is-day .dv-vr-say.is-quiet { margin-top: 10px; }
+
+/* =====================================================================================
+   Ember refine: one tick on confirm, the spoken word on one line, readable secondary text,
+   a calmer glow and a count that reads as part of the card.
+   ===================================================================================== */
+.dv-vr.is-emb .dv-vr-foot { flex: 0 0 auto !important; height: 176px !important; padding: 26px 0 0 !important; justify-content: flex-start !important; gap: 12px !important; }
+.dv-vr.is-emb.is-vDone .dv-vr-puck { display: none !important; }
+.dv-vr.is-emb.is-vDone .dv-vr-say.is-quiet { margin-top: 18px; }
+.dv-vr.is-emb .dv-vr-say { font-size: 24px !important; font-weight: 600; letter-spacing: -0.01em; }
+.dv-vr.is-emb .dv-vr-say.is-quiet { font-size: 17px !important; font-weight: 500; color: rgba(247,238,230,0.62) !important; }
+.dv-vr.is-emb .dv-vr-alt { font-size: 16px !important; color: rgba(247,238,230,0.55) !important; }
+.dv-vr.is-emb .dv-vr-sub { font-size: 18px !important; line-height: 1.4; color: rgba(247,238,230,0.66) !important; max-width: 300px; margin-left: auto; margin-right: auto; }
+.dv-vr.is-emb .dv-vr-kick { color: rgba(247,238,230,0.55) !important; }
+.dv-vr.is-emb .dv-vr-count { margin-top: 22px !important; font-size: 88px !important; }
+.dv-vr.is-emb .dv-vr-count span { font-size: 16px !important; color: rgba(255,176,102,0.75); margin-top: 6px; }
+.dv-vr.is-emb .dv-vr-card { box-shadow: inset 0 0 0 1px rgba(255,214,178,0.06); }
+.dv-vr.is-emb.is-vDone .dv-vr-say.is-quiet { margin-top: 82px !important; }
