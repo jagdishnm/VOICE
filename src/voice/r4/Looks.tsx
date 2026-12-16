@@ -99,6 +99,8 @@ function Top({ s }: { s: Scene }) {
    in large sans type; the thing being decided sits on a dark card to the right.
    Signature: during the stop window the ring around the ember drains, so time to stop is the light.
 ---------------------------------------------------------------------------------------------- */
+/** Screens with three or more commands put them in one row across the bottom, so the two halves stay balanced. */
+const EMBER_FOOT: R4Screen[] = ["crossCheck"];
 const EMBER_CENTER: R4Screen[] = ["rest", "listening", "changing", "clarify"];
 
 export function Ember({ screen }: { screen: R4Screen }) {
@@ -130,7 +132,7 @@ export function Ember({ screen }: { screen: R4Screen }) {
             <p className="r4-who">VOICE</p>
             <h1 className="r4-say">{s.sayShort ?? s.say}</h1>
             {s.short ?? s.more ? <p className="r4-more">{s.short ?? s.more}</p> : null}
-            <Commands cmds={s.cmds} hint={s.hint} />
+            {EMBER_FOOT.includes(screen) ? null : <Commands cmds={s.cmds} hint={s.hint} />}
             {!s.cmds?.length && s.hint ? <p className="r4a-next">{s.hint}</p> : null}
           </section>
           <section className="r4a-card">
@@ -138,6 +140,12 @@ export function Ember({ screen }: { screen: R4Screen }) {
           </section>
         </main>
       )}
+      {!centered && EMBER_FOOT.includes(screen) ? (
+        <footer className="r4a-foot">
+          <Commands cmds={s.cmds} />
+          {s.hint ? <p className="r4a-foot-hint">{s.hint}</p> : null}
+        </footer>
+      ) : null}
     </div>
   );
 }

@@ -488,3 +488,9 @@
 .r4c.is-crossCheck .r4c-split, .r4a.is-crossCheck .r4a-split { grid-template-columns: 480px 1fr; gap: 88px; }
 .r4c.is-crossCheck .r4c-split .r4-more, .r4a.is-crossCheck .r4a-split .r4-more { max-width: 460px; }
 .r4-compare.is-compact td { white-space: nowrap; }
+
+/* Ember: commands in one row across the bottom on dense screens */
+.r4a-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 28px; border-top: 1px solid rgba(255, 214, 178, 0.1); }
+.r4a-foot .r4-cmds { margin: 0; flex-wrap: nowrap; }
+.r4a-foot-hint { margin: 0; font-size: 20px; color: var(--muted); }
+.r4a.is-crossCheck .r4a-split { align-items: center; }
