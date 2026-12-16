@@ -1390,3 +1390,27 @@
 .dv-vr.is-emb .dv-vr-orb:has(.dv-auth-frame) { display: block !important; position: relative !important; }
 .dv-vr.is-emb .dv-vr-orb:has(.dv-auth-frame) > svg.vf-ribbon { display: block; margin: 0 auto; }
 .dv-auth-frame.is-emb { position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; width: 64px; height: 64px; }
+
+/* ---------- Payment read-back, one per direction ---------- */
+/* Signature: a bone-paper cheque */
+.dv-cheque { margin-top: 16px; padding: 16px 18px 14px; border-radius: 6px; background: #f2eee6; color: #1b1a18; text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+.dv-cq-top { display: flex; justify-content: space-between; font-size: 13px; color: #6b665d; text-transform: uppercase; letter-spacing: 0.06em; }
+.dv-cq-top small { text-transform: none; letter-spacing: 0; font-size: 13px; }
+.dv-cq-payee { margin: 4px 0 0; font-size: 18px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.dv-cheque .dv-pay-ok { color: #1f8a55; background: rgba(31,138,85,0.12); }
+.dv-cq-amt { margin: 8px 0 10px; font-size: 44px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; }
+.dv-cq-amt small { font-size: 0.45em; color: #6b665d; letter-spacing: 0; }
+.dv-cq-memo { margin: 0; padding-top: 8px; border-top: 1px solid rgba(27,26,24,0.14); font-size: 14px; display: flex; gap: 10px; }
+.dv-cq-memo span { color: #6b665d; }
+.dv-cq-foot { margin-top: 12px; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; font-size: 12px; color: #6b665d; }
+.dv-cq-foot i { flex: 1; max-width: 110px; height: 1px; background: #ff5c39; margin-bottom: 3px; }
+/* Ember: amount alone, payee pill, small facts */
+.dv-ember-pay { margin-top: 12px; text-align: center; }
+.dv-ep-amt { margin: 0; font-size: 72px; line-height: 1; font-weight: 600; letter-spacing: -0.05em; color: #fff4e3; }
+.dv-ep-amt sup { font-size: 0.4em; vertical-align: 0.9em; margin-right: 2px; color: #ffb066; }
+.dv-ep-to { margin: 14px auto 0; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 99px; background: rgba(255,176,102,0.14); font-size: 15px; font-weight: 600; color: #fff4e3; }
+.dv-ep-to span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #ff9f45; color: #2a170b; font-size: 11px; font-weight: 700; }
+.dv-ep-to em { font-style: normal; font-size: 12px; color: #8fd7a8; }
+.dv-ep-chips { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.dv-ep-chips li { padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(255,176,102,0.3); font-size: 13px; color: rgba(255,244,227,0.8); }
+.dv-vr.is-emb:has(.dv-ember-pay) .dv-vr-orb { transform: scale(0.6) translateY(70px); }

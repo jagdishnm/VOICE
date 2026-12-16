@@ -57,7 +57,29 @@ function MailRows() {
   );
 }
 /** Payment read-back as a short ledger: amount first, then one fact per row, the payee marked verified. */
-function PayRows() {
+function PayRows({ voice }: { voice?: Voice } = {}) {
+  if (voice === "sig") {
+    /* Signature: a cheque on bone paper, signed only by his yes */
+    return (
+      <div className="dv-cheque">
+        <div className="dv-cq-top"><span>Pay to</span><small>Today · one-time</small></div>
+        <p className="dv-cq-payee">Kestrel Studio LLC <span className="dv-pay-ok">Verified</span></p>
+        <p className="dv-cq-amt">$2,400<small>.00</small></p>
+        <p className="dv-cq-memo"><span>Memo</span>Invoice 2291 · March retainer</p>
+        <div className="dv-cq-foot"><span>From checking ··4410 · no fees</span><i /></div>
+      </div>
+    );
+  }
+  if (voice === "emb") {
+    /* Ember: the amount alone in the warm light, the payee as a pill, facts as small embers */
+    return (
+      <div className="dv-ember-pay">
+        <p className="dv-ep-amt"><sup>$</sup>2,400</p>
+        <p className="dv-ep-to"><span>KS</span>Kestrel Studio LLC<em>Verified</em></p>
+        <ul className="dv-ep-chips"><li>Invoice 2291</li><li>From ··4410</li><li>Today</li><li>No fees</li></ul>
+      </div>
+    );
+  }
   const rows: [string, string, boolean?][] = [
     ["To", "Kestrel Studio LLC", true],
     ["For", "Invoice 2291 · March retainer"],
@@ -114,7 +136,7 @@ function VoiceCard({ voice, step, task = "sam" }: { voice: Voice; step: VStep; t
       <div className={`dv-sm is-${step}`}>
         <div className="dv-sm-top">
           <h2 className="dv-sm-title">{t}</h2>
-          {pay && step === "approve" ? <PayRows /> : step === "approve" ? <MailRows /> : sub ? <p className="dv-sm-sub">{sub}</p> : null}
+          {pay && step === "approve" ? <PayRows voice="sig" /> : step === "approve" ? <MailRows /> : sub ? <p className="dv-sm-sub">{sub}</p> : null}
           {step === "vSend" ? <span className="dv-sm-bar" aria-label="Sending, still possible to hold"><i /></span> : null}
         </div>
         <div className="dv-sm-mark" aria-hidden="true">
@@ -133,7 +155,7 @@ function VoiceCard({ voice, step, task = "sam" }: { voice: Voice; step: VStep; t
         <div className="dv-vr-text">
           {copy.s && step === "vListen" ? <p className="dv-vr-kick">{copy.s}</p> : null}
           <h2 className="dv-vr-title">{copy.t}</h2>
-          {pay && step === "approve" ? <PayRows /> : step === "approve" ? <MailRows /> : copy.s && step !== "vListen" ? <p className="dv-vr-sub">{copy.s}</p> : null}
+          {pay && step === "approve" ? <PayRows voice={voice} /> : step === "approve" ? <MailRows /> : copy.s && step !== "vListen" ? <p className="dv-vr-sub">{copy.s}</p> : null}
         </div>
         <div className="dv-vr-orb" aria-hidden="true">
           {step === "auth" && voice !== "emb" ? <span className={`dv-auth-frame is-${voice}`}><FaceGlyph /></span> : null}
