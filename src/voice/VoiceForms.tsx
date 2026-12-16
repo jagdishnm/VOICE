@@ -162,6 +162,16 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
           <stop offset="0.5" stopColor="#ffffff" stopOpacity={0.05} />
           <stop offset="1" stopColor="#ffffff" stopOpacity={0} />
         </linearGradient>
+        <linearGradient id={`${uid}vfade`} x1="0" y1="0" x2="0" y2={height} gradientUnits="userSpaceOnUse">
+          <stop offset="0.04" stopColor="#ffffff" stopOpacity={0} />
+          <stop offset="0.26" stopColor="#ffffff" stopOpacity={0.55} />
+          <stop offset="0.5" stopColor="#ffffff" stopOpacity={1} />
+          <stop offset="0.74" stopColor="#ffffff" stopOpacity={0.55} />
+          <stop offset="0.96" stopColor="#ffffff" stopOpacity={0} />
+        </linearGradient>
+        <mask id={`${uid}soften`} maskUnits="userSpaceOnUse" x="0" y="0" width={width} height={height}>
+          <rect x="0" y="0" width={width} height={height} fill={`url(#${uid}vfade)`} />
+        </mask>
         <radialGradient id={`${uid}core`} cx="50%" cy="50%" r="50%">
           <stop offset="0" stopColor="#ffffff" stopOpacity={0.9} />
           <stop offset="0.45" stopColor="#ffffff" stopOpacity={0.45} />
@@ -189,13 +199,13 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
               ))}
             </g>
           )}
-          <g className="f-tints">
+          <g className="f-tints" mask={small ? undefined : `url(#${uid}soften)`}>
             {strands.map((i) => (
-              <path key={i} d={lens(i)} fill={`url(#${uid}c${i % colors.length})`} opacity={0.6} />
+              <path key={i} d={lens(i)} fill={`url(#${uid}c${i % colors.length})`} opacity={0.72} />
             ))}
           </g>
           {small ? null : (
-            <g className="f-glass" opacity={0.4}>
+            <g className="f-glass" opacity={0.4} mask={`url(#${uid}soften)`}>
               {strands.map((i) => (
                 <path key={i} d={lens(i)} fill={`url(#${uid}sheen)`} />
               ))}
