@@ -519,3 +519,9 @@
 .dv-ta.is-day { padding-bottom: 196px; } .dv-ov-dawn { height: 260px; padding-bottom: 50px; }
 .dv-ov-dawn > svg.vf-tide { width: 300px !important; height: 96px !important; max-width: none !important; }
 .dv-ov-dawn > svg.vf-tide { height: 130px !important; margin-bottom: -10px; } .dv-ov-dawn { height: 280px; } .dv-ta.is-day { padding-bottom: 214px; }
+/* centre the thread's voice bands in the glass, crop the flat tail */
+.dv-ov-listen { height: 86px; }
+.dv-ov-listen > span { top: 12px; left: 18px; }
+.dv-ov-listen .r5-thread { left: 1%; right: auto; width: 130%; top: 34px; height: 42px; }
+.dv-ov-listen .r5-thread svg { height: 42px; }
+.dv-ta.is-sig { padding-bottom: 278px; } .dv-ov-listen { margin-bottom: 10px; }
