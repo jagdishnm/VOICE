@@ -665,3 +665,43 @@
 .vcr-acc-day .dv-wscreen.is-approve, .vcr-acc-day .dv-wscreen.is-wasThatYou { background: radial-gradient(120% 55% at 50% 118%, rgba(240,162,74,0.32), rgba(226,102,140,0.24) 35%, #000 70%); }
 .vcr-acc-emb .dv-wscreen.is-approve, .vcr-acc-emb .dv-wscreen.is-wasThatYou { background: radial-gradient(70% 45% at 50% 80%, rgba(255,140,60,0.28), #000 70%); box-shadow: none; }
 .dv-va.is-emb .dv-va-presence { height: 160px; margin-bottom: 12px; } .dv-va.is-emb .dv-va-presence svg { width: 130px; height: 130px; }
+
+/* =====================================================================================
+   Apple-clean pass: SF Pro type scale, one grey for secondary text, no tiny text,
+   generous even margins, flat grounds, nothing decorative.
+   ===================================================================================== */
+.dv-va { font-family: -apple-system, "SF Pro Display", "SF Pro Text", var(--app), system-ui, sans-serif !important; padding: 100px 28px 56px !important; }
+.dv-va-who { font-size: 15px !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none; }
+.dv-va-who::first-letter { text-transform: uppercase; }
+.dv-screen .dv-va .dv-va-say, .dv-screen .dv-va .dv-va-heard { margin-top: 8px !important; font-size: 34px !important; line-height: 1.12 !important; font-weight: 700 !important; letter-spacing: -0.02em !important; }
+.dv-screen .dv-va .dv-va-letter { margin-top: 16px !important; font-size: 19px !important; line-height: 1.45 !important; font-weight: 400; }
+.dv-screen .dv-va .dv-va-meta { margin-top: 12px !important; font-size: 15px !important; }
+.dv-va .dv-va-presence { height: 120px !important; margin-bottom: 8px !important; }
+.dv-screen .dv-va .dv-va-prompt { margin-top: 12px !important; font-size: 22px !important; font-weight: 600 !important; }
+.dv-screen .dv-va .dv-va-prompt b { font-weight: 600 !important; }
+.dv-screen .dv-va .dv-va-alt { margin-top: 6px !important; font-size: 15px !important; }
+.dv-va .dv-va-count { margin-top: 28px !important; }
+.dv-va .dv-va-count b { font-size: 112px !important; font-weight: 700 !important; letter-spacing: -0.04em; }
+.dv-va .dv-va-count span { font-size: 15px !important; opacity: 0.6; }
+.dv-va .dv-va-facts { margin-top: 24px !important; gap: 16px !important; font-size: 18px !important; }
+.dv-va .dv-va-facts i { width: 24px; height: 24px; font-size: 13px; }
+/* one secondary grey per theme */
+.dv-va.is-sig { --sec: rgba(242,238,230,0.55); }
+.dv-va.is-day { --sec: rgba(60,60,67,0.6); }
+.dv-va.is-emb { --sec: rgba(247,238,230,0.55); }
+.dv-va .dv-va-letter, .dv-va .dv-va-meta, .dv-va .dv-va-alt, .dv-va .dv-va-count span, .dv-va-heard span { color: var(--sec) !important; opacity: 1 !important; }
+/* flat grounds: no boxes, no glow fields */
+.dv-va.is-day::before { display: none !important; }
+.dv-va.is-day { background: #f6f1ea !important; }
+.dv-va.is-emb { background: #0c0806 !important; }
+.dv-va.is-sig { background: #0e0e0d !important; }
+/* Signature keeps left alignment; the others centred */
+.dv-va.is-sig .dv-va-prompt, .dv-va.is-sig .dv-va-alt { align-self: flex-start; }
+
+/* Watch: Apple-clean */
+.dv-wv { font-family: -apple-system, "SF Pro Display", "SF Pro Text", system-ui, sans-serif; }
+.dv-wv h3 { font-size: 22px !important; font-weight: 700 !important; letter-spacing: -0.01em; }
+.dv-wv-sub { font-size: 15px !important; }
+.dv-wv-say { font-size: 17px !important; font-weight: 600; }
+.vcr-acc-day .dv-wscreen.is-approve, .vcr-acc-day .dv-wscreen.is-wasThatYou,
+.vcr-acc-emb .dv-wscreen.is-approve, .vcr-acc-emb .dv-wscreen.is-wasThatYou { background: #000 !important; }
