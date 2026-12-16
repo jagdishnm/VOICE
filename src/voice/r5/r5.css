@@ -776,3 +776,9 @@
 .r5d-console:not(.r5d-watch) .r5d-sheet, .r5d-console:not(.r5d-watch) .r5d-note, .r5d-console:not(.r5d-watch) .r5d-actions button:not(.is-yes) { background: #fdfdfc; }
 .r5c .r4-cmd.is-primary, .r5c .r4-cmd.is-spoken.is-primary, .r5c-rail li.is-now, .r5c-rail li.is-turn, .r5c .r5-bubble.is-me { color: #fdfdfc; }
 .r5 .r5-object :is(.r5-sheet, .r5-folio) { animation: none; }
+
+/* Heuristic pass: recognised is not proof, so it never wears the tick that proof wears. */
+.r4-mark.is-heard { background: transparent; box-shadow: inset 0 0 0 2.5px var(--muted); }
+.r4-key.is-heard b { color: var(--muted); }
+/* Each decision shows how to start it, instead of an unexplained number. */
+.r4-dec em { font-style: normal; font-size: 17px; font-weight: 600; color: var(--muted); white-space: nowrap; }

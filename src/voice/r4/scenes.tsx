@@ -57,7 +57,7 @@ export const SCENES: Record<R4Screen, Scene> = {
   clarify: {
     status: "Checking one word", tone: "listen", right: STOP, say: "I heard “Thursday”. Did you mean Tuesday?", more: "Sam asked about Tuesday, December 22, so I’m checking before I write anything.",
     obj: { kind: "clarify", before: "Reply to Sam. ", unsure: "Thursday", after: " works. Send him the signed letter." },
-    cmds: [{ word: "Tuesday", spoken: true, primary: true }, { word: "Thursday", spoken: true }], hint: "Nothing is written until the day is clear.", rail: 0,
+    cmds: [{ word: "Tuesday", spoken: true }, { word: "Thursday", spoken: true }], hint: "Nothing is written until the day is clear.", rail: 0,
   },
   listening: {
     status: "Listening", tone: "listen", right: STOP, who: "Brent", say: "Reply to Sam. Tuesday works. Send him the signed letter and file it…", more: "I’m listening. Take your time.",
@@ -319,14 +319,14 @@ export function Decisions() {
   return (
     <div className="r4-decisions">
       <div className="r4-dec-list">
-        {MORNING.decisions.map((d, i) => (
+        {MORNING.decisions.map((d) => (
           <div className="r4-dec" key={d.name}>
             <span className="r4-av">{d.initials}</span>
             <div>
               <b>{d.name}</b>
               <span>{d.what}</span>
             </div>
-            <em>{i + 1}</em>
+            <em>Say “{d.say}”</em>
           </div>
         ))}
       </div>

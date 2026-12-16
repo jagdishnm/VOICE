@@ -284,8 +284,8 @@ function R5Keys() {
   );
   return (
     <div className="r4-keys r5-auth">
-      <div className="r4-key is-done">
-        <i className="r4-mark is-done" aria-hidden="true">{tick}</i>
+      <div className="r4-key is-heard">
+        <i className="r4-mark is-heard" aria-hidden="true" />
         <div>
           <b>1 · Recognised · not proof</b>
           <span>It sounded like Brent. A voice can be replayed or overheard, so this alone never pays.</span>
@@ -776,7 +776,7 @@ export function Signature({ screen, look = "signature", onCommand, count }: Sign
         </span>
       ) : null}
       <div className="r5-caption">
-        <b>{s.who ?? "VOICE"}</b>
+        <b>VOICE</b>
         <span>{caption}</span>
       </div>
       <Commands cmds={s.cmds} onCommand={onCommand} />
