@@ -942,3 +942,32 @@
 .dv-screen .dv-vr-kick { font-size: 16px; }
 .dv-screen .dv-vr-count span { font-size: 16px; }
 .dv-screen .dv-vr-say.is-quiet { font-size: 17px; }
+
+/* =====================================================================================
+   Distinct structures on the shared premium style. Signature keeps the card.
+   ===================================================================================== */
+
+/* ---------- Daylight: full-bleed daylight, no card ---------- */
+.dv-vr.is-day { padding: 0 0 40px; background: linear-gradient(180deg, #ffffff 0%, #f4f7fc 38%, #dbe8fb 70%, #c7dbf7 100%); }
+.dv-vr.is-day .dv-vr-card { background: none !important; border-radius: 0; color: #1d1d1f; padding: 118px 34px 0; }
+.dv-vr.is-day .dv-vr-sub, .dv-vr.is-day .dv-vr-kick, .dv-vr.is-day .dv-vr-count span { color: rgba(60,60,67,0.6); opacity: 1; }
+.dv-vr.is-day .dv-vr-count { color: #1d1d1f; }
+.dv-vr.is-day .dv-vr-orb { position: relative; height: 260px; margin-top: auto; }
+.dv-vr.is-day .dv-vr-orb::before { content: ""; position: absolute; inset: 10px 30px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,0.9), rgba(255,255,255,0)); }
+.dv-vr.is-day .dv-vr-orb svg.vf-tide { position: relative; width: 300px; height: 120px; }
+.dv-vr.is-day .dv-vr-puck { background: rgba(255,255,255,0.85); box-shadow: 0 8px 24px rgba(45,63,158,0.12); }
+.vcr-acc-day .dv-phone.is-ios .dv-screen:is(.is-approve, .is-vListen, .is-vSend, .is-vDone) { background: #fff !important; }
+
+/* ---------- Ember: a round hearth at the centre of a black screen ---------- */
+.dv-vr.is-emb { padding: 0 0 40px; background: #000; }
+.dv-vr.is-emb .dv-vr-card { background: none !important; border-radius: 0; padding: 96px 30px 0; flex-direction: column; }
+.dv-vr.is-emb .dv-vr-orb { order: -1; position: relative; width: 250px; height: 250px; margin: 0 auto 34px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,150,70,0.55), rgba(255,120,40,0.18) 60%, rgba(255,120,40,0) 100%); }
+.dv-vr.is-emb .dv-vr-orb svg { width: 150px; height: 150px; }
+.dv-vr.is-emb .dv-vr-text { order: 0; }
+.dv-vr.is-emb .dv-vr-count { order: -1; position: absolute; top: 96px; left: 0; right: 0; height: 250px; margin: 0; display: grid; place-items: center; font-size: 80px; color: #fff; text-shadow: 0 0 30px rgba(0,0,0,0.6); z-index: 2; }
+.dv-vr.is-emb .dv-vr-count span { display: none; }
+.dv-vr.is-emb.is-vSend .dv-vr-orb svg { opacity: 0.4; }
+.dv-vr.is-emb .dv-vr-sub, .dv-vr.is-emb .dv-vr-kick { color: rgba(247,238,230,0.6); opacity: 1; }
+.dv-vr.is-emb .dv-vr-foot { margin-top: auto; }
+.vcr-acc-emb .dv-phone.is-ios .dv-screen:is(.is-approve, .is-vListen, .is-vSend, .is-vDone) { background: #000 !important; }
