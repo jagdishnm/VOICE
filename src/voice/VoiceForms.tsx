@@ -151,12 +151,27 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
             <stop key={i} offset={i / (colors.length - 1)} stopColor={c} />
           ))}
         </linearGradient>
+        <linearGradient id={`${uid}sheen`} x1="0" y1="0" x2="0" y2={height} gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#ffffff" stopOpacity={0.85} />
+          <stop offset="0.42" stopColor="#ffffff" stopOpacity={0.18} />
+          <stop offset="0.5" stopColor="#ffffff" stopOpacity={0} />
+          <stop offset="1" stopColor="#ffffff" stopOpacity={0} />
+        </linearGradient>
+        <linearGradient id={`${uid}capsheen`} x1="0" y1={mid - 9} x2="0" y2={mid + 9} gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#ffffff" stopOpacity={0.75} />
+          <stop offset="0.5" stopColor="#ffffff" stopOpacity={0.05} />
+          <stop offset="1" stopColor="#ffffff" stopOpacity={0} />
+        </linearGradient>
         <filter id={`${uid}blur`} x="-20%" y="-60%" width="140%" height="220%">
           <feGaussianBlur stdDeviation={height * 0.09} />
         </filter>
       </defs>
       {ph === "done" || ph === "rest" ? (
-        <rect x={width * 0.06} y={mid - (ph === "done" ? 6 : 2)} width={width * 0.88} height={ph === "done" ? 12 : 4} rx={ph === "done" ? 6 : 2} fill={`url(#${uid}band)`} opacity={ph === "rest" ? 0.5 : 1} />
+        <g opacity={ph === "rest" ? 0.5 : 1}>
+          {small ? null : <rect x={width * 0.06} y={mid - 14} width={width * 0.88} height={28} rx={14} fill={`url(#${uid}band)`} filter={`url(#${uid}blur)`} opacity={0.55} />}
+          <rect x={width * 0.06} y={mid - (ph === "done" ? 9 : 2)} width={width * 0.88} height={ph === "done" ? 18 : 4} rx={ph === "done" ? 9 : 2} fill={`url(#${uid}band)`} />
+          {ph === "done" ? <rect x={width * 0.06} y={mid - 9} width={width * 0.88} height={18} rx={9} fill={`url(#${uid}capsheen)`} stroke="#ffffff" strokeOpacity={0.55} strokeWidth={1} /> : null}
+        </g>
       ) : (
         <>
           {small ? null : (
@@ -168,9 +183,16 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
           )}
           <g className="f-tints">
             {strands.map((i) => (
-              <path key={i} d={lens(i)} fill={`url(#${uid}c${i % colors.length})`} opacity={0.55} />
+              <path key={i} d={lens(i)} fill={`url(#${uid}c${i % colors.length})`} opacity={0.62} />
             ))}
           </g>
+          {small ? null : (
+            <g className="f-glass">
+              {strands.map((i) => (
+                <path key={i} d={lens(i)} fill={`url(#${uid}sheen)`} stroke="#ffffff" strokeOpacity={0.5} strokeWidth={0.8} opacity={0.6} />
+              ))}
+            </g>
+          )}
           <path d={`M${width * 0.04} ${mid} H${width * 0.96}`} stroke="#ffffff" strokeOpacity={0.7} strokeWidth={small ? 0.8 : 1.5} strokeLinecap="round" />
         </>
       )}
