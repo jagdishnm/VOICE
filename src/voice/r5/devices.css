@@ -1417,3 +1417,11 @@
 /* Minimal titles: one weight, one size, one short line beneath */
 .dv-sm-title, .dv-vr-title { font-size: 30px !important; line-height: 1.12 !important; font-weight: 600 !important; letter-spacing: -0.025em !important; text-wrap: balance; }
 .dv-sm-sub, .dv-vr .dv-vr-sub { margin-top: 8px !important; font-size: 17px !important; line-height: 1.35 !important; max-width: 280px; }
+/* Auth: the title stands alone; the instruction becomes one quiet pill */
+.dv-auth-pill { margin: 12px 0 0; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 99px; font-size: 14px; font-weight: 500; background: rgba(242,238,230,0.08); color: rgba(242,238,230,0.78); }
+.dv-auth-pill i { width: 7px; height: 7px; border-radius: 50%; background: #ff5c39; box-shadow: 0 0 0 3px rgba(255,92,57,0.2); }
+.dv-vr.is-day .dv-auth-pill { background: rgba(192,38,109,0.08); color: #6e2a4a; }
+.dv-vr.is-day .dv-auth-pill i { background: #c0266d; box-shadow: 0 0 0 3px rgba(192,38,109,0.15); }
+.dv-vr.is-emb .dv-auth-pill { background: rgba(255,176,102,0.12); color: rgba(255,244,227,0.85); }
+.dv-vr.is-emb .dv-auth-pill i { background: #ff9f45; box-shadow: 0 0 0 3px rgba(255,159,69,0.2); }
+.dv-vr .dv-vr-text:has(.dv-auth-pill) { align-items: center; }

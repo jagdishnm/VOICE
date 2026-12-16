@@ -105,7 +105,7 @@ function PayRows({ voice }: { voice?: Voice } = {}) {
 /** The payment to Kestrel: a second request, read back in full, then proof it is Brent before anything moves. */
 const PAY: Record<Exclude<VStep, "vListen">, { t: string; s: string; say: string; quiet?: string }> = {
   approve: { t: "Pay Kestrel?", s: "Kestrel Studio LLC · invoice 2291, March retainer, paid in full. Today, from checking ··4410 to their saved account ··7781. No fees. Read to you in full.", say: "pay it" },
-  auth: { t: "Is this Brent?", s: "Look at the iPhone.", say: "", quiet: "Nothing is paid yet." },
+  auth: { t: "Is this Brent?", s: "", say: "", quiet: "Nothing is paid yet." },
   vSend: { t: "Paying Kestrel", s: "Not paid yet.", say: "stop" },
   vDone: { t: "Paid Kestrel", s: "Bank confirmed · 9:44", say: "", quiet: "Receipt filed." },
 };
@@ -136,6 +136,7 @@ function VoiceCard({ voice, step, task = "sam" }: { voice: Voice; step: VStep; t
       <div className={`dv-sm is-${step}`}>
         <div className="dv-sm-top">
           <h2 className="dv-sm-title">{t}</h2>
+          {step === "auth" ? <p className="dv-auth-pill"><i />Face ID · iPhone on its stand</p> : null}
           {pay && step === "approve" ? <PayRows voice="sig" /> : step === "approve" ? <MailRows /> : sub ? <p className="dv-sm-sub">{sub}</p> : null}
           {step === "vSend" ? <span className="dv-sm-bar" aria-label="Sending, still possible to hold"><i /></span> : null}
         </div>
@@ -155,6 +156,7 @@ function VoiceCard({ voice, step, task = "sam" }: { voice: Voice; step: VStep; t
         <div className="dv-vr-text">
           {copy.s && step === "vListen" ? <p className="dv-vr-kick">{copy.s}</p> : null}
           <h2 className="dv-vr-title">{copy.t}</h2>
+          {step === "auth" ? <p className="dv-auth-pill"><i />Face ID · iPhone on its stand</p> : null}
           {pay && step === "approve" ? <PayRows voice={voice} /> : step === "approve" ? <MailRows /> : copy.s && step !== "vListen" ? <p className="dv-vr-sub">{copy.s}</p> : null}
         </div>
         <div className="dv-vr-orb" aria-hidden="true">
