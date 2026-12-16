@@ -1467,3 +1467,12 @@
 .dv-dp-facts dt { font-size: 15px; color: #8a8f98; }
 .dv-dp-facts dd { margin: 0; font-size: 15px; font-weight: 500; color: #16181d; font-variant-numeric: tabular-nums; }
 .dv-vr.is-day:has(.dv-day-pay) .dv-vr-orb { transform: scale(0.72) translateY(36px); }
+
+/* Daylight payment approve: give the orb its own room below the card so its glow isn't clipped */
+.dv-vr.is-day.is-approve:has(.dv-day-pay) .dv-vr-card { padding-top: 96px !important; }
+.dv-vr.is-day.is-approve:has(.dv-day-pay) .dv-vr-orb { flex: 0 0 auto; height: 180px !important; margin: 28px 0 0 !important; transform: scale(0.74) !important; }
+.dv-vr.is-day.is-approve:has(.dv-day-pay) .dv-vr-text { flex: 0 0 auto; }
+.dv-vr.is-day.is-approve:has(.dv-day-pay) .dv-vr-orb::before { width: 170px !important; height: 170px !important; }
+.dv-vr.is-day.is-approve:has(.dv-day-pay) .dv-vr-orb svg.vf-tide { width: 160px !important; height: 64px !important; }
+.dv-vr.is-day.is-approve:has(.dv-day-pay) .dv-vr-foot { margin-bottom: 56px; }
+.dv-vr.is-day.is-approve:has(.dv-day-pay) .dv-dp-amt { margin-bottom: 14px; }
