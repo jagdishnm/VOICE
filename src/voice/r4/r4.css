@@ -425,3 +425,18 @@
 .r4-outcome span { color: var(--muted); font-size: 19px; }
 .r4-outcome li.is-unknown b, .r4-outcome li.is-unknown span { color: var(--faint, var(--muted)); }
 .r4c.is-delivered .r4c-card, .r4a.is-delivered .r4a-card { padding: 30px 40px; }
+
+/* Morning brief, simply */
+.r4-brief { display: flex; flex-direction: column; }
+.r4-brief-need { display: flex; align-items: center; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--hair, rgba(127, 127, 127, 0.18)); }
+.r4-brief-need:first-child { padding-top: 4px; }
+.r4-brief-need > div { display: flex; flex-direction: column; gap: 4px; }
+.r4-brief-need b { font-size: 26px; font-weight: 600; }
+.r4-brief-need span { font-size: 19px; color: var(--muted); }
+.r4-brief-n { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; font-weight: 700; box-shadow: inset 0 0 0 2px var(--tone, var(--accent)); color: var(--tone, var(--accent)); }
+.r4c .r4-brief-n { --tone: #c0266d; }
+.r4-brief-day { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-top: 24px; }
+.r4-brief-day > div { display: flex; flex-direction: column; gap: 4px; }
+.r4-brief-day b { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.r4-brief-day span { font-size: 17px; color: var(--muted); }
+.r4c.is-morning .r4c-card, .r4a.is-morning .r4a-card { padding: 30px 40px 32px; }

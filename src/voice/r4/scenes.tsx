@@ -42,6 +42,8 @@ export interface Scene {
   more?: string;
   /** A shorter supporting line for layouts with a narrow text column. */
   short?: string;
+  /** A shorter headline for layouts with a narrow text column. */
+  sayShort?: string;
   /** Who is talking in the caption. */
   who?: "VOICE" | "Brent";
   obj: Obj;
@@ -188,7 +190,7 @@ export const SCENES: Record<R4Screen, Scene> = {
     obj: { kind: "none" }, cmds: [{ word: "Renew Documents", spoken: true, primary: true }, { word: "Stop using Documents" }, { word: "That’s fine" }], hint: "Nothing is ever sent, moved or paid without your yes.", rail: -1,
   },
   morning: {
-    status: "Good morning · A light day", tone: "idle", right: MORNING.date, say: "Good morning, Brent. Two decisions for you.", more: "Physio at 9:30, board prep with Sam at 11, Dr. Patel at 2. Three things can wait.",
+    status: "Good morning · A light day", tone: "idle", right: MORNING.date, say: "Good morning, Brent. Two decisions for you.", more: "Physio at 9:30, board prep with Sam at 11, Dr. Patel at 2. Three things can wait.", sayShort: "Good morning, Brent.", short: "Two decisions today. Otherwise a light day.",
     obj: { kind: "decisions" }, cmds: [{ word: "Start with Sam", spoken: true, primary: true }, { word: "Ask about Maria", spoken: true }], hint: "Or say it your own way.", rail: -1,
   },
   crossCheck: {

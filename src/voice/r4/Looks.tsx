@@ -5,6 +5,7 @@ import "./r4.css";
 import { ContourHalo, DotField, Tide, phaseOf } from "../VoiceForms";
 import { Commands, Compare, Mark, SCENES, SceneObject, Steps, type R4Screen, type Scene } from "./scenes";
 import { R5Access, R5Chat, R5Event } from "../r5/Signature";
+import { MORNING } from "../data";
 
 /** A misheard word: Brent's sentence, the one unsure word marked, then VOICE's question. */
 function Clarify({ s }: { s: Scene }) {
@@ -44,6 +45,32 @@ function Outcome() {
   );
 }
 
+/** Morning brief, simply: the two decisions, then the day in one row. */
+const BRIEF_NEEDS: Record<string, string> = { "Sam Whitfield": "Your reply is ready", "Maria Lopez": "March budget approval" };
+function Brief() {
+  return (
+    <div className="r4-brief">
+      {MORNING.decisions.map((d, i) => (
+        <div key={d.name} className="r4-brief-need">
+          <span className="r4-brief-n">{i + 1}</span>
+          <div>
+            <b>{d.name}</b>
+            <span>{BRIEF_NEEDS[d.name] ?? d.what}</span>
+          </div>
+        </div>
+      ))}
+      <div className="r4-brief-day">
+        {MORNING.today.map((t) => (
+          <div key={t.t}>
+            <b>{t.t}</b>
+            <span>{t.what}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Calendar, Messages and access have their own objects; everything else uses the shared scene object. */
 function Body({ screen, s }: { screen: R4Screen; s: Scene }) {
   if (screen === "calendar") return <R5Event />;
@@ -51,6 +78,7 @@ function Body({ screen, s }: { screen: R4Screen; s: Scene }) {
   if (screen === "permissions") return <R5Access />;
   if (screen === "crossCheck") return <Compare compact />;
   if (screen === "delivered") return <Outcome />;
+  if (screen === "morning") return <Brief />;
   return <SceneObject obj={s.obj} />;
 }
 
@@ -100,7 +128,7 @@ export function Ember({ screen }: { screen: R4Screen }) {
               ) : null}
             </div>
             <p className="r4-who">VOICE</p>
-            <h1 className="r4-say">{s.say}</h1>
+            <h1 className="r4-say">{s.sayShort ?? s.say}</h1>
             {s.short ?? s.more ? <p className="r4-more">{s.short ?? s.more}</p> : null}
             <Commands cmds={s.cmds} hint={s.hint} />
           </section>
@@ -227,7 +255,7 @@ export function Daylight({ screen }: { screen: R4Screen }) {
       ) : (
         <main className="r4c-split">
           <section>
-            <h1 className="r4-say">{s.say}</h1>
+            <h1 className="r4-say">{s.sayShort ?? s.say}</h1>
             {s.short ?? s.more ? <p className="r4-more">{s.short ?? s.more}</p> : null}
           </section>
           <section className="r4c-card">
