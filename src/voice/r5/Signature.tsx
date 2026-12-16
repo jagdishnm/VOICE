@@ -361,7 +361,7 @@ function R5Compare() {
 }
 
 /** Calendar: the change, before and after, and who else is told. */
-function R5Event() {
+export function R5Event() {
   return (
     <article className="r5-card">
       <header>
@@ -383,7 +383,7 @@ function R5Event() {
 }
 
 /** Messages: the same approval, a different channel with different honest signals. */
-function R5Chat() {
+export function R5Chat() {
   return (
     <article className="r5-card">
       <header>
@@ -408,7 +408,7 @@ const ACCESS: { k: string; acct: string; read: string; make: string; yes: string
 ];
 
 /** Setup and permissions: each connected account, what VOICE can read and make, what always needs Brent, and its status. Revocable by voice. */
-function R5Access() {
+export function R5Access() {
   return (
     <div className="r5-accesswrap">
       <table className="r5-access">

@@ -9,6 +9,7 @@ import { Ceiling } from "../../../../src/voice/Ceiling";
 import { CeilingB } from "../../../../src/voice/CeilingB";
 import { CeilingC } from "../../../../src/voice/CeilingC";
 import { Ember, Daylight } from "../../../../src/voice/r4/Looks";
+import { Tide, ContourHalo } from "../../../../src/voice/VoiceForms";
 import "./client.css";
 
 type P = { className?: string; style?: CSSProperties };
@@ -423,6 +424,75 @@ export function C4Calendar(p: P) { return <Screen {...p} screen="calendar" look=
 export function C5Message(p: P) { return <Screen {...p} screen="message" look="signature" />; }
 export function C6Access(p: P) { return <Screen {...p} screen="permissions" look="signature" />; }
 
+export function H1Clarify(p: P) { return <Look4 {...p} screen="clarify" dir="day" />; }
+export function H2Identity(p: P) { return <Look4 {...p} screen="notSure" dir="day" />; }
+export function H3Payment(p: P) { return <Look4 {...p} screen="payment" dir="day" />; }
+export function H4Calendar(p: P) { return <Look4 {...p} screen="calendar" dir="day" />; }
+export function H5Message(p: P) { return <Look4 {...p} screen="message" dir="day" />; }
+export function H6Access(p: P) { return <Look4 {...p} screen="permissions" dir="day" />; }
+export function K1Clarify(p: P) { return <Look4 {...p} screen="clarify" dir="emb" />; }
+export function K2Identity(p: P) { return <Look4 {...p} screen="notSure" dir="emb" />; }
+export function K3Payment(p: P) { return <Look4 {...p} screen="payment" dir="emb" />; }
+export function K4Calendar(p: P) { return <Look4 {...p} screen="calendar" dir="emb" />; }
+export function K5Message(p: P) { return <Look4 {...p} screen="message" dir="emb" />; }
+export function K6Access(p: P) { return <Look4 {...p} screen="permissions" dir="emb" />; }
+
+/* ---------- Direction intros for Daylight and Ember, matching Signature's identity board ---------- */
+type Intro = { tint?: string; n: string; title: string; lede: string; ground: string; ink: string; font: string; object: (ph: "listen" | "think" | "done") => ReactNode; acts: [string, string, string]; swatches: [string, string][]; sample: string; best: string; risk: string };
+const INTROS: Record<"day" | "emb", Intro> = {
+  day: {
+    n: "04 — Daylight · The idea", title: "Daylight. Morning light on paper.", lede: "A bright, friendly room. VOICE is a soft tide of three tints whose colour says what it is doing; the letter is a sheet you could pick up.",
+    ground: "#F6F1EA", ink: "#14161B", font: "\"Hanken Grotesk\", system-ui, sans-serif",
+    object: (ph) => <Tide width={300} height={110} phase={ph} />, acts: ["Listening · tints swell", "Thinking · tints braid", "Done · one calm band"],
+    swatches: [["#F6F1EA", "Paper"], ["#14161B", "Ink"], ["#C0266D", "Your yes"], ["#1F6FB8", "Listening"]],
+    sample: "Your reply to Sam is ready.", best: "Daytime, with family or carers in the room.", risk: "Bright at night; the tide is the most familiar-looking voice object.",
+  },
+  emb: {
+    n: "05 — Ember · The idea", title: "Ember. One warm light in a dark room.", lede: "A calm evening room. VOICE is a single glowing ember beside its words; during the stop window its ring drains, so the time left is the light itself.",
+    ground: "#0C0806", ink: "#F7EEE6", tint: "#FF9F45", font: "\"Instrument Sans\", system-ui, sans-serif",
+    object: (ph) => <ContourHalo size={110} rings={12} phase={ph} />, acts: ["Listening · contours ripple", "Thinking · a slow turn", "Done · pressed into a seal"],
+    swatches: [["#0C0806", "Room"], ["#F7EEE6", "Ink"], ["#FF9F45", "Your yes"], ["#19100A", "Card"]],
+    sample: "Your reply to Sam is ready.", best: "Evenings: the warmest, most human of the three.", risk: "The halo can read as an orb; two columns hold less text.",
+  },
+};
+function DirIntro({ dir, ...p }: P & { dir: "day" | "emb" }) {
+  const d = INTROS[dir];
+  return (
+    <Board {...p} n={d.n} title={d.title} lede={d.lede} className={`vcr-intro ${p.className ?? ""}`}>
+      <div className="vcr-intro-stage" style={{ background: d.ground, color: d.ink }}>
+        {(["listen", "think", "done"] as const).map((ph, i) => (
+          <figure key={ph}>
+            <div className="vcr-intro-obj" style={d.tint ? { color: d.tint } : undefined}>{d.object(ph)}</div>
+            <figcaption>{d.acts[i]}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="vcr-intro-facts">
+        <div>
+          <b>Colour</b>
+          <ul>
+            {d.swatches.map(([c, l]) => (
+              <li key={c}><i style={{ background: c }} />{l}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <b>Type</b>
+          <p style={{ fontFamily: d.font }}>{d.sample}</p>
+        </div>
+        <div>
+          <b>Best for</b>
+          <span>{d.best}</span>
+          <b>Risk</b>
+          <span>{d.risk}</span>
+        </div>
+      </div>
+    </Board>
+  );
+}
+export function DayIntro(p: P) { return <DirIntro {...p} dir="day" />; }
+export function EmbIntro(p: P) { return <DirIntro {...p} dir="emb" />; }
+
 /* ---------- 13 / 14 Failure states as full screens, in each direction ---------- */
 export function D1Partial(p: P) { return <Screen {...p} screen="partial" look="signature" />; }
 export function D2Network(p: P) { return <Screen {...p} screen="network" look="signature" />; }
@@ -448,7 +518,7 @@ const BORROW = [
 ];
 export function Recommendation(p: P) {
   return (
-    <Board {...p} n="06 — Recommendation" title="Build Signature. Borrow Daylight’s day mode and Ember’s stop window." lede="Signature is the more distinctive, calmer and more readable foundation for an overhead screen. The differentiator isn’t the line itself; it’s that VOICE never acts on an assumption and always proves what happened.">
+    <Board {...p} n="07 — Recommendation" title="Build Signature. Borrow Daylight’s day mode and Ember’s stop window." lede="Signature is the more distinctive, calmer and more readable foundation for an overhead screen. The differentiator isn’t the line itself; it’s that VOICE never acts on an assumption and always proves what happened.">
       <div className="vcr-pr vcr-rec">
         {BORROW.map(([t, d]) => (
           <div key={t}>
@@ -540,7 +610,7 @@ const FLOWS: { t: string; d: string; steps: [R4Screen, string][]; alt?: boolean 
 
 export function States({ look = "signature", ...p }: P & { look?: Look }) {
   return (
-    <Board {...p} wide="is-xwide" n="03 — Signature · Essential states" title="The approval lifecycle, in five short flows." lede="Shown in the recommended direction. Daylight and Ember behave identically; only the skin changes.">
+    <Board {...p} wide="is-xwide" n="06 — Shared · Essential states" title="The approval lifecycle, in five short flows." lede="The same in all three directions; shown here in Signature.">
       <div className="vcr-flows">
         {FLOWS.map((f) => (
           <section key={f.t} className="vcr-flow">
@@ -628,7 +698,7 @@ const PRESENCE: [ThreadState, string, string][] = [
 ];
 export function Presence(p: P) {
   return (
-    <Board {...p} wide="is-xwide" n="03 — Signature · States of presence" title="Brent always knows whether VOICE is listening." lede="Six presence states, each with the exact words on screen. The thread shows the state from across the room; the words say precisely what the microphone is doing, so privacy is never implied.">
+    <Board {...p} wide="is-xwide" n="06 — Shared · States of presence" title="Brent always knows whether VOICE is listening." lede="Six presence states, each with the exact words on screen. The thread shows the state from across the room; the words say precisely what the microphone is doing, so privacy is never implied.">
       <div className="vcr-threads">
         {PRESENCE.map(([st, t, d]) => (
           <div key={t} className={`vcr-thread-cell is-${st}`}>
@@ -655,7 +725,7 @@ const RECOVER: [string, string, string, string][] = [
 ];
 export function Recovery(p: P) {
   return (
-    <Board {...p} wide="is-xwide" n="03 — Signature · When things go wrong" title="Never a completed state for a job that’s only partly done." lede="Each failure says what happened, what didn’t, and one spoken way forward. The outcome stations only show a tick where a service confirmed it. Every one is a full ceiling screen in all three directions: Signature below, Daylight and Ember in their own sections.">
+    <Board {...p} wide="is-xwide" n="06 — Shared · When things go wrong" title="Never a completed state for a job that’s only partly done." lede="Each failure says what happened, what didn’t, and one spoken way forward. The outcome stations only show a tick where a service confirmed it. Each one is a full screen in every direction’s section above.">
       <div className="vcr-rec5">
         {RECOVER.map(([t, , st, next], i) => (
           <section key={t}>
@@ -697,7 +767,7 @@ const A11Y: [string, string, string][] = [
 ];
 export function VoiceTests(p: P) {
   return (
-    <Board {...p} wide="is-xwide" n="06 — Voice-only test script" title="Six spoken scenarios, and the sheet we’ll test them against." lede="The clickable journey is a simulation: clicks stand in for Brent’s voice and it does not test speech recognition. This script is what a recorded walkthrough and the first test with Brent will run. Anything marked ‘needs a test’ has not yet been validated.">
+    <Board {...p} wide="is-xwide" n="07 — Voice-only test script" title="Six spoken scenarios, and the sheet we’ll test them against." lede="The clickable journey is a simulation: clicks stand in for Brent’s voice and it does not test speech recognition. This script is what a recorded walkthrough and the first test with Brent will run. Anything marked ‘needs a test’ has not yet been validated.">
       <div className="vcr-script">
         {SCRIPT.map(([t, a, b]) => (
           <section key={t}>

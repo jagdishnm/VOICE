@@ -4,6 +4,31 @@ import "../envoy.css";
 import "./r4.css";
 import { ContourHalo, DotField, Tide, phaseOf } from "../VoiceForms";
 import { Commands, SCENES, SceneObject, Steps, type R4Screen, type Scene } from "./scenes";
+import { R5Access, R5Chat, R5Event } from "../r5/Signature";
+
+/** A misheard word: Brent's sentence, the one unsure word marked, then VOICE's question. */
+function Clarify({ s }: { s: Scene }) {
+  if (s.obj.kind !== "clarify") return null;
+  return (
+    <>
+      <p className="r4-clarify">
+        “{s.obj.before}
+        <mark>{s.obj.unsure}</mark>
+        {s.obj.after}”
+      </p>
+      <h1 className="r4-say">{s.say}</h1>
+      {s.more ? <p className="r4-more">{s.more}</p> : null}
+    </>
+  );
+}
+
+/** Calendar, Messages and access have their own objects; everything else uses the shared scene object. */
+function Body({ screen, s }: { screen: R4Screen; s: Scene }) {
+  if (screen === "calendar") return <R5Event />;
+  if (screen === "message") return <R5Chat />;
+  if (screen === "permissions") return <R5Access />;
+  return <SceneObject obj={s.obj} />;
+}
 
 function Top({ s }: { s: Scene }) {
   return (
@@ -22,7 +47,7 @@ function Top({ s }: { s: Scene }) {
    in large sans type; the thing being decided sits on a dark card to the right.
    Signature: during the stop window the ring around the ember drains, so time to stop is the light.
 ---------------------------------------------------------------------------------------------- */
-const EMBER_CENTER: R4Screen[] = ["rest", "listening", "changing"];
+const EMBER_CENTER: R4Screen[] = ["rest", "listening", "changing", "clarify"];
 
 export function Ember({ screen }: { screen: R4Screen }) {
   const s = SCENES[screen];
@@ -32,10 +57,11 @@ export function Ember({ screen }: { screen: R4Screen }) {
       <Top s={s} />
       {centered ? (
         <main className="r4a-center">
-          <ContourHalo size={280} phase={phaseOf(screen)} />
+          <ContourHalo size={screen === "clarify" ? 150 : 280} phase={phaseOf(screen)} />
           <p className="r4-who">{s.who ?? "VOICE"}</p>
-          {s.obj.kind === "heard" ? <SceneObject obj={s.obj} /> : <h1 className="r4-say">{s.say}</h1>}
-          {s.more ? <p className="r4-more">{s.more}</p> : null}
+          {s.obj.kind === "clarify" ? <Clarify s={s} /> : s.obj.kind === "heard" ? <SceneObject obj={s.obj} /> : <h1 className="r4-say">{s.say}</h1>}
+          {s.more && s.obj.kind !== "clarify" ? <p className="r4-more">{s.more}</p> : null}
+          {s.obj.kind === "clarify" ? <Commands cmds={s.cmds} hint={s.hint} /> : null}
         </main>
       ) : (
         <main className="r4a-split">
@@ -55,7 +81,7 @@ export function Ember({ screen }: { screen: R4Screen }) {
             <Commands cmds={s.cmds} hint={s.hint} />
           </section>
           <section className="r4a-card">
-            <SceneObject obj={s.obj} />
+            <Body screen={screen} s={s} />
           </section>
         </main>
       )}
@@ -151,7 +177,7 @@ export function Console({ screen }: { screen: R4Screen }) {
    Signature: the orb’s colour is the status (sky blue listening, amber working, rose your turn,
    green done, red failed), and versions are real paper: Version 1 is fanned out behind Version 2.
 ---------------------------------------------------------------------------------------------- */
-const DAY_CENTER: R4Screen[] = ["rest", "listening", "working", "changing"];
+const DAY_CENTER: R4Screen[] = ["rest", "listening", "working", "changing", "clarify"];
 
 export function Daylight({ screen }: { screen: R4Screen }) {
   const s = SCENES[screen];
@@ -163,7 +189,7 @@ export function Daylight({ screen }: { screen: R4Screen }) {
       {centered ? (
         <main className="r4c-center">
           <Tide width={760} height={190} phase={phaseOf(screen)} />
-          {s.obj.kind === "heard" ? <SceneObject obj={s.obj} /> : <h1 className="r4-say">{s.say}</h1>}
+          {s.obj.kind === "clarify" ? <Clarify s={s} /> : s.obj.kind === "heard" ? <SceneObject obj={s.obj} /> : <h1 className="r4-say">{s.say}</h1>}
           {s.obj.kind === "steps" ? <Steps steps={s.obj.steps} /> : null}
         </main>
       ) : letter ? (
@@ -181,7 +207,7 @@ export function Daylight({ screen }: { screen: R4Screen }) {
             {s.short ?? s.more ? <p className="r4-more">{s.short ?? s.more}</p> : null}
           </section>
           <section className="r4c-card">
-            <SceneObject obj={s.obj} />
+            <Body screen={screen} s={s} />
           </section>
         </main>
       )}
@@ -189,7 +215,7 @@ export function Daylight({ screen }: { screen: R4Screen }) {
         <Tide width={96} height={44} phase={phaseOf(screen)} />
         <div className="r4c-caption">
           <b>{letter ? `VOICE · ${s.say}` : "VOICE"}</b>
-          <span>{centered || letter ? (s.more ?? s.say) : s.hint ?? s.status}</span>
+          <span>{s.obj.kind === "clarify" ? s.hint : centered || letter ? (s.more ?? s.say) : s.hint ?? s.status}</span>
         </div>
         <Commands cmds={s.cmds} />
       </footer>
