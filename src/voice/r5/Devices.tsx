@@ -57,7 +57,19 @@ function VoiceCard({ voice, step }: { voice: Voice; step: VStep }) {
           {copy.s && step !== "vListen" ? <p className="dv-vr-sub">{copy.s}</p> : null}
         </div>
         {step === "vSend" ? <p className="dv-vr-count">4<span>seconds to stop</span></p> : null}
-        <div className="dv-vr-orb" aria-hidden="true">{presence}</div>
+        <div className="dv-vr-orb" aria-hidden="true">
+          {voice === "sig" ? (
+            <div className={`dv-ring is-${step}`}>
+              <svg className="dv-ring-svg" viewBox="0 0 260 260">
+                <circle cx="130" cy="130" r="122" className="r-base" />
+                {step === "vSend" || step === "vDone" ? (
+                  <circle cx="130" cy="130" r="122" className="r-arc" pathLength={100} strokeDasharray={step === "vDone" ? "100 0" : "72 100"} transform="rotate(-90 130 130)" />
+                ) : null}
+              </svg>
+              <div className="dv-ring-in">{step === "vSend" ? <span className="dv-ring-n">4</span> : presence}</div>
+            </div>
+          ) : presence}
+        </div>
       </div>
       <div className="dv-vr-foot">
         <span className={`dv-vr-puck${step === "vDone" ? " is-done" : ""}`} aria-hidden="true">

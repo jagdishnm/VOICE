@@ -1077,3 +1077,27 @@
 .dv-vr.is-day .dv-vr-orb::before { inset: auto !important; left: 50% !important; top: 50% !important; width: 300px; height: 300px; }
 .dv-vr.is-sig .dv-vr-card { flex: 0 0 auto; height: 540px; }
 .dv-vr.is-sig .dv-vr-foot { flex: 1 1 auto; padding-top: 30px; }
+
+/* =====================================================================================
+   Signature rethink: the ring. A silk circle at the centre; the thread closes on his yes.
+   ===================================================================================== */
+.dv-vr.is-sig { padding: 0; background: #0b0b0c; }
+.dv-vr.is-sig .dv-vr-card { flex: 1 1 auto; height: auto; justify-content: flex-start; align-items: center; text-align: center; padding: 104px 30px 0; }
+.dv-vr.is-sig .dv-vr-text { order: 0; align-items: center; }
+.dv-vr.is-sig .dv-vr-title { font-size: 32px; }
+.dv-vr.is-sig .dv-vr-count { display: none; }
+.dv-vr.is-sig .dv-vr-orb { order: 1; position: static; height: auto; margin: auto 0 0; border: 0 !important; display: grid; place-items: center; }
+.dv-ring { position: relative; width: 260px; height: 260px; display: grid; place-items: center; }
+.dv-ring-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dv-ring-svg circle { fill: none; }
+.dv-ring-svg .r-base { stroke: rgba(242,238,230,0.22); stroke-width: 1.2; }
+.dv-ring-svg .r-arc { stroke: #ff5c39; stroke-width: 2.4; stroke-linecap: round; }
+.dv-ring.is-vListen .r-base, .dv-ring.is-approve .r-base { stroke: rgba(242,238,230,0.38); }
+.dv-ring-in { position: relative; width: 210px; height: 120px; display: grid; place-items: center; overflow: hidden; border-radius: 60px; }
+.dv-ring-in .r5-thread { width: 200px !important; height: 70px !important; color: #f2eee6; }
+.dv-ring-in .r5-thread svg { height: 70px !important; }
+.dv-ring-in .dv-signmark { width: 180px !important; height: 56px !important; margin: 0 !important; }
+.dv-ring-n { font-size: 96px; font-weight: 600; letter-spacing: -0.05em; color: #f2eee6; font-variant-numeric: tabular-nums; }
+.dv-vr.is-sig .dv-vr-foot { flex: 0 0 auto; height: 190px; align-items: center; justify-content: center; padding: 0 30px; }
+.dv-vr.is-sig .dv-vr-say { font-size: 30px; text-align: center; }
+.dv-vr.is-sig .dv-vr-alt { text-align: center; }
