@@ -71,7 +71,8 @@ export function Principles(p: P) {
 /* ---------- 02 Direction comparison ---------- */
 const DIRS: { name: string; tag: string; rec?: boolean; proves: string; risk: string; look: (s: R4Screen) => ReactNode }[] = [
   { name: "Signature", tag: "Direction 01 · Recommended", rec: true, proves: "Calm, personal, distinctive. One thing at a time; VOICE is a line that ends in Brent’s signature, and vermilion only ever means “your yes”.", risk: "The most restrained, so it depends on the type and the line being executed precisely.", look: (s) => <Signature screen={s} /> },
-  { name: "Console", tag: "Direction 02", proves: "Structured and accountable, in daylight. Geist set large on ruled paper; every task shows a five-part bar of honest stops, and other tasks appear only when Brent asks.", risk: "It drifts toward a productivity dashboard. Lying down, more status labels means more to process.", look: (s) => <Signature screen={s} look="console" /> },
+  { name: "Daylight", tag: "Direction 02", proves: "Friendly and open, for the day. Warm morning paper, Hanken Grotesk, and a soft tide whose colour is the status: blue listening, amber working, rose your turn, green done.", risk: "The multicolour tide is the most familiar-looking voice object, and a bright screen is hard on the eyes in a dark room at night.", look: (s) => <Daylight screen={s} /> },
+  { name: "Ember", tag: "Direction 03", proves: "Warm and human, for the evening. A dark room, Instrument Sans, and one glowing ember that is VOICE. During the stop window its ring drains, so the time left to stop is the light itself.", risk: "The halo can read as an orb, the category default. Two columns hold less, so long letters scroll on the card.", look: (s) => <Ember screen={s} /> },
 ];
 
 const CMP_SCREENS: [R4Screen, string][] = [
@@ -83,7 +84,7 @@ const CMP_SCREENS: [R4Screen, string][] = [
 
 export function Comparison(p: P) {
   return (
-    <Board {...p} wide="is-xwide" n="02 — Two directions, one product" title="Two personalities for the same VOICE. We recommend Signature." lede="Same content, same states, same hierarchy and the same ceiling display. Only the visual expression changes. Shown on four moments of the same journey: hearing Brent, asking for his yes, the window to stop, and confirming what happened.">
+    <Board {...p} wide="is-xwide" n="02 — Three directions, one product" title="Three personalities for the same VOICE. We recommend Signature." lede="Same content, same states, same hierarchy and the same ceiling display. Only the visual expression changes. Shown on four moments of the same journey: hearing Brent, asking for his yes, the window to stop, and confirming what happened.">
       <div className="vcr-cmp">
         {DIRS.map((d) => (
           <div key={d.name} className={`vcr-cmp-row${d.rec ? " is-rec" : ""}`}>
@@ -106,7 +107,7 @@ export function Comparison(p: P) {
           </div>
         ))}
       </div>
-      <p className="vcr-note">Shared in both: sample content, information hierarchy, approval logic, voice commands, status definitions, accessibility and the order of the journey. Earlier explorations (Read-back, Runbook, Envoy, Ember, Daylight) are kept in the working file.</p>
+      <p className="vcr-note">Shared by all three: sample content, information hierarchy, approval logic, voice commands, status definitions, accessibility and the order of the journey. Earlier explorations (Read-back, Runbook, Envoy, Console) are kept in the exploration file.</p>
     </Board>
   );
 }
@@ -124,7 +125,7 @@ const TOKENS = [
 
 export function Foundations(p: P) {
   return (
-    <Board {...p} n="03 — Recommended direction · Foundations" title="One set of foundations behind every screen." lede="Colour, type roles, spacing and status are defined once here. Every screen in the core experience uses only these.">
+    <Board {...p} n="03 — Signature · Foundations" title="One set of foundations behind every screen." lede="Colour, type roles, spacing and status are defined once here. Every screen in the core experience uses only these.">
       <div className="vcr-fd">
         <div>
           <h2>Colour</h2>
@@ -229,7 +230,7 @@ export function Foundations(p: P) {
 /* ---------- 03 Components ---------- */
 export function Components(p: P) {
   return (
-    <Board {...p} n="03 — Recommended direction · Components" title="Eight components express every state. No screen has its own." lede="Each state on the core experience is one of these components in a different variant. Listed with when to use it and when not to.">
+    <Board {...p} n="03 — Signature · Components" title="Eight components express every state. No screen has its own." lede="Each state on the core experience is one of these components in a different variant. Listed with when to use it and when not to.">
       <div className="vcr-cp">
         <section>
           <header>
@@ -334,34 +335,35 @@ export function Components(p: P) {
 export { R5Identity as Identity } from "../voice-design-exploration/Round5";
 
 /* ---------- 03 What changes between the two directions ---------- */
-const DIFF: [string, string, string][] = [
-  ["Ground", "Night #0E0E0D, one open stage", "Day: a light blue-grey ledger #F2F4F7 with white sheets; tasks switch on request"],
-  ["“Your yes” colour", "Vermilion #FF5C39, nowhere else", "Near-black buttons; one blue #1D5FBF marks only the live step"],
-  ["What VOICE says", "Atkinson Hyperlegible Next SemiBold 80, one sentence", "Geist SemiBold 76, set tight, with a supporting line"],
-  ["Approval", "A bone paper letter and a hand-drawn signature line", "A white sheet with a 1px edge; the rail lights “Your yes” in blue"],
-  ["Progress", "Stations on the line; dot-matrix countdown", "A five-part segmented bar and the same stations; a numeric countdown"],
-  ["Resting", "A dot-matrix clock and a clear “ready” and privacy line", "A large clock; other tasks only when asked"],
-  ["Voice bar", "A caption under a hairline", "A full-width bar along the bottom edge with a live dot meter"],
-  ["When it suits", "Night and a dim room: warm dark, low glare", "Daytime, family or carers in the room: the light ledger"],
+const DIFF: [string, string, string, string][] = [
+  ["Ground", "Night #0E0E0D, one open stage", "Warm morning paper #F6F1EA with white sheets", "A warm dark room #0C0806, with a dark card beside the words"],
+  ["“Your yes” colour", "Vermilion #FF5C39, nowhere else", "Rose #C0266D: the tide turns rose when it’s Brent’s turn", "Amber #FF9F45, only on the one main command"],
+  ["What VOICE says", "Atkinson Hyperlegible Next SemiBold 80, one sentence", "Hanken Grotesk, one sentence under the tide", "Instrument Sans 60–80, a subtitle in the left column"],
+  ["Voice object", "The Living Thread: one fine line", "The Tide: three tints that swell, braid and settle into one band", "The Ember: a halo that ripples, turns and seals"],
+  ["Approval", "A bone paper letter and a hand-drawn signature line", "A white sheet you could pick up; version 1 fanned behind version 2", "The letter on a dark card beside what VOICE is saying"],
+  ["Progress", "Stations on the line; dot-matrix countdown", "The same stations; the tide’s colour shows the state", "The same stations; the ring around the ember drains during the stop window"],
+  ["When it suits", "Night and a dim room: warm dark, low glare", "Daytime, with family or carers in the room", "Evenings: the warmest, most human of the three"],
 ];
 
 export function Differences(p: P) {
   return (
-    <Board {...p} n="03 — Shared rules, two skins" title="Everything Brent relies on is shared. Only the personality changes." lede="Both directions are built from the same eight components and the same scene content. This is what differs, and nothing else does.">
-      <table className="vcr-diff">
+    <Board {...p} n="02 — Shared rules, three skins" title="Everything Brent relies on is shared. Only the personality changes." lede="All three directions are built from the same eight components and the same scene content. This is what differs, and nothing else does.">
+      <table className="vcr-diff is-three">
         <thead>
           <tr>
             <th />
             <th>Signature · recommended</th>
-            <th>Console</th>
+            <th>Daylight</th>
+            <th>Ember</th>
           </tr>
         </thead>
         <tbody>
-          {DIFF.map(([k, a, b]) => (
+          {DIFF.map(([k, a, b, c]) => (
             <tr key={k}>
               <th>{k}</th>
               <td>{a}</td>
               <td>{b}</td>
+              <td>{c}</td>
             </tr>
           ))}
         </tbody>
@@ -373,7 +375,7 @@ export function Differences(p: P) {
         </div>
         <div>
           <b>Always voice-only</b>
-          <span>Every action in both directions can be spoken. Nothing needs a tap, typing or a precise gesture. Anyone can say “stop”.</span>
+          <span>Every action in every direction can be spoken. Nothing needs a tap, typing or a precise gesture. Anyone can say “stop”.</span>
         </div>
         <div>
           <b>Always honest</b>
@@ -398,12 +400,21 @@ export function A3Morning(p: P) { return <Screen {...p} screen="morning" look="s
 export function A4Progress(p: P) { return <Screen {...p} screen="delivered" look="signature" />; }
 export function A5CrossCheck(p: P) { return <Screen {...p} screen="crossCheck" look="signature" />; }
 export function A0Rest(p: P) { return <Screen {...p} screen="rest" look="signature" />; }
-export function B1Listening(p: P) { return <Screen {...p} screen="listening" look="console" />; }
-export function B2Approval(p: P) { return <Screen {...p} screen="yourTurn" look="console" />; }
-export function B3Morning(p: P) { return <Screen {...p} screen="morning" look="console" />; }
-export function B4Progress(p: P) { return <Screen {...p} screen="delivered" look="console" />; }
-export function B5CrossCheck(p: P) { return <Screen {...p} screen="crossCheck" look="console" />; }
-export function B0Rest(p: P) { return <Screen {...p} screen="rest" look="console" />; }
+function Look4({ screen, dir, className, style }: P & { screen: R4Screen; dir: "day" | "emb" }) {
+  return <div className={className} style={style}>{dir === "day" ? <Daylight screen={screen} /> : <Ember screen={screen} />}</div>;
+}
+export function B0Rest(p: P) { return <Look4 {...p} screen="rest" dir="day" />; }
+export function B1Listening(p: P) { return <Look4 {...p} screen="listening" dir="day" />; }
+export function B2Approval(p: P) { return <Look4 {...p} screen="yourTurn" dir="day" />; }
+export function B3Morning(p: P) { return <Look4 {...p} screen="morning" dir="day" />; }
+export function B4Progress(p: P) { return <Look4 {...p} screen="delivered" dir="day" />; }
+export function B5CrossCheck(p: P) { return <Look4 {...p} screen="crossCheck" dir="day" />; }
+export function F0Rest(p: P) { return <Look4 {...p} screen="rest" dir="emb" />; }
+export function F1Listening(p: P) { return <Look4 {...p} screen="listening" dir="emb" />; }
+export function F2Approval(p: P) { return <Look4 {...p} screen="yourTurn" dir="emb" />; }
+export function F3Morning(p: P) { return <Look4 {...p} screen="morning" dir="emb" />; }
+export function F4Progress(p: P) { return <Look4 {...p} screen="delivered" dir="emb" />; }
+export function F5CrossCheck(p: P) { return <Look4 {...p} screen="crossCheck" dir="emb" />; }
 
 export function C1Clarify(p: P) { return <Screen {...p} screen="clarify" look="signature" />; }
 export function C2Identity(p: P) { return <Screen {...p} screen="notSure" look="signature" />; }
@@ -418,21 +429,26 @@ export function D2Network(p: P) { return <Screen {...p} screen="network" look="s
 export function D3Expired(p: P) { return <Screen {...p} screen="expired" look="signature" />; }
 export function D4Duplicate(p: P) { return <Screen {...p} screen="duplicate" look="signature" />; }
 export function D5Timeout(p: P) { return <Screen {...p} screen="timeout" look="signature" />; }
-export function E1Partial(p: P) { return <Screen {...p} screen="partial" look="console" />; }
-export function E2Network(p: P) { return <Screen {...p} screen="network" look="console" />; }
-export function E3Expired(p: P) { return <Screen {...p} screen="expired" look="console" />; }
-export function E4Duplicate(p: P) { return <Screen {...p} screen="duplicate" look="console" />; }
-export function E5Timeout(p: P) { return <Screen {...p} screen="timeout" look="console" />; }
+export function E1Partial(p: P) { return <Look4 {...p} screen="partial" dir="day" />; }
+export function E2Network(p: P) { return <Look4 {...p} screen="network" dir="day" />; }
+export function E3Expired(p: P) { return <Look4 {...p} screen="expired" dir="day" />; }
+export function E4Duplicate(p: P) { return <Look4 {...p} screen="duplicate" dir="day" />; }
+export function E5Timeout(p: P) { return <Look4 {...p} screen="timeout" dir="day" />; }
+export function G1Partial(p: P) { return <Look4 {...p} screen="partial" dir="emb" />; }
+export function G2Network(p: P) { return <Look4 {...p} screen="network" dir="emb" />; }
+export function G3Expired(p: P) { return <Look4 {...p} screen="expired" dir="emb" />; }
+export function G4Duplicate(p: P) { return <Look4 {...p} screen="duplicate" dir="emb" />; }
+export function G5Timeout(p: P) { return <Look4 {...p} screen="timeout" dir="emb" />; }
 
 /* ---------- 08 Recommendation ---------- */
 const BORROW = [
   ["Keep from Signature", "One decision at a time, the paper approval, the signature line, outcome stations, the calm resting room."],
-  ["Borrow from Console", "Task organisation and status clarity: “2 more waiting”, a contextual switcher Brent asks for, honest stops per task."],
-  ["Leave behind", "Status chrome on every screen. Lying down, every extra bar or label is something Brent has to process."],
+  ["Borrow from Daylight and Ember", "Daylight’s paper for a daytime mode when family or carers are in the room; Ember’s visible stop window, the time left shown as light."],
+  ["Leave behind", "Orbs, glows and multicolour tides. Lying down, Brent should read words, not decode colours."],
 ];
 export function Recommendation(p: P) {
   return (
-    <Board {...p} n="12 — Recommendation" title="Build Signature. Borrow Console’s order, not its dashboard." lede="Signature is the more distinctive, calmer and more readable foundation for an overhead screen. The differentiator isn’t the line itself; it’s that VOICE never acts on an assumption and always proves what happened.">
+    <Board {...p} n="06 — Recommendation" title="Build Signature. Borrow Daylight’s day mode and Ember’s stop window." lede="Signature is the more distinctive, calmer and more readable foundation for an overhead screen. The differentiator isn’t the line itself; it’s that VOICE never acts on an assumption and always proves what happened.">
       <div className="vcr-pr vcr-rec">
         {BORROW.map(([t, d]) => (
           <div key={t}>
@@ -459,9 +475,9 @@ export function Journey({ className, style }: P) {
 }
 
 /* ---------- 6 · iPhone and Apple Watch approval, per direction ---------- */
-function DeviceBoard({ look, n, ...p }: P & { look: Look; n: string }) {
+function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "auto"; n: string; finish?: string }) {
   return (
-    <Board {...p} wide="is-wide" n={n} title="The same approval on iPhone and Apple Watch." lede="Native adaptations for when Brent is away from the ceiling: the phone carries the whole letter, the Watch carries one decision. Nothing sends without his yes, and every action can be said instead of tapped.">
+    <Board {...p} className={`${finish ?? ""} ${className ?? ""}`} wide="is-wide" n={n} title="The same approval on iPhone and Apple Watch." lede="Native adaptations for when Brent is away from the ceiling: the phone carries the whole letter, the Watch carries one decision. Nothing sends without his yes, and every action can be said instead of tapped.">
       <div className="vcr-dev">
         <figure>
           <R5Phone screen="lock" scale={0.7} look={look} />
@@ -509,8 +525,9 @@ function DeviceBoard({ look, n, ...p }: P & { look: Look; n: string }) {
     </Board>
   );
 }
-export function A6Devices(p: P) { return <DeviceBoard {...p} look="signature" n="04 — Signature · 6 · iPhone and Apple Watch" />; }
-export function B6Devices(p: P) { return <DeviceBoard {...p} look="console" n="05 — Console · 6 · iPhone and Apple Watch" />; }
+export function A6Devices(p: P) { return <DeviceBoard {...p} look="signature" n="03 — Signature · 6 · iPhone and Apple Watch" />; }
+export function B6Devices(p: P) { return <DeviceBoard {...p} look="auto" finish="vcr-fin-day" n="04 — Daylight · 6 · iPhone and Apple Watch" />; }
+export function F6Devices(p: P) { return <DeviceBoard {...p} look="auto" finish="vcr-fin-emb" n="05 — Ember · 6 · iPhone and Apple Watch" />; }
 
 /* ---------- 06 Essential states, as a compact flow ---------- */
 const FLOWS: { t: string; d: string; steps: [R4Screen, string][]; alt?: boolean }[] = [
@@ -523,7 +540,7 @@ const FLOWS: { t: string; d: string; steps: [R4Screen, string][]; alt?: boolean 
 
 export function States({ look = "signature", ...p }: P & { look?: Look }) {
   return (
-    <Board {...p} wide="is-xwide" n="07 — Essential states" title="The approval lifecycle, in five short flows." lede="Shown in the recommended direction. Console behaves identically; only the skin changes.">
+    <Board {...p} wide="is-xwide" n="03 — Signature · Essential states" title="The approval lifecycle, in five short flows." lede="Shown in the recommended direction. Daylight and Ember behave identically; only the skin changes.">
       <div className="vcr-flows">
         {FLOWS.map((f) => (
           <section key={f.t} className="vcr-flow">
@@ -563,7 +580,7 @@ const THREADS: [ThreadState, string, string, string][] = [
 const SEQ: [R4Screen, string][] = [["listening", "Listening"], ["working", "Thinking"], ["yourTurn", "Approval"], ["delivered", "Completed"]];
 export function LivingThread(p: P) {
   return (
-    <Board {...p} wide="is-xwide" n="02 — The visual idea" title="A thought becoming an action." lede="One fine line is VOICE’s understanding of Brent. It is the only thing on the ceiling that moves, and it is never an orb, a glow or a gradient. It rests, listens, resolves, waits for his signature and ties off, so Brent can read the state from across the room before reading a word.">
+    <Board {...p} wide="is-xwide" n="03 — Signature · The visual idea" title="A thought becoming an action." lede="One fine line is VOICE’s understanding of Brent. It is the only thing on the ceiling that moves, and it is never an orb, a glow or a gradient. It rests, listens, resolves, waits for his signature and ties off, so Brent can read the state from across the room before reading a word.">
       <div className="vcr-threads">
         {THREADS.map(([st, t, d, m]) => (
           <div key={st} className={`vcr-thread-cell is-${st}`}>
@@ -597,7 +614,7 @@ export function LivingThread(p: P) {
 /* ---------- Two directions, two ways of hearing Brent ---------- */
 import { VoiceConcepts } from "../voice-design-exploration/Concepts";
 export function VoicePair(p: P) {
-  return <VoiceConcepts {...p} only={["sig", "con"]} n="02 — How each direction hears Brent" title="Signature listens in silk. Console listens in dots." />;
+  return <VoiceConcepts {...p} only={["sig", "day", "emb"]} className={`vcr-trio ${p.className ?? ""}`} n="02 — How each direction hears Brent" title="Signature listens in silk, Daylight in a tide, Ember in a glow." />;
 }
 
 /* ---------- Presence: the thread says what VOICE is doing, the words say it exactly ---------- */
@@ -611,7 +628,7 @@ const PRESENCE: [ThreadState, string, string][] = [
 ];
 export function Presence(p: P) {
   return (
-    <Board {...p} wide="is-xwide" n="09 — States of presence" title="Brent always knows whether VOICE is listening." lede="Six presence states, each with the exact words on screen. The thread shows the state from across the room; the words say precisely what the microphone is doing, so privacy is never implied.">
+    <Board {...p} wide="is-xwide" n="03 — Signature · States of presence" title="Brent always knows whether VOICE is listening." lede="Six presence states, each with the exact words on screen. The thread shows the state from across the room; the words say precisely what the microphone is doing, so privacy is never implied.">
       <div className="vcr-threads">
         {PRESENCE.map(([st, t, d]) => (
           <div key={t} className={`vcr-thread-cell is-${st}`}>
@@ -638,7 +655,7 @@ const RECOVER: [string, string, string, string][] = [
 ];
 export function Recovery(p: P) {
   return (
-    <Board {...p} wide="is-xwide" n="10 — When things go wrong" title="Never a completed state for a job that’s only partly done." lede="Each failure says what happened, what didn’t, and one spoken way forward. The outcome stations only show a tick where a service confirmed it. Every one is a full ceiling screen in both directions, shown below.">
+    <Board {...p} wide="is-xwide" n="03 — Signature · When things go wrong" title="Never a completed state for a job that’s only partly done." lede="Each failure says what happened, what didn’t, and one spoken way forward. The outcome stations only show a tick where a service confirmed it. Every one is a full ceiling screen in all three directions: Signature below, Daylight and Ember in their own sections.">
       <div className="vcr-rec5">
         {RECOVER.map(([t, , st, next], i) => (
           <section key={t}>
@@ -680,7 +697,7 @@ const A11Y: [string, string, string][] = [
 ];
 export function VoiceTests(p: P) {
   return (
-    <Board {...p} wide="is-xwide" n="11 — Voice-only test script" title="Six spoken scenarios, and the sheet we’ll test them against." lede="The clickable journey is a simulation: clicks stand in for Brent’s voice and it does not test speech recognition. This script is what a recorded walkthrough and the first test with Brent will run. Anything marked ‘needs a test’ has not yet been validated.">
+    <Board {...p} wide="is-xwide" n="06 — Voice-only test script" title="Six spoken scenarios, and the sheet we’ll test them against." lede="The clickable journey is a simulation: clicks stand in for Brent’s voice and it does not test speech recognition. This script is what a recorded walkthrough and the first test with Brent will run. Anything marked ‘needs a test’ has not yet been validated.">
       <div className="vcr-script">
         {SCRIPT.map(([t, a, b]) => (
           <section key={t}>
@@ -711,18 +728,17 @@ export function VoiceTests(p: P) {
 /* ---------- 02 Alternatives we considered ---------- */
 const ALTS: { name: string; round: string; shot: ReactNode; kept: string; lost: string }[] = [
   { name: "Read-back", round: "Round 1", shot: <Ceiling screen="yourTurn" />, kept: "Line-by-line read-back, now in Signature.", lost: "Dark and line-led like Signature, so it isn’t a real second choice." },
-  { name: "Runbook", round: "Round 2", shot: <CeilingB screen="yourTurn" />, kept: "Honest stops per task, now Console’s progress bar.", lost: "A numbered checklist is too much to read lying down." },
+  { name: "Runbook", round: "Round 2", shot: <CeilingB screen="yourTurn" />, kept: "Honest stops per task, now the outcome stations in every direction.", lost: "A numbered checklist is too much to read lying down." },
   { name: "Envoy", round: "Round 3", shot: <CeilingC screen="yourTurn" />, kept: "Approval as a seal, now Signature’s signature line.", lost: "Its dot horizon is weaker than the thread as a voice object." },
-  { name: "Ember", round: "Round 4", shot: <Ember screen="listening" />, kept: "Warmth at night, now Signature’s night and bone.", lost: "The contour halo still reads as an orb, the category default." },
-  { name: "Daylight", round: "Round 4", shot: <Daylight screen="listening" />, kept: "A light screen for the day, now Console.", lost: "The multicolour tide is the most generic-looking voice object." },
+  { name: "Console", round: "Round 5", shot: <Signature screen="listening" look="console" />, kept: "A calm daylight ledger and a five-part progress bar, now in Daylight’s day mode and the shared stations.", lost: "It drifts toward a productivity dashboard. Lying down, more status labels means more to process." },
 ];
 export function Alternatives(p: P) {
   return (
-    <Board {...p} wide="is-xwide" n="02 — Alternatives we considered" title="Five other directions. Their best ideas live on in these two." lede="Every round was built in full before this recommendation. Nothing was discarded without keeping what worked; the full rounds are in the exploration file.">
+    <Board {...p} wide="is-xwide" n="02 — Alternatives we considered" title="Four other directions. Their best ideas live on in these three." lede="Every round was built in full before this recommendation. Nothing was discarded without keeping what worked; the full rounds are in the exploration file.">
       <div className="vcr-alts">
         {ALTS.map((a) => (
           <figure key={a.name}>
-            <Thumb scale={0.255}>{a.shot}</Thumb>
+            <Thumb scale={0.32}>{a.shot}</Thumb>
             <figcaption>
               <span>{a.round}</span>
               <b>{a.name}</b>

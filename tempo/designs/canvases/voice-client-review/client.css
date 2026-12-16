@@ -184,3 +184,9 @@
 .vcr-alts > figure > figcaption > b { font-size: 26px; font-weight: 600; letter-spacing: -0.015em; color: #f2eee6; }
 .vcr-alts > figure > figcaption > p { margin: 0; font-size: 17px; line-height: 1.45; color: #a39e94; }
 .vcr-alts > figure > figcaption > p > em { display: block; font-style: normal; font-size: 14px; font-weight: 700; color: #f2eee6; margin-bottom: 2px; }
+
+/* Three directions: Signature, Daylight, Ember */
+.vcon.is-pair.vcr-trio { width: 2160px; }
+.vcon.is-pair.vcr-trio .vcon-grid { grid-template-columns: repeat(3, 1fr) !important; }
+.vcr-diff.is-three td { width: 26%; }
+.vcr-alts { grid-template-columns: repeat(4, 1fr); }

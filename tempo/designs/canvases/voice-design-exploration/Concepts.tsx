@@ -19,7 +19,7 @@ const ALL: Concept[] = [
 ];
 
 export function VoiceConcepts({ only, title, n, className, style }: P & { only?: string[]; title?: string; n?: string }) {
-  const list = only ? ALL.filter((c) => only.includes(c.key)) : ALL;
+  const list = only ? only.map((k) => ALL.find((c) => c.key === k)).filter((c): c is Concept => !!c) : ALL;
   return (
     <div className={`vcon ${only ? "is-pair" : ""} ${className ?? ""}`} style={style}>
       <header>
