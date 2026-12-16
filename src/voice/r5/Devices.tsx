@@ -279,27 +279,25 @@ export function R5Watch({ screen, scale = 1, look = "signature", voice }: { scre
       <span className="dv-side" aria-hidden="true" />
       <div className="dv-case">
         <div className={`dv-wscreen is-${screen}`}>
-          <header className="dv-wbar">
+          <header className={`dv-wbar${voice ? " is-min" : ""}`}>
             <b className={screen === "delivered" ? "is-done" : ""}>
-              {voice === "sig" && screen === "approve" ? <MiniSilk /> : null}
               {screen === "approve" ? "Your turn" : screen === "wasThatYou" || screen === "check" ? "Payment" : "Done"}
             </b>
             <span>9:41</span>
           </header>
-          {screen === "approve" ? (
+          {screen === "approve" && voice ? (
+            <div className={`dv-wv is-${voice}`}>
+              <h3>Send to Sam?</h3>
+              <p className="dv-wv-sub">Tuesday at 10 · signed letter</p>
+              <div className="dv-wv-presence" aria-hidden="true">
+                {voice === "sig" ? <SignMark className="is-watch" /> : voice === "day" ? <Tide width={160} height={70} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={64} rings={9} phase="rest" />}
+              </div>
+              <p className="dv-wv-say">Say <b>“send it”</b></p>
+            </div>
+          ) : screen === "approve" ? (
             <>
               <h3>Send to Sam?</h3>
-              <p className="dv-wplat">“Tuesday works. 10, in my office.”</p>
-              <p className="dv-wmeta">+ signed letter, PDF</p>
               <p className="dv-wsay">“Send it”</p>
-              {voice ? (
-                <div className="dv-wsiri">
-                  {voice === "sig" ? <SignMark className="is-watch" /> : <VoiceObject voice={voice} size="watch" />}
-                  <small>Say “send it”</small>
-                </div>
-              ) : (
-                <small>Or say “send it”</small>
-              )}
             </>
           ) : screen === "check" ? (
             <>
@@ -311,6 +309,15 @@ export function R5Watch({ screen, scale = 1, look = "signature", voice }: { scre
               </p>
               <small className="dv-wfoot">Nothing is paid yet</small>
             </>
+          ) : screen === "wasThatYou" && voice ? (
+            <div className={`dv-wv is-${voice}`}>
+              <h3>Pay Kestrel $2,400?</h3>
+              <p className="dv-wv-sub">✓ It’s you</p>
+              <div className="dv-wv-presence" aria-hidden="true">
+                {voice === "sig" ? <MiniSilk /> : voice === "day" ? <Tide width={160} height={70} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={64} rings={9} phase="listen" />}
+              </div>
+              <p className="dv-wv-say">Say <b>“pay it”</b></p>
+            </div>
           ) : screen === "wasThatYou" ? (
             <>
               <h3>Pay Kestrel $2,400?</h3>

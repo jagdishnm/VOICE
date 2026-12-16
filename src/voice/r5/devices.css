@@ -619,3 +619,49 @@
 .vcr-acc-day .dv-phone.is-ios .dv-screen:is(.is-vListen, .is-vSend, .is-vDone) { background: #f6f1ea; }
 .dv-va.is-sig .dv-va-presence .r5-thread { color: #f2eee6 !important; }
 .dv-va-facts li.is-unknown i { color: currentColor !important; }
+
+/* =====================================================================================
+   Simplified, but a distinct layout per direction
+   Signature: editorial, left-aligned, large type.  Daylight: a soft glowing card, centred.
+   Ember: lyric-style, one bright line, the rest faded, centred over the ember.
+   ===================================================================================== */
+/* Signature — editorial left */
+.dv-va.is-sig { align-items: flex-start; text-align: left; padding: 92px 28px 54px; }
+.dv-screen .dv-va.is-sig .dv-va-say, .dv-screen .dv-va.is-sig .dv-va-heard { font-size: 44px !important; line-height: 1.04; letter-spacing: -0.03em; }
+.dv-va.is-sig .dv-va-letter { font-size: 20px; }
+.dv-va.is-sig .dv-va-presence { justify-items: start; }
+.dv-va.is-sig .dv-va-count { align-items: flex-start; }
+.dv-va.is-sig .dv-va-count b { font-size: 132px; }
+/* Daylight — glowing card */
+.dv-va.is-day { position: relative; padding: 84px 40px 54px; }
+.dv-va.is-day::before { content: ""; position: absolute; z-index: 0; left: 14px; right: 14px; top: 66px; bottom: 150px; border-radius: 40px;
+  background: radial-gradient(90% 60% at 50% 100%, rgba(226,102,140,0.32), rgba(255,255,255,0) 70%), radial-gradient(80% 60% at 50% 0%, rgba(63,151,214,0.22), rgba(255,255,255,0) 70%), rgba(255,255,255,0.7);
+  box-shadow: 0 20px 50px rgba(20,22,27,0.08); }
+.dv-va.is-day > * { position: relative; z-index: 1; }
+.dv-va.is-day .dv-va-presence { margin-top: auto; margin-bottom: 40px; }
+/* Ember — lyric style */
+.dv-va.is-emb { padding: 120px 30px 54px; }
+.dv-screen .dv-va.is-emb .dv-va-say, .dv-screen .dv-va.is-emb .dv-va-heard { font-size: 40px !important; line-height: 1.12; font-weight: 500; }
+.dv-va.is-emb .dv-va-letter { color: rgba(247,238,230,0.38) !important; font-size: 22px; }
+.dv-va.is-emb .dv-va-meta { display: none; }
+.dv-va.is-emb .dv-va-presence svg { width: 150px; height: 150px; }
+
+/* Watch, very simplified */
+.dv-wbar.is-min > b { display: none; }
+.dv-wbar.is-min { justify-content: flex-end; }
+.dv-wv { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.dv-wv h3 { margin: 4px 0 0 !important; font-size: 24px !important; line-height: 1.1; }
+.dv-wv-sub { margin: 6px 0 0 !important; font-size: 15px !important; color: rgba(235,235,245,0.6) !important; }
+.dv-wv-presence { margin-top: auto; height: 56px; display: grid; place-items: center; color: var(--signal); }
+.dv-wv-presence .dv-signmark.is-watch { width: 130px; height: 38px; }
+.dv-wv-presence svg.vf-tide { width: 160px !important; height: 70px !important; }
+.dv-wv-presence svg.vf-tide path[stroke] { display: none; }
+.dv-wv-say { margin: 4px 0 0 !important; text-align: center; font-size: 18px !important; color: #fff !important; }
+.dv-wv-say b { color: var(--signal); }
+.dv-wv.is-sig { text-align: left; }
+.dv-wv.is-sig .dv-wv-presence, .dv-wv.is-sig .dv-wv-say { justify-items: start; text-align: left; }
+.dv-wv.is-day, .dv-wv.is-emb { text-align: center; }
+.vcr-acc-day .dv-wv { --signal: #ff5c9a; }
+.vcr-acc-day .dv-wscreen.is-approve, .vcr-acc-day .dv-wscreen.is-wasThatYou { background: radial-gradient(120% 55% at 50% 118%, rgba(240,162,74,0.32), rgba(226,102,140,0.24) 35%, #000 70%); }
+.vcr-acc-emb .dv-wscreen.is-approve, .vcr-acc-emb .dv-wscreen.is-wasThatYou { background: radial-gradient(70% 45% at 50% 80%, rgba(255,140,60,0.28), #000 70%); box-shadow: none; }
+.dv-va.is-emb .dv-va-presence { height: 160px; margin-bottom: 12px; } .dv-va.is-emb .dv-va-presence svg { width: 130px; height: 130px; }

@@ -572,7 +572,7 @@ function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "a
           </figcaption>
         </figure>
         <figure>
-          <R5Watch screen="wasThatYou" scale={1.0} look="ios" />
+          <R5Watch screen="wasThatYou" scale={1.0} look="ios" voice={voice} />
           <figcaption className="vcr-cap">
             <b>Watch · was that you?</b>
             <span>Watch proves it’s him, then “pay it”.</span>
