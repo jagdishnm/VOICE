@@ -589,15 +589,15 @@ function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "a
         </div>
         <div>
           <b>Same rules</b>
-          <span>Standard iOS and watchOS. Same version rule and honest outcome as the ceiling.</span>
+          <span>iOS and watchOS system; VOICE’s own controls in this direction’s colour. Same version rule.</span>
         </div>
       </div>
     </Board>
   );
 }
-export function A6Devices(p: P) { return <DeviceBoard {...p} look="signature" n="03 — Signature · 6 · iPhone and Apple Watch" />; }
-export function B6Devices(p: P) { return <DeviceBoard {...p} look="auto" finish="vcr-fin-day" n="04 — Daylight · 6 · iPhone and Apple Watch" />; }
-export function F6Devices(p: P) { return <DeviceBoard {...p} look="auto" finish="vcr-fin-emb" n="05 — Ember · 6 · iPhone and Apple Watch" />; }
+export function A6Devices(p: P) { return <DeviceBoard {...p} look="ios" finish="vcr-acc-sig" n="03 — Signature · 6 · iPhone and Apple Watch" />; }
+export function B6Devices(p: P) { return <DeviceBoard {...p} look="ios" finish="vcr-acc-day" n="04 — Daylight · 6 · iPhone and Apple Watch" />; }
+export function F6Devices(p: P) { return <DeviceBoard {...p} look="ios" finish="vcr-acc-emb" n="05 — Ember · 6 · iPhone and Apple Watch" />; }
 
 /* ---------- 06 Essential states, as a compact flow ---------- */
 const FLOWS: { t: string; d: string; steps: [R4Screen, string][]; alt?: boolean }[] = [

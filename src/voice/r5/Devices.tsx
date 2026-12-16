@@ -43,7 +43,7 @@ function StatusBar() {
 function AppIcon({ look }: { look: Look }) {
   return (
     <span className="dv-appicon" aria-hidden="true">
-      <VoiceMark size={22} tick={look === "console" ? "#5b9bff" : look === "ios" ? "#0a84ff" : look === "auto" ? "var(--signal)" : "#ff5c39"} />
+      <VoiceMark size={22} tick={look === "console" ? "#5b9bff" : look === "ios" ? "var(--signal)" : look === "auto" ? "var(--signal)" : "#ff5c39"} />
     </span>
   );
 }

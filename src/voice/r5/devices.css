@@ -189,3 +189,15 @@
 .dv-phone.is-ios .dv-ios-kicker i { background: #007aff; }
 .dv-phone.is-ios .dv-ios-listen i { background: #007aff; }
 .dv-watch.is-ios { --case: #1d1d1f; --case-hi: #48484a; --band: #1c1c1e; --band-hi: #2c2c2e; --text: #ffffff; --muted: rgba(235, 235, 245, 0.6); --signal: #0a84ff; --on-signal: #ffffff; }
+
+/* iOS system, product themed: only VOICE's own components take the direction's accent */
+.dv-phone.is-ios { --signal-text: var(--signal); }
+.dv-phone.is-ios .dv-ios-kicker { color: var(--signal-text); }
+.dv-phone.is-ios .dv-ios-kicker i, .dv-phone.is-ios .dv-ios-listen i { background: var(--signal); }
+.dv-phone.is-ios .dv-ios-plain button { color: var(--signal-text); }
+.vcr-acc-sig .dv-phone.is-ios { --signal: #ff5c39; --on-signal: #1a0a04; --signal-text: #d23f17; }
+.vcr-acc-day .dv-phone.is-ios { --signal: #c0266d; --on-signal: #ffffff; --signal-text: #c0266d; }
+.vcr-acc-emb .dv-phone.is-ios { --signal: #ff9f45; --on-signal: #1b0d04; --signal-text: #a8570a; }
+.vcr-acc-sig .dv-watch.is-ios { --signal: #ff5c39; --on-signal: #1a0a04; }
+.vcr-acc-day .dv-watch.is-ios { --signal: #ff5c9a; --on-signal: #ffffff; }
+.vcr-acc-emb .dv-watch.is-ios { --signal: #ff9f45; --on-signal: #1b0d04; }
