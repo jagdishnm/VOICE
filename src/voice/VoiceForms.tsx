@@ -103,6 +103,16 @@ function tidePetal(t: number, i: number) {
   return v;
 }
 
+/** Daylight listening light, after the reference: red, green, blue and cyan lobes of different
+    widths and rhythms, centred like a voice, overlapping into new colours. */
+type Wave = { c: string; f: number; p: number; a: number; c0: number; wd: number };
+const WAVES: Wave[] = [
+  { c: "#ff3b4e", f: 3.2, p: 0.4, a: 0.7, c0: 0.34, wd: 0.34 },
+  { c: "#2fd47a", f: 3.6, p: 2.2, a: 0.64, c0: 0.64, wd: 0.32 },
+  { c: "#2a5cff", f: 2.6, p: 1.1, a: 1, c0: 0.5, wd: 0.26 },
+  { c: "#55c8ff", f: 4.2, p: 3.4, a: 0.72, c0: 0.46, wd: 0.36 },
+  { c: "#b84dff", f: 3.3, p: 4.6, a: 0.52, c0: 0.56, wd: 0.24 },
+];
 /** Daylight · Tide, an aurora ribbon. Four translucent strands of Daylight's tints swell into lenses
     as Brent speaks, overlap into new colours and taper to a point at each end, over a soft halo.
     listen: strands swell. think: they braid low and close. done: they join into one calm band. */
@@ -135,6 +145,20 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
     return top + bot + "Z";
   };
   const strands = TIDE_STRANDS.map((_, i) => i);
+  /** One coloured lobe train: mirrored lenses under a centred envelope. */
+  const wave = (w: Wave, k: number) => {
+    let top = "";
+    let bot = "";
+    for (let x = 0; x <= width; x += step) {
+      const t = x / width;
+      const env = Math.exp(-Math.pow((t - w.c0) / w.wd, 2)) * Math.pow(Math.sin(Math.PI * t), 0.6);
+      const lobe = Math.abs(Math.sin(2 * Math.PI * w.f * t + w.p));
+      const a = lobe * env * height * (ph === "think" ? 0.16 : 0.48) * w.a * k;
+      top += `${x ? "L" : "M"}${x} ${(mid - a).toFixed(1)}`;
+      bot = `L${x} ${(mid + a).toFixed(1)}` + bot;
+    }
+    return top + bot + "Z";
+  };
   return (
     <svg className={`vf vf-tide is-${ph}`} viewBox={`0 0 ${width} ${height}`} width={width} height={height} aria-hidden="true" style={{ overflow: "visible" }}>
       <defs>
@@ -177,6 +201,19 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
           <stop offset="0.45" stopColor="#ffffff" stopOpacity={0.45} />
           <stop offset="1" stopColor="#ffffff" stopOpacity={0} />
         </radialGradient>
+        <filter id={`${uid}wglow`} x="-10%" y="-80%" width="120%" height="260%">
+          <feGaussianBlur stdDeviation={height * 0.05} />
+        </filter>
+        <filter id={`${uid}wsoft`} x="-10%" y="-80%" width="120%" height="260%">
+          <feGaussianBlur stdDeviation={height * 0.014} />
+        </filter>
+        <linearGradient id={`${uid}line`} x1="0" y1="0" x2={width} y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#ffffff" stopOpacity={0} />
+          <stop offset="0.12" stopColor="#ffffff" stopOpacity={0.9} />
+          <stop offset="0.5" stopColor="#ffffff" stopOpacity={1} />
+          <stop offset="0.88" stopColor="#ffffff" stopOpacity={0.9} />
+          <stop offset="1" stopColor="#ffffff" stopOpacity={0} />
+        </linearGradient>
         <filter id={`${uid}soft`} x="-10%" y="-40%" width="120%" height="180%">
           <feGaussianBlur stdDeviation={height * 0.01} />
         </filter>
@@ -192,27 +229,18 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
         </g>
       ) : (
         <>
-          {small ? null : (
-            <g filter={`url(#${uid}blur)`} opacity={0.45}>
-              {strands.map((i) => (
-                <path key={i} d={lens(i)} fill={`url(#${uid}c${i % colors.length})`} />
-              ))}
-            </g>
-          )}
-          <g className="f-tints" mask={small ? undefined : `url(#${uid}soften)`}>
-            {strands.map((i) => (
-              <path key={i} d={lens(i)} fill={`url(#${uid}c${i % colors.length})`} opacity={0.68} />
-            ))}
+          {/* Siri-style light: saturated lobes overlap, a glow behind, luminous cores, one bright line */}
+          <g filter={small ? undefined : `url(#${uid}wglow)`} opacity={small ? 0 : 0.75}>
+            {WAVES.map((w, i) => <path key={i} d={wave(w, 1)} fill={w.c} />)}
           </g>
-          {small ? null : (
-            <g className="f-glass" opacity={0.4} mask={`url(#${uid}soften)`}>
-              {strands.map((i) => (
-                <path key={i} d={lens(i)} fill={`url(#${uid}sheen)`} />
-              ))}
-            </g>
-          )}
-          {small ? null : <ellipse cx={width / 2} cy={mid} rx={width * 0.42} ry={height * 0.16} fill={`url(#${uid}core)`} />}
-          <path d={`M${width * 0.04} ${mid} H${width * 0.96}`} stroke="#ffffff" strokeOpacity={0.35} strokeWidth={small ? 0.8 : 1.5} strokeLinecap="round" />
+          <g>
+            {WAVES.map((w, i) => <path key={i} d={wave(w, 1)} fill={w.c} opacity={0.62} />)}
+          </g>
+          <g filter={small ? undefined : `url(#${uid}wsoft)`}>
+            {WAVES.map((w, i) => <path key={i} d={wave(w, 0.42)} fill="#ffffff" opacity={0.42} />)}
+          </g>
+          <path d={`M0 ${mid} H${width}`} stroke={`url(#${uid}line)`} strokeWidth={small ? 1.4 : Math.max(2, height * 0.018)} strokeLinecap="round" filter={small ? undefined : `url(#${uid}wsoft)`} />
+          <path d={`M0 ${mid} H${width}`} stroke={`url(#${uid}line)`} strokeWidth={small ? 0.8 : Math.max(1.2, height * 0.009)} strokeLinecap="round" />
         </>
       )}
     </svg>
