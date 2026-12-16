@@ -826,3 +826,10 @@
 /* Signature · cross-check, decluttered: a shorter lede set smaller, so the evidence leads */
 .r5.r5s.is-crossCheck .r5-split > section:first-child .r5-say, .r5:not(.r5c).is-crossCheck .r5-split > section:first-child .r5-say { font-size: 54px; line-height: 1.06; }
 .r5:not(.r5c).is-crossCheck .r5-split > section:first-child .r5-more { font-size: 22px; line-height: 1.5; max-width: 380px; }
+
+/* Approval folio, decluttered: more air, quieter metadata */
+.r5-folio { gap: 18px; padding: 36px 44px 34px; }
+.r5-folio .r5-folio-to { margin-top: -10px; color: #6b665d; }
+.r5-folio-body { padding-top: 6px; }
+.r5-folio-exec { padding-top: 22px; }
+.r5-folio-exec dt { font-size: 13px; letter-spacing: 0.08em; color: #9a958b; }

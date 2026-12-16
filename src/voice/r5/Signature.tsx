@@ -435,9 +435,9 @@ export function R5Access() {
 /* ---------- Approval Folio: approving feels like signing correspondence ---------- */
 type FolioMode = "plain" | "reading" | "changed" | "draft" | "paused";
 const FOLIO: Record<FolioMode, { k: string; v: string; end: string }> = {
-  plain: { k: "Ready for your yes", v: "Version 1 · your yes covers this version only", end: "Say “read the attachment” to hear it first." },
+  plain: { k: "Ready for your yes", v: "Version 1", end: "" },
   reading: { k: "Being read to you", v: "Version 1", end: "Say “stop” to change anything." },
-  changed: { k: "Ready for your yes", v: "Version 2 · replaces version 1", end: "Say “read the attachment” to hear it first." },
+  changed: { k: "Ready for your yes", v: "Version 2 · replaces version 1", end: "" },
   draft: { k: "Kept as a draft · not sent", v: "Version 2", end: "Nothing was sent. Say “Send it” when you’re ready." },
   paused: { k: "Paused · waiting for Brent", v: "Version 2", end: "Only Brent can resume. Say “Send it”, “Change” or “Cancel”." },
 };
@@ -456,10 +456,8 @@ export function Folio({ mode }: { mode: FolioMode }) {
           <span className="r5-folio-k">{f.k}</span>
           <span className="r5-folio-v">{f.v}</span>
         </header>
-        <h2>Reply to Sam</h2>
-        <p className="r5-folio-to">
-          To <b>{SAM.name}</b> · by email
-        </p>
+        <h2>To {SAM.name}</h2>
+        <p className="r5-folio-to">Email reply</p>
         <div className="r5-folio-body">
           <p>{SAM.greeting}</p>
           {v2 ? (
@@ -482,7 +480,7 @@ export function Folio({ mode }: { mode: FolioMode }) {
               <b>
                 <i className="r5-pdf" aria-hidden="true">PDF</i>Signed letter to the board.pdf
               </b>
-              <small>2 pages · 1.8 MB · the copy you signed Dec 14</small>
+              <small>2 pages · signed Dec 14</small>
             </dd>
           </div>
           <div>
@@ -493,7 +491,7 @@ export function Folio({ mode }: { mode: FolioMode }) {
             </dd>
           </div>
         </dl>
-        <footer>{f.end}</footer>
+        {f.end ? <footer>{f.end}</footer> : null}
       </article>
     </div>
   );
