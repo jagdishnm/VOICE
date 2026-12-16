@@ -432,7 +432,7 @@ const BORROW = [
 ];
 export function Recommendation(p: P) {
   return (
-    <Board {...p} n="09 — Recommendation" title="Build Signature. Borrow Console’s order, not its dashboard." lede="Signature is the more distinctive, calmer and more readable foundation for an overhead screen. The differentiator isn’t the line itself; it’s that VOICE never acts on an assumption and always proves what happened.">
+    <Board {...p} n="12 — Recommendation" title="Build Signature. Borrow Console’s order, not its dashboard." lede="Signature is the more distinctive, calmer and more readable foundation for an overhead screen. The differentiator isn’t the line itself; it’s that VOICE never acts on an assumption and always proves what happened.">
       <div className="vcr-pr vcr-rec">
         {BORROW.map(([t, d]) => (
           <div key={t}>
@@ -611,7 +611,7 @@ const PRESENCE: [ThreadState, string, string][] = [
 ];
 export function Presence(p: P) {
   return (
-    <Board {...p} wide="is-xwide" n="10 — States of presence" title="Brent always knows whether VOICE is listening." lede="Six presence states, each with the exact words on screen. The thread shows the state from across the room; the words say precisely what the microphone is doing, so privacy is never implied.">
+    <Board {...p} wide="is-xwide" n="09 — States of presence" title="Brent always knows whether VOICE is listening." lede="Six presence states, each with the exact words on screen. The thread shows the state from across the room; the words say precisely what the microphone is doing, so privacy is never implied.">
       <div className="vcr-threads">
         {PRESENCE.map(([st, t, d]) => (
           <div key={t} className={`vcr-thread-cell is-${st}`}>
@@ -638,7 +638,7 @@ const RECOVER: [string, string, string, string][] = [
 ];
 export function Recovery(p: P) {
   return (
-    <Board {...p} wide="is-xwide" n="11 — When things go wrong" title="Never a completed state for a job that’s only partly done." lede="Each failure says what happened, what didn’t, and one spoken way forward. The outcome stations only show a tick where a service confirmed it. Every one is a full ceiling screen in both directions (rows 13 and 14).">
+    <Board {...p} wide="is-xwide" n="10 — When things go wrong" title="Never a completed state for a job that’s only partly done." lede="Each failure says what happened, what didn’t, and one spoken way forward. The outcome stations only show a tick where a service confirmed it. Every one is a full ceiling screen in both directions, shown below.">
       <div className="vcr-rec5">
         {RECOVER.map(([t, , st, next], i) => (
           <section key={t}>
@@ -680,7 +680,7 @@ const A11Y: [string, string, string][] = [
 ];
 export function VoiceTests(p: P) {
   return (
-    <Board {...p} wide="is-xwide" n="12 — Voice-only test script" title="Six spoken scenarios, and the sheet we’ll test them against." lede="The clickable journey is a simulation: clicks stand in for Brent’s voice and it does not test speech recognition. This script is what a recorded walkthrough and the first test with Brent will run. Anything marked ‘needs a test’ has not yet been validated.">
+    <Board {...p} wide="is-xwide" n="11 — Voice-only test script" title="Six spoken scenarios, and the sheet we’ll test them against." lede="The clickable journey is a simulation: clicks stand in for Brent’s voice and it does not test speech recognition. This script is what a recorded walkthrough and the first test with Brent will run. Anything marked ‘needs a test’ has not yet been validated.">
       <div className="vcr-script">
         {SCRIPT.map(([t, a, b]) => (
           <section key={t}>
