@@ -37,12 +37,12 @@ function Thumb({ scale, children }: { scale: number; children: ReactNode }) {
 
 /* ---------- 01 Product principles ---------- */
 const PRINCIPLES = [
-  { t: "A yes belongs to one version", d: "If VOICE changes the time, the recipient, an attachment or a word, the old yes no longer counts. Version 2 needs a new yes.", s: "Essential states · change" },
-  { t: "Only a clear yes counts", d: "“Maybe later”, silence, or a voice VOICE can’t confirm is never consent. The draft is kept exactly as it was, and VOICE says so.", s: "Essential states · not a yes" },
-  { t: "Say only what is true", d: "Sent, delivered, opened and filed are separate facts, each with its evidence. When a service can’t report one, VOICE says it doesn’t know.", s: "Deliverable 4 · partial failure" },
-  { t: "Models believe, sources verify", d: "Two AIs agreeing is not proof. Only a named source, a clause or a public register, counts as verified. Unknowns are named, not hidden.", s: "Deliverable 5 · document check" },
-  { t: "Brent approves. Anyone can pause.", d: "Everything works by voice alone. Anyone nearby can pause; a pause keeps the draft and its state. Only Brent can resume, send or cancel.", s: "Essential states · pause" },
-  { t: "Recognising isn’t proving", d: "A familiar voice can be replayed or overheard. For payments and signatures, Brent confirms with Face ID or his unlocked Watch. Doubt pauses; it never guesses.", s: "Trust · identity check" },
+  { t: "A yes belongs to one version", d: "If VOICE changes the time, the recipient, an attachment or a word, the old yes no longer counts. Version 2 needs a new yes.", s: "Moment 1 · Approval" },
+  { t: "Only a clear yes counts", d: "“Maybe later”, silence, or a voice VOICE can’t confirm is never consent. The draft is kept exactly as it was, and VOICE says so.", s: "Moment 1 · Approval" },
+  { t: "Say only what is true", d: "Sent, delivered, opened and filed are separate facts, each with its evidence. When a service can’t report one, VOICE says it doesn’t know.", s: "Moment 4 · Progress" },
+  { t: "Models believe, sources verify", d: "Two AIs agreeing is not proof. Only a named source, a clause or a public register, counts as verified. Unknowns are named, not hidden.", s: "Moment 5 · Cross-check" },
+  { t: "Brent approves. Anyone can pause.", d: "Everything works by voice alone. Anyone nearby can pause; a pause keeps the draft and its state. Only Brent can resume, send or cancel.", s: "Moment 2 · Listening" },
+  { t: "Recognising isn’t proving", d: "A familiar voice can be replayed or overheard. For payments and signatures, Brent confirms with Face ID or his unlocked Watch. Doubt pauses; it never guesses.", s: "Moment 6 · iPhone and Watch" },
 ];
 
 export function Principles(p: P) {
@@ -518,7 +518,7 @@ const BORROW = [
 ];
 export function Recommendation(p: P) {
   return (
-    <Board {...p} n="07 — Recommendation" title="Build Signature. Borrow Daylight’s day mode and Ember’s stop window." lede="Signature is the more distinctive, calmer and more readable foundation for an overhead screen. The differentiator isn’t the line itself; it’s that VOICE never acts on an assumption and always proves what happened.">
+    <Board {...p} n="06 — Recommendation" title="Build Signature. Borrow Daylight’s day mode and Ember’s stop window." lede="Signature is the more distinctive, calmer and more readable foundation for an overhead screen. The differentiator isn’t the line itself; it’s that VOICE never acts on an assumption and always proves what happened.">
       <div className="vcr-pr vcr-rec">
         {BORROW.map(([t, d]) => (
           <div key={t}>
@@ -767,7 +767,7 @@ const A11Y: [string, string, string][] = [
 ];
 export function VoiceTests(p: P) {
   return (
-    <Board {...p} wide="is-xwide" n="07 — Voice-only test script" title="Six spoken scenarios, and the sheet we’ll test them against." lede="The clickable journey is a simulation: clicks stand in for Brent’s voice and it does not test speech recognition. This script is what a recorded walkthrough and the first test with Brent will run. Anything marked ‘needs a test’ has not yet been validated.">
+    <Board {...p} wide="is-xwide" n="06 — Voice-only test script" title="Six spoken scenarios, and the sheet we’ll test them against." lede="The clickable journey is a simulation: clicks stand in for Brent’s voice and it does not test speech recognition. This script is what a recorded walkthrough and the first test with Brent will run. Anything marked ‘needs a test’ has not yet been validated.">
       <div className="vcr-script">
         {SCRIPT.map(([t, a, b]) => (
           <section key={t}>
