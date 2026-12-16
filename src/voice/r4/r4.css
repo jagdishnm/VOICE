@@ -478,3 +478,13 @@
 .r4-letter footer.r4-chips { gap: 32px; padding-top: 22px; }
 .r4-letter footer.r4-chips > span.r4-chip { height: auto; padding: 0; background: none; border-radius: 0; font-size: 18px; color: var(--muted); gap: 10px; }
 .r4-letter footer.r4-chips .r4-chip-ico { width: 16px; height: 18px; margin: 0; flex: none; color: var(--faint, var(--muted)); }
+/* Cross-check balance: two equal halves on one centre line */
+.r4c.is-crossCheck .r4c-split, .r4a.is-crossCheck .r4a-split { grid-template-columns: 1fr 1fr; gap: 96px; align-items: center; }
+.r4c.is-crossCheck .r4c-card, .r4a.is-crossCheck .r4a-card { padding: 26px 36px 14px; }
+.r4-compare.is-compact { font-size: 19px; }
+.r4-compare.is-compact th:first-child, .r4-compare.is-compact td:first-child { width: 27%; }
+.r4-compare.is-compact td:last-child { width: 36%; }
+.r4c.is-crossCheck .r4-compare tbody tr > *, .r4a.is-crossCheck .r4-compare tbody tr > * { padding-top: 17px; padding-bottom: 17px; }
+.r4c.is-crossCheck .r4c-split, .r4a.is-crossCheck .r4a-split { grid-template-columns: 480px 1fr; gap: 88px; }
+.r4c.is-crossCheck .r4c-split .r4-more, .r4a.is-crossCheck .r4a-split .r4-more { max-width: 460px; }
+.r4-compare.is-compact td { white-space: nowrap; }
