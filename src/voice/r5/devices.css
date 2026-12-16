@@ -971,3 +971,61 @@
 .dv-vr.is-emb .dv-vr-sub, .dv-vr.is-emb .dv-vr-kick { color: rgba(247,238,230,0.6); opacity: 1; }
 .dv-vr.is-emb .dv-vr-foot { margin-top: auto; }
 .vcr-acc-emb .dv-phone.is-ios .dv-screen:is(.is-approve, .is-vListen, .is-vSend, .is-vDone) { background: #000 !important; }
+
+/* =====================================================================================
+   Round 2: Ember back to the card; Signature = bone sheet; Daylight = sky + frosted pill
+   ===================================================================================== */
+
+/* ---------- Ember: the gradient card again ---------- */
+.dv-vr.is-emb { padding: 62px 10px 40px; background: #070504; }
+.dv-vr.is-emb .dv-vr-card { border-radius: 46px; padding: 56px 30px 0; text-align: center;
+  background: radial-gradient(80% 55% at 50% 78%, rgba(255,140,60,0.5) 0%, rgba(255,140,60,0) 70%), linear-gradient(180deg, #141010 0%, #1c120c 60%, #2a170b 100%) !important; }
+.dv-vr.is-emb .dv-vr-orb { order: 0; position: static; width: auto; height: 220px; margin: auto 0 0; border-radius: 0; background: none; }
+.dv-vr.is-emb .dv-vr-orb svg { width: 150px; height: 150px; }
+.dv-vr.is-emb.is-vSend .dv-vr-orb svg { opacity: 1; }
+.dv-vr.is-emb .dv-vr-count { order: 0; position: static; height: auto; display: block; margin: 26px 0 0; font-size: 96px; color: #ffb066; text-shadow: none; }
+.dv-vr.is-emb .dv-vr-count span { display: block; }
+.dv-vr.is-emb .dv-vr-foot { margin-top: 0; }
+.vcr-acc-emb .dv-phone.is-ios .dv-screen:is(.is-approve, .is-vListen, .is-vSend, .is-vDone) { background: #070504 !important; }
+
+/* ---------- Signature: night above, bone paper sheet below ---------- */
+.dv-vr.is-sig { padding: 0; background: #0b0b0c; }
+.dv-vr.is-sig::before { content: ""; position: absolute; z-index: 0; left: 0; right: 0; bottom: 0; height: 430px; border-radius: 44px 44px 58px 58px; background: #f2eee6; }
+.dv-vr.is-sig > * { position: relative; z-index: 1; }
+.dv-vr.is-sig .dv-vr-card { background: none !important; border-radius: 0; color: #161512; justify-content: flex-end; padding: 0 32px; overflow: visible; }
+.dv-vr.is-sig .dv-vr-orb { position: absolute; top: 140px; left: 0; right: 0; height: 160px; margin: 0; }
+.dv-vr.is-sig .dv-vr-orb .r5-thread { width: 300px; height: 90px; color: #f2eee6; }
+.dv-vr.is-sig .dv-vr-orb .r5-thread svg { height: 90px; }
+.dv-vr.is-sig .dv-vr-orb .dv-signmark { width: 280px; height: 90px; }
+.dv-vr.is-sig .dv-vr-orb .dv-signmark .s-ink { stroke: #f2eee6; }
+.dv-vr.is-sig .dv-vr-text { order: 2; }
+.dv-vr.is-sig .dv-vr-count { order: 1; margin: 0 0 6px; color: #d23f17; font-size: 84px; }
+.dv-vr.is-sig .dv-vr-count span { display: none; }
+.dv-vr.is-sig .dv-vr-kick, .dv-vr.is-sig .dv-vr-sub { color: #6b665d; opacity: 1; }
+.dv-vr.is-sig .dv-vr-foot { height: auto; flex-direction: row; justify-content: flex-start; flex-wrap: wrap; gap: 4px 14px; padding: 28px 32px 64px; color: #161512; }
+.dv-vr.is-sig .dv-vr-puck { width: 52px; height: 52px; background: #161512; color: #ff5c39; box-shadow: none; }
+.dv-vr.is-sig .dv-vr-say { margin: 0; color: #161512; }
+.dv-vr.is-sig .dv-vr-say b { color: #d23f17; }
+.dv-vr.is-sig .dv-vr-say.is-quiet { color: #6b665d; opacity: 1; }
+.dv-vr.is-sig .dv-vr-alt { flex-basis: 100%; padding-left: 66px; margin-top: -4px; color: #6b665d; opacity: 1; }
+.vcr-acc-sig .dv-phone.is-ios .dv-screen:is(.is-approve, .is-vListen, .is-vSend, .is-vDone) { background: #0b0b0c !important; }
+
+/* ---------- Daylight: full sky gradient, frosted pill at the foot ---------- */
+.dv-vr.is-day { padding: 0; background:
+  radial-gradient(70% 40% at 20% 20%, rgba(170,205,250,0.9), rgba(170,205,250,0) 70%),
+  radial-gradient(70% 45% at 85% 55%, rgba(244,190,214,0.85), rgba(244,190,214,0) 70%),
+  radial-gradient(80% 45% at 40% 95%, rgba(252,214,178,0.9), rgba(252,214,178,0) 70%), #eef1f8 !important; }
+.dv-vr.is-day .dv-vr-card { padding: 120px 34px 0; }
+.dv-vr.is-day .dv-vr-orb { height: 300px; margin: auto 0 0; }
+.dv-vr.is-day .dv-vr-orb::before { inset: 30px 10px; background: radial-gradient(closest-side, rgba(255,255,255,0.95), rgba(255,255,255,0)); }
+.dv-vr.is-day .dv-vr-orb svg.vf-tide { width: 330px; height: 140px; }
+.dv-vr.is-day .dv-vr-foot { position: relative; height: auto; margin: 0 20px 52px; padding: 12px 22px 12px 12px; border-radius: 999px; flex-direction: row; justify-content: flex-start; gap: 14px;
+  background: rgba(255,255,255,0.62); -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); box-shadow: 0 10px 30px rgba(45,63,158,0.12), inset 0 0 0 1px rgba(255,255,255,0.7); }
+.dv-vr.is-day .dv-vr-puck { width: 52px; height: 52px; background: #1d1d1f; color: #fff; box-shadow: none; }
+.dv-vr.is-day .dv-vr-say { margin: 0; }
+.dv-vr.is-day .dv-vr-say b { color: #c0266d; }
+.dv-vr.is-day .dv-vr-alt { margin: 0 0 0 auto; font-size: 13px; }
+.vcr-acc-day .dv-phone.is-ios .dv-screen:is(.is-approve, .is-vListen, .is-vSend, .is-vDone) { background: #eef1f8 !important; }
+.dv-vr.is-day .dv-vr-say { white-space: nowrap; }
+.dv-vr.is-day .dv-vr-alt { position: absolute; left: 0; right: 0; top: calc(100% + 10px); margin: 0; text-align: center; font-size: 14px; }
+.dv-vr.is-day.is-approve .dv-vr-foot { margin-bottom: 74px; }
