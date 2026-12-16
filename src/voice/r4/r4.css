@@ -440,3 +440,11 @@
 .r4-brief-day b { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .r4-brief-day span { font-size: 17px; color: var(--muted); }
 .r4c.is-morning .r4c-card, .r4a.is-morning .r4a-card { padding: 30px 40px 32px; }
+
+/* Letter footer: two quiet chips on one row */
+.r4-letter footer.r4-chips { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 20px; margin-top: 6px; border-top: 1px solid var(--hair, rgba(127, 127, 127, 0.16)); }
+.r4-chip { display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px 0 8px; border-radius: 12px; background: var(--raised, rgba(127, 127, 127, 0.1)); font-size: 17px; color: var(--muted); white-space: nowrap; }
+.r4-chip-pdf { display: grid; place-items: center; width: 34px; height: 24px; border-radius: 6px; background: #f05a3c; color: #fff; font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
+.r4-chip-ico { width: 20px; height: 16px; margin-left: 6px; color: var(--muted); }
+.r4-letter footer.r4-chips > span.r4-chip { flex-direction: row; gap: 10px; font-weight: 500; }
+.r4-letter footer.r4-chips { padding-left: 0; }

@@ -254,7 +254,7 @@ export function Letter({ mode }: { mode: "plain" | "reading" | "changed" | "draf
         <div>
           <small>To</small>
           <b>{SAM.name}</b>
-          <em className="r4-what">Email reply · then files a copy</em>
+          <em className="r4-what">Email reply</em>
         </div>
         <span className="r4-badge">{BADGE[mode]}</span>
       </header>
@@ -278,17 +278,16 @@ export function Letter({ mode }: { mode: "plain" | "reading" | "changed" | "draf
         <p className={mode === "reading" ? "r4-later" : undefined}>{SAM.attachLine}</p>
         <p className={mode === "reading" ? "r4-later r4-sign" : "r4-sign"}>{SAM.signoff}</p>
       </div>
-      <footer>
-        <span className="r4-doc">
-          <i aria-hidden="true">PDF</i>
-          <span>
-            <small>Attached</small>
-            {SAM.attachment}
-          </span>
+      <footer className="r4-chips">
+        <span className="r4-chip">
+          <i className="r4-chip-pdf" aria-hidden="true">PDF</i>
+          Signed letter to the board · 2 pages
         </span>
-        <span className="r4-file">
-          <small>Then files a copy in</small>
-          {SAM.folder}
+        <span className="r4-chip">
+          <svg className="r4-chip-ico" viewBox="0 0 20 16" aria-hidden="true">
+            <path d="M1.5 3.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" strokeWidth="1.5" />
+          </svg>
+          Files to {SAM.folder}
         </span>
       </footer>
     </article>
