@@ -53,21 +53,21 @@ function VoiceCard({ voice, step }: { voice: Voice; step: VStep }) {
   }[step];
   if (voice === "sig") {
     const say = step === "approve" ? "send it" : step === "vDone" ? "" : "stop";
+    const t = { vListen: "“Reply to Sam. Tuesday works…”", approve: "Send to Sam?", vSend: "Sending to Sam", vDone: "Sent to Sam" }[step];
+    const sub = { vListen: "", approve: "Tuesday at 10, with the signed letter.", vSend: "", vDone: "Delivered and filed. Opened: email can’t tell." }[step];
     return (
-      <div className={`dv-sw is-${step}`}>
-        <div className="dv-sw-top">
-          <p className="dv-sw-kick">{step === "vListen" ? "Listening" : step === "approve" ? "Ready for your yes" : step === "vSend" ? "Sending to Sam" : "Sent to Sam"}</p>
-          {step === "vListen" ? <h2 className="dv-sw-words">Reply to Sam. Tuesday works, <span>with the signed letter…</span></h2> : null}
-          {step === "approve" ? <><h2 className="dv-sw-title">Send to Sam?</h2><p className="dv-sw-sub">Tuesday at 10, with the signed letter.</p></> : null}
-          {step === "vSend" ? <p className="dv-sw-n">4<span className="dv-sw-bar"><i /></span></p> : null}
-          {step === "vDone" ? <><h2 className="dv-sw-title">Delivered and filed.</h2><p className="dv-sw-sub">Opened: email can’t tell.</p></> : null}
+      <div className={`dv-sm is-${step}`}>
+        <div className="dv-sm-top">
+          <h2 className="dv-sm-title">{t}</h2>
+          {sub ? <p className="dv-sm-sub">{sub}</p> : null}
+          {step === "vSend" ? <span className="dv-sm-bar" aria-label="4 seconds to stop"><i /></span> : null}
         </div>
-        <div className="dv-sw-mid" aria-hidden="true">
-          {step === "vListen" ? <Thread state="listen" /> : step === "vSend" ? null : <SignMark />}
+        <div className="dv-sm-mark" aria-hidden="true">
+          {step === "vListen" ? <Thread state="listen" /> : step === "vDone" ? <SignMark /> : null}
         </div>
-        <div className="dv-sw-say">
-          {say ? (<><span className="dv-sw-lab">say</span><b>“{say}”</b>{step === "approve" ? <span className="dv-sw-alt">or “change” · “cancel”</span> : null}</>)
-            : <span className="dv-sw-quiet">I’ll tell you when Sam replies.</span>}
+        <div className="dv-sm-say">
+          {say ? <p>Say <b>“{say}”</b></p> : <p className="is-quiet">I’ll tell you when Sam replies.</p>}
+          {step === "approve" ? <span>or “change” · “cancel”</span> : null}
         </div>
       </div>
     );

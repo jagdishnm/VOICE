@@ -1178,3 +1178,22 @@
 
 /* Daylight: the countdown is a quiet line under the title; the light keeps breathing */
 .dv-vr.is-day .dv-day-in b { font-weight: 600; color: #c0266d; font-variant-numeric: tabular-nums; }
+
+/* =====================================================================================
+   Signature, minimal: one sentence, one spoken word. Nothing else on the screen.
+   The signature appears once, when it is done.
+   ===================================================================================== */
+.dv-sm { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 132px 34px 0; background: #0b0b0c; color: #f2eee6; text-align: left; }
+.dv-sm-top { flex: 0 0 auto; }
+.dv-sm-title { margin: 0; font-size: 34px; line-height: 1.15; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
+.dv-sm-sub { margin: 12px 0 0; font-size: 19px; line-height: 1.4; color: rgba(242,238,230,0.58); max-width: 300px; }
+.dv-sm-bar { display: block; margin-top: 22px; width: 100%; height: 2px; background: rgba(242,238,230,0.14); }
+.dv-sm-bar i { display: block; width: 72%; height: 100%; background: #ff5c39; }
+.dv-sm-mark { flex: 1 1 auto; display: flex; align-items: flex-end; padding-bottom: 40px; color: #f2eee6; }
+.dv-sm-mark .r5-thread, .dv-sm-mark .r5-thread svg { width: 100% !important; height: 56px !important; opacity: 0.85; }
+.dv-sm-mark .dv-signmark { width: 190px !important; height: 60px !important; margin: 0 !important; }
+.dv-sm-say { flex: 0 0 auto; height: 150px; display: flex; flex-direction: column; gap: 8px; }
+.dv-sm-say p { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; color: rgba(242,238,230,0.55); }
+.dv-sm-say b { font-weight: 600; color: #ff5c39; }
+.dv-sm-say p.is-quiet { font-size: 19px; font-weight: 500; }
+.dv-sm-say span { font-size: 17px; color: rgba(242,238,230,0.45); }
