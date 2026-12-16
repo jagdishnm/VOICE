@@ -525,3 +525,9 @@
 .dv-ov-listen .r5-thread { left: 1%; right: auto; width: 130%; top: 34px; height: 42px; }
 .dv-ov-listen .r5-thread svg { height: 42px; }
 .dv-ta.is-sig { padding-bottom: 278px; } .dv-ov-listen { margin-bottom: 10px; }
+/* Watch: listening thread in a small glass pill, matching the iPhone panel */
+.dv-wlisten-thread { position: relative; width: 52px; height: 20px; border-radius: 10px; overflow: hidden; background: rgba(44, 42, 38, 0.8); box-shadow: inset 0 0 0 1px rgba(242, 238, 230, 0.12); }
+.dv-wlisten-thread .r5-thread { position: absolute; left: 0; top: 1px; width: 130%; height: 18px; color: rgba(242, 238, 230, 0.92); }
+.dv-wlisten-thread .r5-thread svg { height: 18px; }
+.dv-wlisten-thread .r5-thread path { stroke-width: 0.8px !important; }
+.dv-wlisten-thread::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(44,42,38,0.9), rgba(44,42,38,0) 25%, rgba(44,42,38,0) 75%, rgba(44,42,38,0.9)); }
