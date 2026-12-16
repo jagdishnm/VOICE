@@ -117,7 +117,7 @@ function Log({ rows }: { rows: LogRow[] }) {
 }
 
 /** B · Runbook. Same states, props and behaviour as A; a different idea of what VOICE is. */
-export function CeilingB({ screen, count = 5, onCommand }: { screen: CeilingScreen; count?: number; onCommand?: (c: Command) => void }) {
+export function CeilingB({ screen, count = 30, onCommand }: { screen: CeilingScreen; count?: number; onCommand?: (c: Command) => void }) {
   return (
     <CommandScope count={count} onCommand={onCommand}>
       <ScreenB screen={screen} />
@@ -178,7 +178,7 @@ function ScreenB({ screen }: { screen: CeilingScreen }) {
           <div className="vb-group">
             <div className="vb-row"><Glyph mark="done" /><span>Found his email <small>“Could we move our call to next week?” yesterday, 4:12 pm</small></span><span /></div>
             <div className="vb-row"><Glyph mark="done" /><span>Found the signed letter <small>Drive, Northwind folder</small></span><span /></div>
-            <div className="vb-row"><Glyph mark="active" /><span>Writing the reply <small>“Tuesday” means Tuesday 22 December</small></span><span /></div>
+            <div className="vb-row"><Glyph mark="active" /><span>Writing the reply <small>“Tuesday” means Tuesday, December 22</small></span><span /></div>
             <div className="vb-row"><Glyph mark="todo" /><span style={{ color: "var(--faint)" }}>Read it to you</span><span /></div>
           </div>
         </>,
@@ -203,7 +203,7 @@ function ScreenB({ screen }: { screen: CeilingScreen }) {
           <ReplyLines marks={["done", "done", "done", "done"]} />
         </>,
         <Panel title="Checked with you" props={[["Lines read", "4 of 4"], ["Approval", "Level 2, check the details"], ["To change", "Say “change two”"]]} />,
-        <Commands items={[{ word: "Send it", primary: true }, { word: "Change" }, { word: "Cancel" }]} hint="Say it to send. Anyone can cancel." />,
+        <Commands items={[{ word: "Send it", primary: true }, { word: "Change" }, { word: "Cancel" }]} hint="Say it to send. Anyone can pause." />,
       );
 
     case "notSure":
@@ -217,8 +217,8 @@ function ScreenB({ screen }: { screen: CeilingScreen }) {
             <div className="vb-row"><Glyph mark="todo" /><span style={{ color: "var(--faint)" }}>Send <small>waiting, nothing has been sent</small></span><span /></div>
           </div>
         </>,
-        <Panel title="Ways to confirm" props={[["Your voice", "Say “send it”"], ["Your Watch", "Tap “It was me”"]]} />,
-        <Commands items={[{ word: "Send it", primary: true }, { word: "Cancel" }]} hint="Only Brent’s voice or Watch can send. Anyone can cancel." />,
+        <Panel title="Ways to confirm" props={[["Your voice", "Say “send it”, once it’s you"], ["Checked by", "Face ID or your unlocked Watch"]]} />,
+        <Commands items={[{ word: "Send it", primary: true }, { word: "Cancel" }]} hint="Only Brent’s voice or Watch can send. Anyone can pause." />,
       );
 
     case "sending":
@@ -330,7 +330,7 @@ function ScreenB({ screen }: { screen: CeilingScreen }) {
 
     case "crossCheck":
       return shell(
-        <Top label="Cross-check done" right="Wed 16 Dec · 7:52" />,
+        <Top label="Cross-check done" right="Wed, Dec 16 · 7:52" />,
         <>
           <h1 className="vb-title">Northwind letter, checked twice</h1>
           <table className="vb-table">
@@ -338,32 +338,32 @@ function ScreenB({ screen }: { screen: CeilingScreen }) {
               <tr><th>Item</th><th>Claude</th><th>Gemini</th><th>Verdict</th></tr>
             </thead>
             <tbody>
-              <tr><td>Fee</td><td>£4,500 a month</td><td>£4,500 a month</td><td><span className="vb-verdict"><Glyph mark="done" size={22} />Agree</span></td></tr>
+              <tr><td>Fee</td><td>$4,500 a month</td><td>$4,500 a month</td><td><span className="vb-verdict"><Glyph mark="done" size={22} />Agree</span></td></tr>
               <tr className="is-now"><td>Notice</td><td>90 days (9.2)</td><td>60 days (9.1)</td><td><span className="vb-verdict"><Glyph mark="active" size={22} />Both right</span></td></tr>
               <tr><td>Company</td><td colSpan={2}>Matches the public register</td><td><span className="vb-verdict"><Glyph mark="done" size={22} />Verified</span></td></tr>
-              <tr><td>VAT</td><td colSpan={2}>Both assume it’s excluded</td><td><span className="vb-verdict"><Glyph mark="unknown" size={22} />Assumed</span></td></tr>
+              <tr><td>Sales tax</td><td colSpan={2}>Both assume it’s excluded</td><td><span className="vb-verdict"><Glyph mark="unknown" size={22} />Assumed</span></td></tr>
               <tr><td>Schedule 2</td><td colSpan={2}>Mentioned, not attached</td><td><span className="vb-verdict"><Glyph mark="unknown" size={22} />Can’t check</span></td></tr>
             </tbody>
           </table>
         </>,
-        <Panel title="Before you sign" props={[["Ask Sam", "VAT and Schedule 2", "accent"]]} />,
+        <Panel title="Before you sign" props={[["Ask Sam", "Sales tax and Schedule 2", "accent"]]} />,
         <Commands items={[{ word: "Ask Sam", primary: true }, { word: "Not now" }]} />,
       );
 
     case "payment":
       return shell(
-        <Top label="Your turn, payment" mark="diamond" right="Wed 16 Dec · 9:52" />,
+        <Top label="Your turn, payment" mark="diamond" right="Wed, Dec 16 · 9:52" />,
         <>
           <h1 className="vb-title">Pay Kestrel</h1>
           <div className="vb-lines">
             <Line n={1} k="Pay" v="Kestrel Building Services" mark="done" />
-            <Line n={2} k="Amount" v="£2,400.00" mark="done" />
-            <Line n={3} k="From" v="Ashgrove business account" mark="done" />
+            <Line n={2} k="Amount" v="$2,400.00" mark="done" />
+            <Line n={3} k="From" v="Business checking ending 4410" mark="done" />
             <Line n={4} k="For" v="Invoice 2291, due Friday" mark="done" />
           </div>
         </>,
-        <Panel title="Two keys" props={[["Your voice", "Matched: “pay two thousand four hundred to Kestrel”"], ["Your Watch", "Double tap within 10 seconds", "accent"]]} />,
-        <Commands items={[{ word: "Stop" }]} hint="Nothing is paid until both are done." />,
+        <Panel title="Recognised, checked, your yes" props={[["Recognised", "Sounded like Brent · not proof"], ["Checked", "Face ID or unlocked Watch, no tapping"], ["Your yes", "Say “pay it” for this exact payment", "accent"]]} />,
+        <Commands items={[{ word: "Stop" }]} hint="Nothing is paid until it’s checked and you say “pay it”." />,
       );
 
     default:

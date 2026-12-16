@@ -13,7 +13,7 @@ export const STOP = "Say “stop” to interrupt";
 const OnCommand = createContext<((c: Command) => void) | undefined>(undefined);
 const Count = createContext(5);
 
-export function CommandScope({ count = 5, onCommand, children }: { count?: number; onCommand?: (c: Command) => void; children: ReactNode }) {
+export function CommandScope({ count = 30, onCommand, children }: { count?: number; onCommand?: (c: Command) => void; children: ReactNode }) {
   return (
     <OnCommand.Provider value={onCommand}>
       <Count.Provider value={count}>{children}</Count.Provider>

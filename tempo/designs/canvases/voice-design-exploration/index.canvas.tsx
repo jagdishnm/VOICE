@@ -61,18 +61,19 @@ import { R4DirA, R4ARest, R4AListening, R4AWorking, R4AReadback, R4AYourTurn, R4
 import { VoiceConcepts } from "./Concepts";
 import { R5Landscape, R5Identity, R5Rest, R5Listening, R5Working, R5Readback, R5YourTurn, R5Changing, R5Changed, R5NotAYes, R5NotSure, R5Sending, R5Delivered, R5Failed, R5Morning, R5CrossCheck, R5Payment, R5Away } from "./Round5";
 
+// VOICE · design exploration ARCHIVE. The current recommendation and client package live in canvases/voice-client-review.
 // VOICE · three directions with one set of rules. Every screen renders real components in src/voice.
 // Each block: direction card, then the same 15 states in the same order, so any screen can be compared across A, B and C.
 export default function VoiceDesignExplorationCanvas() {
   return (
     <Canvas name="VOICE Design Exploration" backgroundColor="#232323">
-      <Storyboard id="Intro" name="Three directions, one set of rules" component={Intro} layout={{ x: 0, y: 0 }} />
-      <Storyboard id="TeamIdeas" name="From the team's explorations" component={TeamIdeas} layout={{ x: 1600, y: 0 }} />
-      <Storyboard id="Research" name="What competitors do" component={Research} layout={{ x: 3200, y: 0 }} />
-      <Storyboard id="System" name="Five states" component={System} layout={{ x: 4800, y: 0 }} />
+      <Storyboard id="Intro" name="Archive · Rounds 1–3 · Three directions, one set of rules" component={Intro} layout={{ x: 0, y: 0 }} />
+      <Storyboard id="TeamIdeas" name="Archive · From the team’s explorations" component={TeamIdeas} layout={{ x: 1600, y: 0 }} />
+      <Storyboard id="Research" name="Archive · What competitors do" component={Research} layout={{ x: 3200, y: 0 }} />
+      <Storyboard id="System" name="Archive · Five states" component={System} layout={{ x: 4800, y: 0 }} />
       <Storyboard id="VoiceConcepts" name="Voice concepts · one per variation" component={VoiceConcepts} layout={{ x: 6400, y: 0 }} />
 
-      <Storyboard id="DirA" name="Direction A" component={DirA} layout={{ x: 0, y: 1100 }} />
+      <Storyboard id="DirA" name="Round 1 · Read-back · direction" component={DirA} layout={{ x: 0, y: 1100 }} />
       <Storyboard id="Rest" name="A · Resting" component={Rest} layout={{ x: 1600, y: 1100 }} />
       <Storyboard id="Listening" name="A · Listening" component={Listening} layout={{ x: 3200, y: 1100 }} />
       <Storyboard id="Working" name="A · Working" component={Working} layout={{ x: 4800, y: 1100 }} />
@@ -87,9 +88,9 @@ export default function VoiceDesignExplorationCanvas() {
       <Storyboard id="Failed" name="A · Didn't reach Sam" component={Failed} layout={{ x: 6400, y: 3300 }} />
       <Storyboard id="MorningBrief" name="A · Morning brief" component={MorningBrief} layout={{ x: 1600, y: 4400 }} />
       <Storyboard id="CrossCheck" name="A · Cross-check" component={CrossCheck} layout={{ x: 3200, y: 4400 }} />
-      <Storyboard id="Payment" name="A · Payment, two keys" component={Payment} layout={{ x: 4800, y: 4400 }} />
+      <Storyboard id="Payment" name="A · Payment, proof it’s you" component={Payment} layout={{ x: 4800, y: 4400 }} />
 
-      <Storyboard id="DirB" name="Direction B" component={DirB} layout={{ x: 0, y: 5700 }} />
+      <Storyboard id="DirB" name="Round 2 · Runbook · direction" component={DirB} layout={{ x: 0, y: 5700 }} />
       <Storyboard id="BRest" name="B · Resting" component={BRest} layout={{ x: 1600, y: 5700 }} />
       <Storyboard id="BListening" name="B · Listening" component={BListening} layout={{ x: 3200, y: 5700 }} />
       <Storyboard id="BWorking" name="B · Working" component={BWorking} layout={{ x: 4800, y: 5700 }} />
@@ -104,9 +105,9 @@ export default function VoiceDesignExplorationCanvas() {
       <Storyboard id="BFailed" name="B · Didn't reach Sam" component={BFailed} layout={{ x: 6400, y: 7900 }} />
       <Storyboard id="BMorningBrief" name="B · Morning brief" component={BMorningBrief} layout={{ x: 1600, y: 9000 }} />
       <Storyboard id="BCrossCheck" name="B · Cross-check" component={BCrossCheck} layout={{ x: 3200, y: 9000 }} />
-      <Storyboard id="BPayment" name="B · Payment, two keys" component={BPayment} layout={{ x: 4800, y: 9000 }} />
+      <Storyboard id="BPayment" name="B · Payment, proof it’s you" component={BPayment} layout={{ x: 4800, y: 9000 }} />
 
-      <Storyboard id="DirC" name="Direction C" component={DirC} layout={{ x: 0, y: 10300 }} />
+      <Storyboard id="DirC" name="Round 3 · Envoy · direction" component={DirC} layout={{ x: 0, y: 10300 }} />
       <Storyboard id="CRest" name="C · Resting" component={CRest} layout={{ x: 1600, y: 10300 }} />
       <Storyboard id="CListening" name="C · Listening" component={CListening} layout={{ x: 3200, y: 10300 }} />
       <Storyboard id="CWorking" name="C · Working" component={CWorking} layout={{ x: 4800, y: 10300 }} />
@@ -121,7 +122,7 @@ export default function VoiceDesignExplorationCanvas() {
       <Storyboard id="CFailed" name="C · Didn't reach Sam" component={CFailed} layout={{ x: 6400, y: 12500 }} />
       <Storyboard id="CMorningBrief" name="C · Morning brief" component={CMorningBrief} layout={{ x: 1600, y: 13600 }} />
       <Storyboard id="CCrossCheck" name="C · Cross-check" component={CCrossCheck} layout={{ x: 3200, y: 13600 }} />
-      <Storyboard id="CPayment" name="C · Payment, two keys" component={CPayment} layout={{ x: 4800, y: 13600 }} />
+      <Storyboard id="CPayment" name="C · Payment, proof it’s you" component={CPayment} layout={{ x: 4800, y: 13600 }} />
 
       <Storyboard id="PhoneLockYourTurn" name="iPhone · waiting for your yes" component={PhoneLockYourTurn} layout={{ x: 0, y: 14900 }} />
       <Storyboard id="PhoneApprove" name="iPhone · read and approve" component={PhoneApprove} layout={{ x: 553, y: 14900 }} />
@@ -131,7 +132,7 @@ export default function VoiceDesignExplorationCanvas() {
       <Storyboard id="WatchDelivered" name="Watch · delivered" component={WatchDelivered} layout={{ x: 2468, y: 14900 }} />
 
       {/* Round 4 · the team's three visual languages pushed further: one scene model (src/voice/r4/scenes.tsx), three looks. */}
-      <Storyboard id="R4DirA" name="A4 · Ember" component={R4DirA} layout={{ x: 0, y: 16300 }} />
+      <Storyboard id="R4DirA" name="Round 4 · Ember · direction" component={R4DirA} layout={{ x: 0, y: 16300 }} />
       <Storyboard id="R4ARest" name="A4 · Resting" component={R4ARest} layout={{ x: 1600, y: 16300 }} />
       <Storyboard id="R4AListening" name="A4 · Listening" component={R4AListening} layout={{ x: 3200, y: 16300 }} />
       <Storyboard id="R4AWorking" name="A4 · Working" component={R4AWorking} layout={{ x: 4800, y: 16300 }} />
@@ -146,9 +147,9 @@ export default function VoiceDesignExplorationCanvas() {
       <Storyboard id="R4AFailed" name="A4 · Didn't reach Sam" component={R4AFailed} layout={{ x: 6400, y: 18500 }} />
       <Storyboard id="R4AMorning" name="A4 · Morning brief" component={R4AMorning} layout={{ x: 1600, y: 19600 }} />
       <Storyboard id="R4ACrossCheck" name="A4 · Cross-check" component={R4ACrossCheck} layout={{ x: 3200, y: 19600 }} />
-      <Storyboard id="R4APayment" name="A4 · Payment, two keys" component={R4APayment} layout={{ x: 4800, y: 19600 }} />
+      <Storyboard id="R4APayment" name="A4 · Payment, proof it’s you" component={R4APayment} layout={{ x: 4800, y: 19600 }} />
       <Storyboard id="R4AAway" name="A4 · Away, ask on phone" component={R4AAway} layout={{ x: 6400, y: 19600 }} />
-      <Storyboard id="R4DirB" name="B4 · Console" component={R4DirB} layout={{ x: 0, y: 20800 }} />
+      <Storyboard id="R4DirB" name="Round 4 · Console · direction" component={R4DirB} layout={{ x: 0, y: 20800 }} />
       <Storyboard id="R4BRest" name="B4 · Resting" component={R4BRest} layout={{ x: 1600, y: 20800 }} />
       <Storyboard id="R4BListening" name="B4 · Listening" component={R4BListening} layout={{ x: 3200, y: 20800 }} />
       <Storyboard id="R4BWorking" name="B4 · Working" component={R4BWorking} layout={{ x: 4800, y: 20800 }} />
@@ -163,9 +164,9 @@ export default function VoiceDesignExplorationCanvas() {
       <Storyboard id="R4BFailed" name="B4 · Didn't reach Sam" component={R4BFailed} layout={{ x: 6400, y: 23000 }} />
       <Storyboard id="R4BMorning" name="B4 · Morning brief" component={R4BMorning} layout={{ x: 1600, y: 24100 }} />
       <Storyboard id="R4BCrossCheck" name="B4 · Cross-check" component={R4BCrossCheck} layout={{ x: 3200, y: 24100 }} />
-      <Storyboard id="R4BPayment" name="B4 · Payment, two keys" component={R4BPayment} layout={{ x: 4800, y: 24100 }} />
+      <Storyboard id="R4BPayment" name="B4 · Payment, proof it’s you" component={R4BPayment} layout={{ x: 4800, y: 24100 }} />
       <Storyboard id="R4BAway" name="B4 · Away, ask on phone" component={R4BAway} layout={{ x: 6400, y: 24100 }} />
-      <Storyboard id="R4DirC" name="C4 · Daylight" component={R4DirC} layout={{ x: 0, y: 25300 }} />
+      <Storyboard id="R4DirC" name="Round 4 · Daylight · direction" component={R4DirC} layout={{ x: 0, y: 25300 }} />
       <Storyboard id="R4CRest" name="C4 · Resting" component={R4CRest} layout={{ x: 1600, y: 25300 }} />
       <Storyboard id="R4CListening" name="C4 · Listening" component={R4CListening} layout={{ x: 3200, y: 25300 }} />
       <Storyboard id="R4CWorking" name="C4 · Working" component={R4CWorking} layout={{ x: 4800, y: 25300 }} />
@@ -180,12 +181,12 @@ export default function VoiceDesignExplorationCanvas() {
       <Storyboard id="R4CFailed" name="C4 · Didn't reach Sam" component={R4CFailed} layout={{ x: 6400, y: 27500 }} />
       <Storyboard id="R4CMorning" name="C4 · Morning brief" component={R4CMorning} layout={{ x: 1600, y: 28600 }} />
       <Storyboard id="R4CCrossCheck" name="C4 · Cross-check" component={R4CCrossCheck} layout={{ x: 3200, y: 28600 }} />
-      <Storyboard id="R4CPayment" name="C4 · Payment, two keys" component={R4CPayment} layout={{ x: 4800, y: 28600 }} />
+      <Storyboard id="R4CPayment" name="C4 · Payment, proof it’s you" component={R4CPayment} layout={{ x: 4800, y: 28600 }} />
       <Storyboard id="R4CAway" name="C4 · Away, ask on phone" component={R4CAway} layout={{ x: 6400, y: 28600 }} />
 
       {/* Round 5 · Signature. Brand pass from a Mobbin study of the category: VOICE is a line, not an orb (src/voice/r5). */}
-      <Storyboard id="R5Landscape" name="5 · What the category does" component={R5Landscape} layout={{ x: 0, y: 30000 }} />
-      <Storyboard id="R5Identity" name="5 · Signature identity" component={R5Identity} layout={{ x: 0, y: 31100 }} />
+      <Storyboard id="R5Landscape" name="Round 5 · Signature · what the category does" component={R5Landscape} layout={{ x: 0, y: 30000 }} />
+      <Storyboard id="R5Identity" name="Round 5 · Signature · identity (current: see client review)" component={R5Identity} layout={{ x: 0, y: 31100 }} />
       <Storyboard id="R5Rest" name="5 · Resting" component={R5Rest} layout={{ x: 1600, y: 30000 }} />
       <Storyboard id="R5Listening" name="5 · Listening" component={R5Listening} layout={{ x: 3200, y: 30000 }} />
       <Storyboard id="R5Working" name="5 · Working" component={R5Working} layout={{ x: 4800, y: 30000 }} />
@@ -200,7 +201,7 @@ export default function VoiceDesignExplorationCanvas() {
       <Storyboard id="R5Failed" name="5 · Didn't reach Sam" component={R5Failed} layout={{ x: 6400, y: 32200 }} />
       <Storyboard id="R5Morning" name="5 · Morning brief" component={R5Morning} layout={{ x: 1600, y: 33300 }} />
       <Storyboard id="R5CrossCheck" name="5 · Cross-check" component={R5CrossCheck} layout={{ x: 3200, y: 33300 }} />
-      <Storyboard id="R5Payment" name="5 · Payment, two keys" component={R5Payment} layout={{ x: 4800, y: 33300 }} />
+      <Storyboard id="R5Payment" name="5 · Payment, proof it’s you" component={R5Payment} layout={{ x: 4800, y: 33300 }} />
       <Storyboard id="R5Away" name="5 · Away, ask on phone" component={R5Away} layout={{ x: 6400, y: 33300 }} />
     </Canvas>
   );

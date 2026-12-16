@@ -159,10 +159,10 @@ export function ThreadCross({ width = 1248 }: { width?: number }) {
   const claude = `M 0 ${mid} L ${cps[0]} ${mid}` + c(cps[0], mid, cps[1], top) + c(cps[1], top, cps[2], mid);
   const gemini = `M 0 ${mid} L ${cps[0]} ${mid}` + c(cps[0], mid, cps[1], bot) + c(cps[1], bot, cps[2], mid);
   const labels = [
-    { x: cps[0], v: "Agree", d: "£4,500 a month, 12 months", cls: "" },
+    { x: cps[0], v: "Agree", d: "$4,500 a month, 12 months", cls: "" },
     { x: cps[1], v: "Differ, both right", d: "60 days’ notice for Northwind, 90 for you", cls: " is-active" },
     { x: cps[2], v: "Verified", d: "Northwind matches the public register", cls: "" },
-    { x: cps[3], v: "Assumed", d: "Both read the fee as excluding VAT", cls: " is-unknown" },
+    { x: cps[3], v: "Assumed", d: "Both read the fee as excluding Sales tax", cls: " is-unknown" },
     { x: cps[4], v: "Couldn’t check", d: "Schedule 2 is mentioned, not attached", cls: " is-unknown" },
   ];
   return (

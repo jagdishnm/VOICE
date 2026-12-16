@@ -27,7 +27,7 @@ export type CeilingScreen =
 
 export type Mark = "dot" | "ring" | "diamond" | "negative" | "ink";
 
-export function Top({ label, mark = "dot", right = "Tue 15 Dec · 9:41" }: { label?: string; mark?: Mark; right?: string }) {
+export function Top({ label, mark = "dot", right = "Tue, Dec 15 · 9:41" }: { label?: string; mark?: Mark; right?: string }) {
   return (
     <header className="vx-top">
       <div className="vx-state" role="status">
@@ -56,7 +56,7 @@ function Facts() {
  * The ceiling screen. `count` drives the live stop window; `onCommand` receives taps
  * (voice arrives through the same path in the real product).
  */
-export function Ceiling({ screen, count = 5, onCommand }: { screen: CeilingScreen; count?: number; onCommand?: (c: Command) => void }) {
+export function Ceiling({ screen, count = 30, onCommand }: { screen: CeilingScreen; count?: number; onCommand?: (c: Command) => void }) {
   return (
     <CommandScope count={count} onCommand={onCommand}>
       <Screen screen={screen} />
@@ -98,7 +98,7 @@ function Screen({ screen }: { screen: CeilingScreen }) {
           <Top label="Working, about 5 seconds" right={STOP} />
           <div className="vx-main">
             <h1 className="vx-hero">Writing to {SAM.name}.</h1>
-            <p className="vx-body">He asked yesterday to move your call to next week. “Tuesday” means Tuesday 22 December.</p>
+            <p className="vx-body">He asked yesterday to move your call to next week. “Tuesday” means Tuesday, December 22.</p>
             <Terrain phase="think" height={120} />
           </div>
           <ThreadJourney
@@ -147,7 +147,7 @@ function Screen({ screen }: { screen: CeilingScreen }) {
             </div>
             <Facts />
           </div>
-          <Commands items={[{ word: "Send it", primary: true }, { word: "Change" }, { word: "Cancel" }]} hint="Say it to send. Anyone can cancel." />
+          <Commands items={[{ word: "Send it", primary: true }, { word: "Change" }, { word: "Cancel" }]} hint="Say it to send. Anyone can pause." />
         </div>
       );
 
@@ -157,9 +157,9 @@ function Screen({ screen }: { screen: CeilingScreen }) {
           <Top label="Not sure it was you" mark="negative" />
           <div className="vx-main">
             <h1 className="vx-hero">I heard “yes”. Was that you, Brent?</h1>
-            <p className="vx-body">Another voice is in the room, so nothing has been sent. You can also tap “It was me” on your Watch.</p>
+            <p className="vx-body">Another voice is in the room, so nothing has been sent. Brent can confirm by looking at his iPhone (Face ID) or with his unlocked Watch.</p>
           </div>
-          <Commands items={[{ word: "Send it", primary: true }, { word: "Cancel" }]} hint="Only Brent’s voice or Watch can send. Anyone can cancel." />
+          <Commands items={[{ word: "Send it", primary: true }, { word: "Cancel" }]} hint="Only Brent’s voice or Watch can send. Anyone can pause." />
         </div>
       );
 
@@ -231,10 +231,10 @@ function Screen({ screen }: { screen: CeilingScreen }) {
     case "crossCheck":
       return (
         <div className="vx vx-ceil">
-          <Top label="Cross-check done" right="Wed 16 Dec · 7:52" />
+          <Top label="Cross-check done" right="Wed, Dec 16 · 7:52" />
           <div className="vx-main">
             <h1 className="vx-hero">Safe to sign, after one question.</h1>
-            <p className="vx-body">Claude and Gemini read the Northwind letter separately. Shall I ask Sam about VAT and Schedule 2 first?</p>
+            <p className="vx-body">Claude and Gemini read the Northwind letter separately. Shall I ask Sam about Sales tax and Schedule 2 first?</p>
           </div>
           <ThreadCross />
           <Commands items={[{ word: "Ask Sam", primary: true }, { word: "Not now" }]} />
@@ -244,10 +244,10 @@ function Screen({ screen }: { screen: CeilingScreen }) {
     case "payment":
       return (
         <div className="vx vx-ceil">
-          <Top label="Your turn, payment" mark="diamond" right="Wed 16 Dec · 9:52" />
+          <Top label="Your turn, payment" mark="diamond" right="Wed, Dec 16 · 9:52" />
           <div className="vx-main">
-            <h1 className="vx-hero">Pay £2,400 to Kestrel?</h1>
-            <p className="vx-body">Invoice 2291, from the Ashgrove business account, to the same bank details as the last three payments.</p>
+            <h1 className="vx-hero">Pay $2,400 to Kestrel?</h1>
+            <p className="vx-body">Invoice 2291, from your business checking account ending 4410, to the same bank details as the last three payments.</p>
           </div>
           <div className="vx-keys">
             <div className="vx-key">
@@ -255,19 +255,19 @@ function Screen({ screen }: { screen: CeilingScreen }) {
                 <Check size={24} />
               </span>
               <div>
-                <p className="vx-key-t">Your voice</p>
-                <p className="vx-key-s">“Pay two thousand four hundred to Kestrel”, matched</p>
+                <p className="vx-key-t">Recognised · not proof</p>
+                <p className="vx-key-s">It sounded like Brent. A voice alone never pays.</p>
               </div>
             </div>
             <div className="vx-key">
               <span className="vx-key-mark is-wait" />
               <div>
-                <p className="vx-key-t">Your Watch</p>
-                <p className="vx-key-s">Double tap within 10 seconds, or nothing is paid</p>
+                <p className="vx-key-t">Checked, then your yes</p>
+                <p className="vx-key-s">Face ID or your unlocked Watch checks it’s you, then say “pay it”. If neither can check, nothing is paid.</p>
               </div>
             </div>
           </div>
-          <Commands items={[{ word: "Stop" }]} hint="Nothing is paid until both are done." />
+          <Commands items={[{ word: "Stop" }]} hint="Nothing is paid until it’s checked and you say “pay it”." />
         </div>
       );
 

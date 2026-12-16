@@ -71,7 +71,7 @@ export function Ember({ screen }: { screen: R4Screen }) {
 const QUEUE = [
   { id: "sam", t: "Reply to Sam", s: "Your reply, signed letter" },
   { id: "nw", t: "Northwind letter", s: "Cross-check with two AIs" },
-  { id: "pay", t: "Pay Kestrel", s: "£2,400, invoice 2291" },
+  { id: "pay", t: "Pay Kestrel", s: "$2,400, invoice 2291" },
   { id: "maria", t: "March budget", s: "Maria needs your approval" },
   { id: "priya", t: "Dinner on Friday", s: "Priya, can wait" },
   { id: "rx", t: "Refill prescription", s: "By Thursday" },

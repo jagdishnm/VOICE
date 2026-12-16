@@ -93,7 +93,7 @@ function ReplySlip({ seal, reading, changed, version, stamp, compact }: { seal?:
 }
 
 /** C · Envoy. Same states, props and behaviour as A and B; VOICE as a presence in the room. */
-export function CeilingC({ screen, count = 5, onCommand }: { screen: CeilingScreen; count?: number; onCommand?: (c: Command) => void }) {
+export function CeilingC({ screen, count = 30, onCommand }: { screen: CeilingScreen; count?: number; onCommand?: (c: Command) => void }) {
   return (
     <CommandScope count={count} onCommand={onCommand}>
       <ScreenC screen={screen} />
@@ -133,7 +133,7 @@ function ScreenC({ screen }: { screen: CeilingScreen }) {
         <Top label="Working, about 5 seconds" right={STOP} />,
         <>
           <div className="vc-lamp vc-horizon "><DotHorizon width={640} height={150} phase="think" /></div>
-          <Caption big line={`Writing to ${SAM.name}.`} sub="I found his email from yesterday and the signed letter. “Tuesday” means Tuesday 22 December." />
+          <Caption big line={`Writing to ${SAM.name}.`} sub="I found his email from yesterday and the signed letter. “Tuesday” means Tuesday, December 22." />
         </>,
       );
     case "readback":
@@ -148,12 +148,12 @@ function ScreenC({ screen }: { screen: CeilingScreen }) {
       return frame(
         <Top label="Your turn" mark="diamond" />,
         <ReplySlip seal="open" />,
-        <Commands align="center" items={[{ word: "Send it", primary: true }, { word: "Change" }, { word: "Cancel" }]} hint="Say it to seal it. Anyone can cancel." />,
+        <Commands align="center" items={[{ word: "Send it", primary: true }, { word: "Change" }, { word: "Cancel" }]} hint="Say it to seal it. Anyone can pause." />,
       );
     case "notSure":
       return frame(
         <Top label="Not sure it was you" mark="negative" />,
-        <Caption big line="I heard “yes”. Was that you, Brent?" sub="Another voice is in the room, so the slip stays unsealed. You can also tap “It was me” on your Watch." />,
+        <Caption big line="I heard “yes”. Was that you, Brent?" sub="Another voice is in the room, so the slip stays unsealed. Brent can confirm by looking at his iPhone (Face ID) or with his unlocked Watch." />,
         <Commands align="center" items={[{ word: "Send it", primary: true }, { word: "Cancel" }]} hint="Only Brent’s voice or Watch can seal it." />,
       );
     case "sending":
@@ -237,32 +237,32 @@ function ScreenC({ screen }: { screen: CeilingScreen }) {
 
     case "crossCheck":
       return frame(
-        <Top label="Cross-check done" right="Wed 16 Dec · 7:52" />,
+        <Top label="Cross-check done" right="Wed, Dec 16 · 7:52" />,
         <>
           <div className="vc-venn">
             <div className="vc-disc is-claude"><b>Claude</b><span>Notice: 90 days for you</span></div>
             <div className="vc-disc is-gemini"><b>Gemini</b><span>Notice: 60 days for Northwind</span></div>
-            <div className="vc-overlap"><b>Both</b><span>£4,500 a month</span><span>Company verified</span></div>
+            <div className="vc-overlap"><b>Both</b><span>$4,500 a month</span><span>Company verified</span></div>
           </div>
-          <Caption line="Safe to sign, after one question." sub="Both assumed VAT is excluded, and Schedule 2 isn’t attached. Shall I ask Sam?" />
+          <Caption line="Safe to sign, after one question." sub="Both assumed Sales tax is excluded, and Schedule 2 isn’t attached. Shall I ask Sam?" />
         </>,
         <Commands align="center" items={[{ word: "Ask Sam", primary: true }, { word: "Not now" }]} />,
       );
     case "payment":
       return frame(
-        <Top label="Your turn, payment" mark="diamond" right="Wed 16 Dec · 9:52" />,
+        <Top label="Your turn, payment" mark="diamond" right="Wed, Dec 16 · 9:52" />,
         <>
           <Slip>
-            <div className="vc-slip-row"><span className="vc-slip-k">Pay</span><div className="vc-slip-q"><p>£2,400 to Kestrel Building Services</p></div></div>
-            <div className="vc-slip-row"><span className="vc-slip-k">From</span><span className="vc-slip-v">Ashgrove business account</span></div>
+            <div className="vc-slip-row"><span className="vc-slip-k">Pay</span><div className="vc-slip-q"><p>$2,400 to Kestrel Building Services</p></div></div>
+            <div className="vc-slip-row"><span className="vc-slip-k">From</span><span className="vc-slip-v">Business checking ending 4410</span></div>
             <div className="vc-slip-row"><span className="vc-slip-k">For</span><span className="vc-slip-v">Invoice 2291, same bank details as the last 3 payments</span></div>
           </Slip>
           <div className="vc-keys">
-            <span className="vc-key"><i><Check size={22} /></i>Your voice matched</span>
-            <span className="vc-key"><i className="is-wait" />Your Watch: double tap within 10 seconds</span>
+            <span className="vc-key"><i><Check size={22} /></i>Recognised · not proof on its own</span>
+            <span className="vc-key"><i className="is-wait" />Checked by Face ID or your unlocked Watch · then say “pay it”</span>
           </div>
         </>,
-        <Commands align="center" items={[{ word: "Stop" }]} hint="Nothing is paid until both are done." />,
+        <Commands align="center" items={[{ word: "Stop" }]} hint="Nothing is paid until it’s checked and you say “pay it”." />,
       );
     default:
       return frame(<Top />, null);

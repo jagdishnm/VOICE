@@ -275,7 +275,7 @@ function Lyrics() {
 }
 
 /* ---------- Review fixes, Signature only ---------- */
-/** Payment: two keys, and the second key never depends on a precise gesture. */
+/** Payment: recognised (not proof), checked by Face ID or an unlocked Watch, then Brent’s spoken yes. */
 function R5Keys() {
   const tick = (
     <svg viewBox="0 0 20 20" width="100%" height="100%">

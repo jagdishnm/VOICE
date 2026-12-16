@@ -349,7 +349,7 @@ const ROWS: { k: string; a: string; b: string; v: string; s: StepState }[] = [
   { k: "Fee", a: "$4,500 a month", b: "$4,500 a month", v: "Agree", s: "done" },
   { k: "Notice", a: "90 days", b: "60 days", v: "Both right", s: "now" },
   { k: "Company", a: "On the register", b: "On the register", v: "Verified", s: "done" },
-  { k: "VAT", a: "Excluded?", b: "Excluded?", v: "Assumed", s: "unknown" },
+  { k: "Sales tax", a: "Excluded?", b: "Excluded?", v: "Assumed", s: "unknown" },
   { k: "Schedule 2", a: "Not attached", b: "Not attached", v: "Can’t check", s: "unknown" },
 ];
 
@@ -387,15 +387,15 @@ export function Keys() {
       <div className="r4-key is-done">
         <Mark state="done" />
         <div>
-          <b>Your voice</b>
+          <b>Recognised · not proof</b>
           <span>“Pay two thousand four hundred to Kestrel”, matched</span>
         </div>
       </div>
       <div className="r4-key is-now">
         <Mark state="now" />
         <div>
-          <b>Your Watch</b>
-          <span>Double tap within 10 seconds, or nothing is paid</span>
+          <b>Checked by Face ID or Watch, then your yes</b>
+          <span>Face ID or your unlocked Watch checks it’s you, then say “pay it”. If neither can check, nothing is paid.</span>
         </div>
       </div>
     </div>

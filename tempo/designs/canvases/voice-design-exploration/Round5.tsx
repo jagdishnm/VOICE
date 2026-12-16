@@ -129,7 +129,7 @@ export function R5Identity({ className, style }: P) {
             </p>
             <p className="is-ui">
               <small>Atkinson Hyperlegible Next · what Brent reads</small>
-              Invoice 2291, £2,400, to the same bank details as the last three payments.
+              Invoice 2291, $2,400, to the same bank details as the last three payments.
             </p>
           </div>
           <div className="r5b-rules">

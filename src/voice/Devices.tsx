@@ -47,7 +47,7 @@ export function Phone({ screen }: { screen: PhoneScreen }) {
           <i style={delivered ? { background: "#f2f1ee" } : undefined} />
           <span style={{ color: delivered ? "#f2f1ee" : "#f2b33d" }}>{delivered ? "Delivered" : "Your turn"}</span>
         </div>
-        <p className="vx-lock-date">Tuesday 15 December</p>
+        <p className="vx-lock-date">Tuesday, December 15</p>
         <p className="vx-lock-time">9:41</p>
         <div className="vx-la">
           <div className="vx-la-h">
@@ -116,8 +116,8 @@ export function Watch({ screen }: { screen: WatchScreen }) {
               Check
             </span>
             <p className="vx-watch-t">Was that you?</p>
-            <p className="vx-watch-s">Someone said “yes” to Sam’s email</p>
-            <button className="vx-watch-btn">It was me</button>
+            <p className="vx-watch-s">Someone said “yes”. Unlocked on your wrist, so this is you</p>
+            <button className="vx-watch-btn">Say “send it”</button>
             <button className="vx-watch-alt">Don’t send</button>
           </>
         ) : null}
