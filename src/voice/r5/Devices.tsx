@@ -47,20 +47,20 @@ function VoiceCard({ voice, step }: { voice: Voice; step: VStep }) {
     : <ContourHalo size={150} rings={11} phase={phase} />;
   const copy = {
     vListen: { t: "“Reply to Sam. Tuesday works…”", s: "Listening", say: "stop", alt: "" },
-    approve: { t: "Send to Sam?", s: "Tuesday at 10, with the signed letter.", say: "send it", alt: "or “change” · “cancel”" },
-    vSend: { t: "Sending to Sam", s: "", say: "stop", alt: "" },
-    vDone: { t: "Sent to Sam", s: "Delivered and filed. Opened: email can’t tell.", say: "", alt: "" },
+    approve: { t: "Send to Sam?", s: "“Tuesday at 10 works.” With Signed letter.pdf. Read to you in full.", say: "send it", alt: "or “change” · “cancel”" },
+    vSend: { t: "Sending to Sam", s: "Not sent yet. Say “stop” to hold it.", say: "stop", alt: "" },
+    vDone: { t: "Sent to Sam", s: "Accepted by Gmail at 9:42. Filed to Sam · Letters. Opened: email can’t tell.", say: "", alt: "" },
   }[step];
   if (voice === "sig") {
     const say = step === "approve" ? "send it" : step === "vDone" ? "" : "stop";
     const t = { vListen: "“Reply to Sam. Tuesday works…”", approve: "Send to Sam?", vSend: "Sending to Sam", vDone: "Sent to Sam" }[step];
-    const sub = { vListen: "", approve: "Tuesday at 10, with the signed letter.", vSend: "", vDone: "Delivered and filed. Opened: email can’t tell." }[step];
+    const sub = { vListen: "", approve: "“Tuesday at 10 works.” With Signed letter.pdf. Read to you in full.", vSend: "Not sent yet. Say “stop” to hold it.", vDone: "Accepted by Gmail at 9:42. Filed to Sam · Letters. Opened: email can’t tell." }[step];
     return (
       <div className={`dv-sm is-${step}`}>
         <div className="dv-sm-top">
           <h2 className="dv-sm-title">{t}</h2>
           {sub ? <p className="dv-sm-sub">{sub}</p> : null}
-          {step === "vSend" ? <span className="dv-sm-bar" aria-label="4 seconds to stop"><i /></span> : null}
+          {step === "vSend" ? <span className="dv-sm-bar" aria-label="Sending, still possible to hold"><i /></span> : null}
         </div>
         <div className="dv-sm-mark" aria-hidden="true">
           {step === "vListen" ? <div className="dv-sm-sign dv-sm-thread"><Thread state="listen" /><span className="dv-sm-base is-hidden" /></div> : <div className="dv-sm-sign"><SignMark /><span className="dv-sm-base" /></div>}
@@ -79,9 +79,7 @@ function VoiceCard({ voice, step }: { voice: Voice; step: VStep }) {
           {copy.s && step === "vListen" ? <p className="dv-vr-kick">{copy.s}</p> : null}
           <h2 className="dv-vr-title">{copy.t}</h2>
           {copy.s && step !== "vListen" ? <p className="dv-vr-sub">{copy.s}</p> : null}
-          {voice === "day" && step === "vSend" ? <p className="dv-vr-sub dv-day-in">in <b>4</b> seconds</p> : null}
         </div>
-        {step === "vSend" ? <p className="dv-vr-count">4<span>seconds to stop</span></p> : null}
         <div className="dv-vr-orb" aria-hidden="true">
           {voice === "sig" ? (
             <div className={`dv-ring is-${step}`}>
@@ -198,8 +196,8 @@ export function R5Phone({ screen, scale = 1, look = "signature", voice }: { scre
                     <b>VOICE</b>
                     <span>now</span>
                   </header>
-                  <p className="dv-notif-title">{screen === "lock" ? "Ready for your yes" : "Delivered and filed"}</p>
-                  <p>{screen === "lock" ? "Look at your iPhone to read it. Nothing is sent without you." : "Your reply arrived. Look at your iPhone for the details."}</p>
+                  <p className="dv-notif-title">{screen === "lock" ? "A reply is ready" : "Delivered and filed"}</p>
+                  <p>{screen === "lock" ? "Nothing is sent. Say “read it” to hear it." : "Your reply arrived. Look at your iPhone for the details."}</p>
                 </div>
               </div>
               <div className="dv-lock-quick" aria-hidden="true">
@@ -312,7 +310,7 @@ export function R5Watch({ screen, scale = 1, look = "signature", voice }: { scre
           {screen === "approve" && voice ? (
             <div className={`dv-wv is-${voice}`}>
               <h3>Send to Sam?</h3>
-              <p className="dv-wv-sub">Tuesday, 10 am</p>
+              <p className="dv-wv-meta">Tuesday 10 · signed letter</p>
               <div className="dv-wv-presence" aria-hidden="true">
                 {voice === "sig" ? <span className="dv-wsig"><SignMark className="is-watch" /><i className="dv-wsig-base" /><i className="dv-wsig-nib" /></span> : voice === "day" ? <Tide width={160} height={70} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={64} rings={9} phase="rest" />}
               </div>
@@ -336,7 +334,7 @@ export function R5Watch({ screen, scale = 1, look = "signature", voice }: { scre
           ) : screen === "wasThatYou" && voice ? (
             <div className={`dv-wv is-${voice}`}>
               <h3>Pay Kestrel $2,400?</h3>
-              <p className="dv-wv-sub">✓ It’s you</p>
+              <p className="dv-wv-meta">Invoice 2291 · from ··4410</p>
               <div className="dv-wv-presence" aria-hidden="true">
                 {voice === "sig" ? <span className="dv-wsig"><SignMark className="is-watch" /><i className="dv-wsig-base" /><i className="dv-wsig-nib" /></span> : voice === "day" ? <Tide width={160} height={70} phase="listen" colors={TURN_TIDE} /> : <ContourHalo size={64} rings={9} phase="listen" />}
               </div>

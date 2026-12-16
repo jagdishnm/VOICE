@@ -1306,3 +1306,7 @@
 .dv-sm-thread { height: 112px; display: flex; flex-direction: column; justify-content: center; }
 .dv-sm-thread .r5-thread, .dv-sm-thread .r5-thread svg { display: block; width: 100% !important; height: 64px !important; opacity: 1; color: #f2eee6; }
 .dv-sm-thread .r5-thread, .dv-sm-thread .r5-thread svg { height: 104px !important; } .dv-sm-thread { height: 112px; }
+
+/* Watch: one quiet line of context under the question, on every direction */
+.dv-wv-meta { margin: 4px 0 0 !important; font-size: 14px !important; line-height: 1.25; color: rgba(235,235,245,0.62) !important; }
+.dv-wv.is-day .dv-wv-meta, .dv-wv.is-emb .dv-wv-meta { text-align: center; }

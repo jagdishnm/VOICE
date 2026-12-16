@@ -376,7 +376,7 @@ export function Differences(p: P) {
         </div>
         <div>
           <b>Always voice-only</b>
-          <span>Every action in every direction can be spoken. Nothing needs a tap, typing or a precise gesture. Anyone can say “stop”.</span>
+          <span>Every action in every direction can be spoken. Nothing needs a tap, typing or a precise gesture. Anyone can say “stop” to hold an action; only Brent can resume or approve.</span>
         </div>
         <div>
           <b>Always honest</b>
@@ -553,7 +553,7 @@ function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "a
       <div className="vcr-dev vcr-dev-row">
         <figure>
           <R5Phone screen="lock" scale={0.6} look="ios" />
-          <figcaption className="vcr-cap"><b>1 · A quiet notice</b><span>No names until Face ID.</span></figcaption>
+          <figcaption className="vcr-cap"><b>1 · A quiet notice</b><span>He says “read it” to hear it. No names on the lock screen.</span></figcaption>
         </figure>
         {voice ? (
           <figure>
@@ -563,17 +563,17 @@ function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "a
         ) : null}
         <figure>
           <R5Phone screen="approve" scale={0.6} look="ios" voice={voice} />
-          <figcaption className="vcr-cap"><b>3 · Ready for his yes</b><span>Brent says “send it”.</span></figcaption>
+          <figcaption className="vcr-cap"><b>3 · Ready for his yes</b><span>Read back in full, then Brent says “send it”.</span></figcaption>
         </figure>
         {voice ? (
           <>
             <figure>
               <R5Phone screen="vSend" scale={0.6} look="ios" voice={voice} />
-              <figcaption className="vcr-cap"><b>4 · Time to stop</b><span>Anyone can say “stop”.</span></figcaption>
+              <figcaption className="vcr-cap"><b>4 · Sending</b><span>Not sent yet. Anyone can say “stop” to hold it; only Brent resumes.</span></figcaption>
             </figure>
             <figure>
               <R5Phone screen="vDone" scale={0.6} look="ios" voice={voice} />
-              <figcaption className="vcr-cap"><b>5 · Confirmed</b><span>Each fact, and what email can’t tell.</span></figcaption>
+              <figcaption className="vcr-cap"><b>5 · Confirmed</b><span>Accepted, filed, and what email can’t tell.</span></figcaption>
             </figure>
           </>
         ) : null}
@@ -584,11 +584,11 @@ function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "a
         <div className="vcr-dev vcr-dev-row is-watch">
           <figure>
             <R5Watch screen="approve" scale={1.0} look="ios" voice={voice} />
-            <figcaption className="vcr-cap"><b>Send to Sam</b><span>One decision, said aloud.</span></figcaption>
+            <figcaption className="vcr-cap"><b>Send to Sam</b><span>The same reply as on iPhone, read back, then his yes.</span></figcaption>
           </figure>
           <figure>
             <R5Watch screen="wasThatYou" scale={1.0} look="ios" voice={voice} />
-            <figcaption className="vcr-cap"><b>Pay Kestrel</b><span>The Watch proves it’s him; he says “pay it”.</span></figcaption>
+            <figcaption className="vcr-cap"><b>Pay Kestrel · a second request</b><span>Read back in full. Needs his unlocked Watch, otherwise Face ID on iPhone.</span></figcaption>
           </figure>
         </div>
         </div>
