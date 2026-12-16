@@ -487,3 +487,16 @@
 .dv-signmark.is-watch { width: 112px; height: 32px; margin-bottom: -3px; }
 .dv-signmark.is-watch .s-ink { stroke-width: 2; }
 .dv-signmark.is-watch .s-tick { stroke-width: 2.6; }
+
+/* Signature: voice is visibly listening above the signature */
+.dv-ov-listen { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-bottom: 6px; }
+.dv-ov-listen .r5-thread { width: 230px; flex: none; height: 40px; color: #f2eee6; }
+.dv-ov-listen .r5-thread svg { height: 40px; }
+.dv-ov-listen > span { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; color: rgba(242, 238, 230, 0.72); }
+.dv-ov-listen > span i { width: 7px; height: 7px; border-radius: 50%; background: #ff5c39; }
+.dv-ta.is-sig { padding-bottom: 236px; }
+.dv-ov-sig { padding-top: 34px; }
+.dv-wlisten-thread { display: inline-flex; width: 38px; height: 16px; }
+.dv-wlisten-thread .r5-thread { height: 16px; color: #f2eee6; }
+.dv-wlisten-thread .r5-thread svg { height: 16px; }
+.dv-ta.is-sig { padding-bottom: 252px; }

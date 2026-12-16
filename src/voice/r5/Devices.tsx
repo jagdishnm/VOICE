@@ -56,6 +56,10 @@ function ThemedApproval({ voice }: { voice: Voice }) {
       </div>
       {sig ? (
         <div className="dv-ov dv-ov-sig" aria-label="Signature overlay: your yes signs it">
+          <div className="dv-ov-listen" role="status">
+            <Thread state="listen" />
+            <span><i aria-hidden="true" />Listening for your yes</span>
+          </div>
           <div className="dv-ov-sigline">
             <span className="dv-ov-x" aria-hidden="true">×</span>
             <SignMark />
@@ -266,6 +270,7 @@ export function R5Watch({ screen, scale = 1, look = "signature", voice }: { scre
         <div className={`dv-wscreen is-${screen}`}>
           <header className="dv-wbar">
             <b className={screen === "delivered" ? "is-done" : ""}>
+              {voice === "sig" && screen === "approve" ? <span className="dv-wlisten-thread"><Thread state="listen" /></span> : null}
               {screen === "approve" ? "Your turn" : screen === "wasThatYou" || screen === "check" ? "Payment" : "Done"}
             </b>
             <span>9:41</span>
