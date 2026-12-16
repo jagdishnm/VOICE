@@ -64,7 +64,12 @@ export function ContourHalo({ size = 260, rings = 14, calm, phase }: { size?: nu
   const turn = ph === "think" ? 0.9 : 0;
   /* two ribbons, offset in phase, so they cross and interlace like the reference */
   const RIBBONS = ph === "done" || ph === "rest" ? [{ R: 0.72, ph0: 0, W: 1 }] : [{ R: 0.62, ph0: 0, W: 1 }, { R: 0.58, ph0: 2.1, W: 0.75 }];
-  const paths = RIBBONS.flatMap((rb, ri) =>
+  /* done: no twist, a perfectly round band of fine gold rings */
+  const nDone = small ? 6 : 10;
+  const donePaths = Array.from({ length: nDone }, (_, i) => (
+    <circle key={`d${i}`} cx={c} cy={c} r={c * (0.6 + (0.14 * i) / (nDone - 1))} style={{ fill: "none", stroke: `url(#${uid}gold)`, strokeWidth: small ? 0.6 : 0.8, opacity: 0.35 + 0.55 * Math.sin((Math.PI * (i + 0.5)) / nDone) }} />
+  ));
+  const paths = ph === "done" ? donePaths : RIBBONS.flatMap((rb, ri) =>
     Array.from({ length: lines }, (_, i) => {
       const u = i / (lines - 1) - 0.5;
       const W = W0 * rb.W;
@@ -98,8 +103,8 @@ export function ContourHalo({ size = 260, rings = 14, calm, phase }: { size?: nu
       <g opacity={ph === "rest" ? 0.55 : 1}>{paths}</g>
       {ph === "done" ? (
         <>
-          <circle cx={c} cy={c} r={c * 0.34} style={{ fill: `url(#${uid}gold)`, filter: `drop-shadow(0 0 ${size * 0.04}px rgba(246,196,83,0.45))` }} />
-          <path d={`M${c - c * 0.14} ${c + c * 0.01} l${c * 0.1} ${c * 0.1} l${c * 0.19} ${-c * 0.21}`} style={{ fill: "none", stroke: "#1a1006", strokeWidth: Math.max(2.2, size * 0.028), strokeLinecap: "round", strokeLinejoin: "round" }} />
+          <circle cx={c} cy={c} r={c * 0.36} style={{ fill: `url(#${uid}gold)`, filter: `drop-shadow(0 0 ${size * 0.04}px rgba(246,196,83,0.45))` }} />
+          <path d={`M${c - c * 0.15} ${c + c * 0.005} L${c - c * 0.045} ${c + c * 0.11} L${c + c * 0.16} ${c - c * 0.1}`} style={{ fill: "none", stroke: "#1a1006", strokeWidth: Math.max(2.2, size * 0.028), strokeLinecap: "round", strokeLinejoin: "round" }} />
         </>
       ) : null}
     </svg>
