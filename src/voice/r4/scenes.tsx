@@ -11,7 +11,8 @@ export type R4Screen =
   | "rest" | "listening" | "working" | "readback" | "yourTurn" | "changing" | "changed" | "notAYes"
   | "notSure" | "sending" | "delivered" | "failed" | "morning" | "crossCheck" | "payment" | "away"
   | "clarify" | "paused" | "partial" | "calendar" | "message" | "permissions"
-  | "network" | "expired" | "duplicate" | "timeout";
+  | "network" | "expired" | "duplicate" | "timeout"
+  | "captions" | "background" | "evidence" | "notice" | "document" | "recall";
 
 export const R4_ORDER: R4Screen[] = ["rest", "listening", "working", "readback", "yourTurn", "changing", "changed", "notAYes", "notSure", "sending", "delivered", "failed", "morning", "crossCheck", "payment", "away", "clarify", "paused", "partial", "calendar", "message", "permissions", "network", "expired", "duplicate", "timeout"];
 
@@ -188,6 +189,30 @@ export const SCENES: Record<R4Screen, Scene> = {
   permissions: {
     status: "What VOICE can reach", tone: "idle", right: NOW, say: "What I can see, and what needs your yes.", more: "Five accounts, connected during setup on your iPhone. You can change any of them by voice, and changes apply at once.",
     obj: { kind: "none" }, cmds: [{ word: "Renew Documents", spoken: true, primary: true }, { word: "Stop using Documents" }, { word: "That’s fine" }], hint: "Nothing is ever sent, moved or paid without your yes.", rail: -1,
+  },
+  captions: {
+    status: "Text mode · VOICE writes everything", tone: "turn", right: NOW, say: "Everything I say is written here.", more: "For a room where sound doesn’t reach Brent, or someone who can’t hear it. The same question, the same choices, nothing only spoken.",
+    obj: { kind: "none" }, cmds: [{ word: "Send it", spoken: true, primary: true }, { word: "Change" }, { word: "Cancel" }], hint: "Answer by voice, or with Switch Control on the iPhone stand.", rail: 2,
+  },
+  background: {
+    status: "Running while you rest", tone: "work", right: NOW, say: "Two things are running. One needs you.", more: "Nothing here sends, pays or signs on its own. Anything that changes the world waits for your yes.",
+    obj: { kind: "none" }, cmds: [{ word: "Start with Maria", spoken: true, primary: true }, { word: "What’s waiting?" }, { word: "Stop the board pack" }], hint: "Say a task’s name to hear it, or “stop” to pause one.", rail: -1,
+  },
+  evidence: {
+    status: "How this was checked", tone: "idle", right: "Tue, Dec 15 · 10:20 am MST", say: "Who said what, and what proves it.", more: "Two models read the contract; only the contract and the state register count as proof. One model wasn’t available, so I didn’t use it.",
+    obj: { kind: "none" }, cmds: [{ word: "Read me clause 7", spoken: true, primary: true }, { word: "Ask another model" }, { word: "That’s enough" }], hint: "A model’s answer is never shown as a fact.", rail: -1,
+  },
+  notice: {
+    status: "Something arrived", tone: "turn", right: "Tue, Dec 15 · 11:52 am MST", say: "Sam sent the countersigned letter.", more: "You asked me to watch for it this morning. It’s the same letter, now signed by Sam, 2 pages. I haven’t filed it yet.",
+    obj: { kind: "none" }, cmds: [{ word: "File it", spoken: true, primary: true }, { word: "Read it to me" }, { word: "Later" }], hint: "Only things you asked me to watch, or that need you today, interrupt.", rail: -1,
+  },
+  document: {
+    status: "Your turn, Documents", tone: "turn", right: NOW, say: "I found the board pack and summarised it.", more: "Version 3 from Sam, shared yesterday. I’ll attach it to your reply only if you say so.",
+    obj: { kind: "none" }, cmds: [{ word: "Attach it", spoken: true, primary: true }, { word: "Read the summary" }, { word: "Not this one" }], hint: "Nothing is shared without your yes.", rail: 2,
+  },
+  recall: {
+    status: "From your history", tone: "idle", right: NOW, say: "Sam said the notice period should be 90 days.", more: "In his email of Dec 14, 4:12 pm, about the Northwind contract. That matches clause 7.2.",
+    obj: { kind: "none" }, cmds: [{ word: "Read his email", spoken: true, primary: true }, { word: "What did I approve?" }, { word: "That’s all" }], hint: "Ask about any person, document or task by name.", rail: -1,
   },
   morning: {
     status: "Good morning · A light day", tone: "idle", right: MORNING.date, say: "Good morning, Brent. Two decisions for you.", more: "Physio at 9:30, board prep with Sam at 11, Dr. Patel at 2. Three things can wait.", sayShort: "Good morning, Brent.", short: "Two decisions today. Otherwise a light day.",

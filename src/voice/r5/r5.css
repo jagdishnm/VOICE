@@ -879,3 +879,27 @@
 .r5-thread.is-done .t-mesh, .r5-thread.is-think .t-mesh { stroke-dasharray: none !important; animation: none !important; }
 /* Signature has no glows: the listening ribbons stay in Bone and Stone */
 .r5-thread.is-listen svg, .r5-thread.is-think svg, .r5-thread.is-done svg { filter: none !important; }
+
+/* ---------- Chief-of-staff capability objects (Signature) ---------- */
+.r5-turns { list-style: none; margin: 4px 0 18px; padding: 0; display: grid; gap: 14px; }
+.r5-turns li small { display: block; font-size: 16px; color: var(--muted); margin-bottom: 4px; }
+.r5-turns li p { margin: 0; font-size: 22px; line-height: 1.35; }
+.r5-turns li.is-brent p { color: var(--muted); }
+.r5-turns li.is-now { padding-left: 16px; border-left: 3px solid var(--signal); }
+.r5-turns li.is-now small { color: var(--signal); }
+.r5-tasks { display: grid; gap: 0; border-top: 1px solid var(--rule, rgba(242,238,230,0.14)); }
+.r5-task { display: grid; grid-template-columns: 120px 1fr auto; grid-template-rows: auto auto; column-gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--rule, rgba(242,238,230,0.14)); }
+.r5-task small { grid-row: 1 / span 2; font-size: 16px; color: var(--muted); padding-top: 4px; }
+.r5-task b { font-size: 22px; font-weight: 600; }
+.r5-task span { grid-column: 2; font-size: 18px; color: var(--muted); }
+.r5-task em { grid-column: 3; grid-row: 1 / span 2; align-self: center; font-style: normal; font-size: 17px; color: var(--muted); }
+.r5-task.is-turn small, .r5-task.is-turn em { color: var(--signal); }
+.r5-task.is-fail small { color: var(--alarm, #f2545b); }
+.r5-task.is-done b, .r5-task.is-done span { opacity: 0.6; }
+.r5-prov-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 8px 0 16px; }
+.r5-prov-grid small { display: block; font-size: 16px; color: var(--muted); margin-bottom: 8px; }
+.r5-prov-grid p { margin: 0 0 6px; font-size: 19px; line-height: 1.35; }
+.r5-prov-grid p.is-off { color: var(--muted); text-decoration: line-through; }
+.r5-prov-note, .r5-quote { margin: 0 0 16px; font-size: 20px; line-height: 1.4; color: var(--muted); }
+.r5-quote { color: var(--text); font-size: 22px; }
+.r5-points { margin: 4px 0 16px; padding-left: 22px; font-size: 21px; line-height: 1.45; }

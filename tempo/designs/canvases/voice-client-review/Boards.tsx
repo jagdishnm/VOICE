@@ -573,6 +573,62 @@ export function Scope(p: P) {
   );
 }
 
+/* ---------- 10 The whole chief of staff ---------- */
+export function C1Captions(p: P) { return <Screen {...p} screen="captions" look="signature" />; }
+export function C2Background(p: P) { return <Screen {...p} screen="background" look="signature" />; }
+export function C3Evidence(p: P) { return <Screen {...p} screen="evidence" look="signature" />; }
+export function C4Notice(p: P) { return <Screen {...p} screen="notice" look="signature" />; }
+export function C5Message(p: P) { return <Screen {...p} screen="message" look="signature" />; }
+export function C6Document(p: P) { return <Screen {...p} screen="document" look="signature" />; }
+export function C7Calendar(p: P) { return <Screen {...p} screen="calendar" look="signature" />; }
+export function C8Permissions(p: P) { return <Screen {...p} screen="permissions" look="signature" />; }
+export function C9Recall(p: P) { return <Screen {...p} screen="recall" look="signature" />; }
+
+const VOICE_ONLY: [R4Screen, string, string][] = [
+  ["rest", "1 · Wake", "Brent: “VOICE.”"],
+  ["listening", "2 · Instruct", "“Reply to Sam. Tuesday works…”"],
+  ["clarify", "3 · Clarify", "VOICE: “Tuesday at 10, or the afternoon?” Brent: “At 10.”"],
+  ["readback", "4 · Read back", "Recipient, words, attachment and folder, read in full"],
+  ["yourTurn", "5 · Approve", "Brent: “Send it.”"],
+  ["delivered", "6 · Confirm", "“Sent, delivered and filed. I’ll tell you when Sam replies.”"],
+];
+const VOICE_CMDS: [string, string][] = [
+  ["“Repeat that.”", "Reads the last thing again, word for word."],
+  ["“Read the attachment name.”", "“Signed letter to the board, 2 pages, signed Dec 14.”"],
+  ["“Change the recipient.”", "Makes version 2; the old yes no longer counts."],
+  ["“What have you changed?”", "Names each change since version 1."],
+  ["“Go back.”", "Returns to the last step; nothing is sent."],
+  ["“Cancel.”", "Drops the task and keeps the draft."],
+];
+export function VoiceOnly(p: P) {
+  return (
+    <Board {...p} wide="is-xwide" n="10 — Signature · One task, voice only" title="From “VOICE” to “filed”, without a touch." lede="The whole reply to Sam, spoken end to end. No step needs a tap, typing, a precise gesture or a look at the screen: every question is spoken, every answer is spoken, and the screen only repeats it as text.">
+      <div className="vcr-flow-steps vcr-seq">
+        {VOICE_ONLY.map(([k, label, said], i) => (
+          <div key={k} className="vcr-flow-step">
+            {i ? <i className="vcr-arrow" aria-hidden="true">→</i> : null}
+            <figure className="vcr-cmp-shot">
+              <Thumb scale={0.2}>
+                <Signature screen={k} />
+              </Thumb>
+              <figcaption><b>{label}</b><span>{said}</span></figcaption>
+            </figure>
+          </div>
+        ))}
+      </div>
+      <h3 className="vcr-sub">Spoken at any step</h3>
+      <div className="vcr-pr vcr-rec vcr-cmds">
+        {VOICE_CMDS.map(([t, d]) => (
+          <div key={t}>
+            <b>{t}</b>
+            <span>{d}</span>
+          </div>
+        ))}
+      </div>
+    </Board>
+  );
+}
+
 export function Journey({ className, style }: P) {
   return (
     <div className={className} style={style}>

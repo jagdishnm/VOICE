@@ -35,6 +35,16 @@ import {
   Recovery,
   RecoveryDay,
   Scope,
+  VoiceOnly,
+  C1Captions,
+  C2Background,
+  C3Evidence,
+  C4Notice,
+  C5Message,
+  C6Document,
+  C7Calendar,
+  C8Permissions,
+  C9Recall,
   RecoveryEmb,
 } from "./Boards";
 
@@ -77,6 +87,17 @@ export default function VoiceClientReviewCanvas() {
       <Storyboard id="F5CrossCheck" name="05 — Ember · 5 · Two-AI cross-check" component={F5CrossCheck} layout={{ x: 8000, y: 7000 }} />
       <Storyboard id="F6Devices" name="05 — Ember · 6 · Approval on iPhone and Apple Watch" component={F6Devices} layout={{ x: 9600, y: 7000 }} />
       <Storyboard id="RecoveryEmb" name="05 — Ember · When things go wrong" component={RecoveryEmb} layout={{ x: 11320, y: 7000 }} />
+
+      <Storyboard id="VoiceOnly" name="10 — Signature · One task, voice only" component={VoiceOnly} layout={{ x: 0, y: 13600 }} />
+      <Storyboard id="C1Captions" name="10 — Signature · Text mode for deaf and hard of hearing" component={C1Captions} layout={{ x: 2320, y: 13600 }} />
+      <Storyboard id="C5Message" name="10 — Signature · Messages" component={C5Message} layout={{ x: 3920, y: 13600 }} />
+      <Storyboard id="C6Document" name="10 — Signature · Documents" component={C6Document} layout={{ x: 5520, y: 13600 }} />
+      <Storyboard id="C7Calendar" name="10 — Signature · Calendar" component={C7Calendar} layout={{ x: 7120, y: 13600 }} />
+      <Storyboard id="C2Background" name="10 — Signature · Running in the background" component={C2Background} layout={{ x: 2320, y: 14700 }} />
+      <Storyboard id="C4Notice" name="10 — Signature · A notice that earns its interruption" component={C4Notice} layout={{ x: 3920, y: 14700 }} />
+      <Storyboard id="C3Evidence" name="10 — Signature · How this was checked" component={C3Evidence} layout={{ x: 5520, y: 14700 }} />
+      <Storyboard id="C9Recall" name="10 — Signature · Recalling context" component={C9Recall} layout={{ x: 7120, y: 14700 }} />
+      <Storyboard id="C8Permissions" name="10 — Signature · Connected services and permissions" component={C8Permissions} layout={{ x: 8720, y: 14700 }} />
 
       <Storyboard id="Recommendation" name="06 — Recommendation" component={Recommendation} layout={{ x: 0, y: 9600 }} />
       <Storyboard id="Scope" name="07 — Phase 1 scope · designed, simulated, to validate" component={Scope} layout={{ x: 1600, y: 9600 }} />

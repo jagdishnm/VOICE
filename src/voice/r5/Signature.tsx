@@ -68,6 +68,12 @@ const LINE: Record<R4Screen, LineSpec> = {
   expired: { kind: "stations", steps: [] },
   duplicate: { kind: "stations", steps: [] },
   timeout: { kind: "stations", steps: [] },
+  captions: { kind: "sign", style: "turn", label: "Your yes, by voice or switch" },
+  background: { kind: "thread", state: "think", label: "Two running, one waiting on you" },
+  evidence: { kind: "thread", state: "open", label: "Proof from sources, not from models" },
+  notice: { kind: "thread", state: "rest", label: "Interrupts only when it matters" },
+  document: { kind: "sign", style: "turn", label: "Your yes attaches it." },
+  recall: { kind: "thread", state: "rest", label: "Found in your mail, Dec 14" },
 };
 
 /* ---------- The Living Thread: one fine line that is VOICE's understanding of Brent ---------- */
@@ -475,6 +481,114 @@ export function R5Access() {
   );
 }
 
+/* ---------- Chief-of-staff capabilities: the same paper, rows and stations, new content ---------- */
+
+/** Text mode: the conversation as written turns, the question and its choices visible, status never only by sound. */
+export function R5Captions() {
+  return (
+    <article className="r5-card r5-captions">
+      <header><small>Conversation · written as it’s spoken</small><b>Reply to Sam</b></header>
+      <ol className="r5-turns">
+        <li className="is-brent"><small>Brent · 9:39</small><p>Reply to Sam. Tuesday works. Send him the signed letter and file it.</p></li>
+        <li className="is-voice"><small>VOICE · 9:40</small><p>Tuesday at 10, or Tuesday afternoon?</p></li>
+        <li className="is-brent"><small>Brent · 9:40</small><p>At 10.</p></li>
+        <li className="is-voice is-now"><small>VOICE · 9:41 · asking now</small><p>Your reply to Sam is ready, with the signed letter. Send it?</p></li>
+      </ol>
+      <dl>
+        <div><dt>You can answer</dt><dd>By voice, or Switch Control on the iPhone stand</dd></div>
+        <div><dt>Status shown as</dt><dd>Words and shapes, never only a sound</dd></div>
+      </dl>
+    </article>
+  );
+}
+
+const TASKS: { g: string; t: string; d: string; can: string; st: "now" | "wait" | "turn" | "done" | "fail" }[] = [
+  { g: "Needs you", t: "Maria’s budget", d: "Ready for your yes · due 5 pm", can: "Say “start with Maria”", st: "turn" },
+  { g: "Running", t: "Board pack summary", d: "Reading page 18 of 42", can: "Safe to stop", st: "now" },
+  { g: "Waiting", t: "Countersigned letter from Sam", d: "Watching your inbox since 9:42", can: "Safe to stop", st: "wait" },
+  { g: "Done", t: "Reply to Sam", d: "Sent, delivered, filed · 9:42", can: "Can’t be unsent", st: "done" },
+  { g: "Didn’t work", t: "Kestrel invoice copy", d: "Documents access expired · nothing sent", can: "Say “renew Documents”", st: "fail" },
+];
+/** Background tasks: what is running, waiting, needs Brent, done or failed, and whether each can be safely stopped. */
+export function R5Tasks() {
+  return (
+    <div className="r5-tasks">
+      {TASKS.map((t) => (
+        <div key={t.t} className={`r5-task is-${t.st}`}>
+          <small>{t.g}</small>
+          <b>{t.t}</b>
+          <span>{t.d}</span>
+          <em>{t.can}</em>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** How this was checked: which models contributed, what each did, the sources that count, and what is still unknown. */
+export function R5Provenance() {
+  return (
+    <article className="r5-card r5-prov">
+      <header><small>Northwind contract · how this was checked</small><b>Models read it. Sources decide.</b></header>
+      <div className="r5-prov-grid">
+        <div><small>Read by</small><p>Claude · first reading</p><p>Gemini · second reading</p><p className="is-off">ChatGPT · unavailable, not used</p></div>
+        <div><small>Proof</small><p>Contract, clauses 4.1 and 7.2</p><p>State register, entity 23104455</p></div>
+        <div><small>Still unknown</small><p>Sales tax: no clause</p><p>Schedule 2: not attached</p></div>
+      </div>
+      <p className="r5-prov-note">When the models disagree, I read the clause itself. When there is no source, I say so.</p>
+    </article>
+  );
+}
+
+/** A proactive notice: what arrived, why it is allowed to interrupt, and what has not been done yet. */
+export function R5Notice() {
+  return (
+    <article className="r5-card">
+      <header><small>From Sam Whitfield · 11:51</small><b>Re: Tuesday · signed letter attached</b></header>
+      <p className="r5-quote">“Signed and back to you. See you Tuesday at 10. — Sam”</p>
+      <dl>
+        <div><dt>Attachment</dt><dd>Signed letter to the board, countersigned.pdf · 2 pages</dd></div>
+        <div><dt>Why now</dt><dd>You asked me to tell you when it arrived</dd></div>
+        <div><dt>Not done yet</dt><dd>Filing · waiting for your word</dd></div>
+      </dl>
+    </article>
+  );
+}
+
+/** Documents: the file found, its version and home, a short summary, and what happens only with Brent’s yes. */
+export function R5Doc() {
+  return (
+    <article className="r5-card">
+      <header><small>Document · Ridgeline Drive</small><b>Board pack, December · version 3</b></header>
+      <ol className="r5-points">
+        <li>Q4 revenue 6% over plan; margin flat.</li>
+        <li>Two board seats renew in March.</li>
+        <li>Northwind contract on the agenda, item 4.</li>
+      </ol>
+      <dl>
+        <div><dt>Found in</dt><dd>01 Executive Office / Board / 2026-12</dd></div>
+        <div><dt>Shared by</dt><dd>Sam Whitfield, Dec 14</dd></div>
+        <div><dt>After your yes</dt><dd>Attached to your reply to Sam, as a link</dd></div>
+      </dl>
+    </article>
+  );
+}
+
+/** Context recall: a question answered from the source itself, with where it came from and what was approved. */
+export function R5Recall() {
+  return (
+    <article className="r5-card">
+      <header><small>You asked</small><b>“What did Sam say about the contract?”</b></header>
+      <p className="r5-quote">“I’d push for 90 days’ notice. 60 is what Gemini read but clause 7.2 says ninety.”</p>
+      <dl>
+        <div><dt>From</dt><dd>Sam’s email · Mon, Dec 14 · 4:12 pm</dd></div>
+        <div><dt>You approved</dt><dd>Reply to Sam, version 1 · Tue 9:41</dd></div>
+        <div><dt>Filed in</dt><dd>01 Executive Office / Correspondence</dd></div>
+      </dl>
+    </article>
+  );
+}
+
 /* ---------- Approval Folio: approving feels like signing correspondence ---------- */
 type FolioMode = "plain" | "reading" | "changed" | "draft" | "paused";
 const FOLIO: Record<FolioMode, { k: string; v: string; end: string }> = {
@@ -685,6 +799,12 @@ function SceneBody({ screen, s, look }: { screen: R4Screen; s: Scene; look: Look
   if (screen === "calendar") return <R5Event />;
   if (screen === "message") return <R5Chat />;
   if (screen === "permissions") return <R5Access />;
+  if (screen === "captions") return <R5Captions />;
+  if (screen === "background") return <R5Tasks />;
+  if (screen === "evidence") return <R5Provenance />;
+  if (screen === "notice") return <R5Notice />;
+  if (screen === "document") return <R5Doc />;
+  if (screen === "recall") return <R5Recall />;
   if (screen === "away") return <R5Away look={look} />;
   if (screen === "notSure") return <R5Watch screen="check" scale={1.2} look={look} />;
   return <SceneObject obj={s.obj} />;

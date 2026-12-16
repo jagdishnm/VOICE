@@ -232,3 +232,8 @@
 .vcr-scope { grid-template-columns: repeat(3, 1fr) !important; row-gap: 0 !important; }
 .vcr-proof { margin-top: 48px; }
 .vcr-proof b { color: #ff5c39; }
+/* 10 Voice-only journey */
+.vcr-seq .vcr-cmp-shot figcaption { display: grid; gap: 4px; max-width: 288px; }
+.vcr-seq .vcr-cmp-shot figcaption b { color: var(--text, #f2eee6); font-size: 17px; }
+.vcr-seq .vcr-cmp-shot figcaption span { font-size: 15px; line-height: 1.4; color: var(--muted, #a39e94); }
+.vcr-cmds { grid-template-columns: repeat(3, 1fr) !important; }
