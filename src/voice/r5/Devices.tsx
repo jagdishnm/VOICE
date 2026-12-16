@@ -3,6 +3,24 @@ import { Thread, VoiceMark } from "./Signature";
 import { ContourHalo, Tide } from "../VoiceForms";
 
 export type Voice = "sig" | "day" | "emb";
+/** A tiny silk ribbon for the Watch: a few tapered hairlines, drawn at their own proportions. */
+function MiniSilk() {
+  const W = 48, H = 18, mid = H / 2;
+  const strands = [0, 1, 2, 3, 4].map((k) => {
+    let d = "";
+    for (let x = 0; x <= W; x += 1) {
+      const t = x / W;
+      const env = Math.pow(Math.sin(Math.PI * t), 1.6);
+      const y = mid + Math.sin(t * Math.PI * 4 + k * 0.7) * env * (7 - k * 0.9);
+      d += `${x ? "L" : "M"}${x} ${y.toFixed(2)}`;
+    }
+    return <path key={k} d={d} style={{ opacity: 1 - k * 0.15 }} />;
+  });
+  return (
+    <svg className="dv-minisilk" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true">{strands}</svg>
+  );
+}
+
 /** Brent's signature: a looped B that trails into VOICE's tick. Drawn at its own proportions. */
 function SignMark({ className }: { className?: string }) {
   return (
@@ -270,7 +288,7 @@ export function R5Watch({ screen, scale = 1, look = "signature", voice }: { scre
         <div className={`dv-wscreen is-${screen}`}>
           <header className="dv-wbar">
             <b className={screen === "delivered" ? "is-done" : ""}>
-              {voice === "sig" && screen === "approve" ? <span className="dv-wlisten-thread"><Thread state="listen" /></span> : null}
+              {voice === "sig" && screen === "approve" ? <MiniSilk /> : null}
               {screen === "approve" ? "Your turn" : screen === "wasThatYou" || screen === "check" ? "Payment" : "Done"}
             </b>
             <span>9:41</span>
