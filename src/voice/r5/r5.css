@@ -833,3 +833,10 @@
 .r5-folio-body { padding-top: 6px; }
 .r5-folio-exec { padding-top: 22px; }
 .r5-folio-exec dt { font-size: 13px; letter-spacing: 0.08em; color: #9a958b; }
+
+/* Morning brief, decluttered: no dividers, one line per item, prepared work set quiet */
+.r5-ed-cols { grid-template-columns: 1.3fr 1fr 0.9fr; gap: 64px; padding-top: 32px; }
+.r5-ed-cols section { border-left: 0; padding: 0; gap: 22px; }
+.r5-ed-cols .is-done { opacity: 0.72; }
+.r5-ed-cols .is-done .r5-ed-item span { font-size: 18px; }
+.r5-ed-cols .is-done .r5-ed-item { align-items: center; }

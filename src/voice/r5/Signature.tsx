@@ -566,12 +566,12 @@ export function Convergence() {
 }
 
 /* ---------- The daily edition: needs you, coming up, already prepared ---------- */
-const PREPARED = ["Drafted your reply to Sam. It waits for your yes", "Read the board pack: five points for 11:00", "Checked Thursday for Dr. Patel: you’re free 2 to 5"];
+const PREPARED = ["Reply to Sam drafted", "Board pack read, five points", "Thursday free for Dr. Patel"];
+const NEEDS_SHORT: Record<string, string> = { "Sam Whitfield": "Your reply is ready", "Maria Lopez": "March budget approval" };
 function Edition() {
   return (
     <main className="r5-edition">
       <header>
-        <p className="r5-ed-kicker">Tuesday, December 15 · 8:30 am MST</p>
         <h1 className="r5-say">Good morning, Brent.</h1>
         <p className="r5-more">Two things need you today. Otherwise a light day.</p>
       </header>
@@ -583,7 +583,7 @@ function Edition() {
               <span className="r5-ed-n">{i + 1}</span>
               <div>
                 <b>{d.name}</b>
-                <span>{d.what}</span>
+                <span>{NEEDS_SHORT[d.name] ?? d.what}</span>
               </div>
             </div>
           ))}
