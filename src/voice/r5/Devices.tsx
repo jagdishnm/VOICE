@@ -105,9 +105,9 @@ function PayRows({ voice }: { voice?: Voice } = {}) {
 /** The payment to Kestrel: a second request, read back in full, then proof it is Brent before anything moves. */
 const PAY: Record<Exclude<VStep, "vListen">, { t: string; s: string; say: string; quiet?: string }> = {
   approve: { t: "Pay Kestrel?", s: "Kestrel Studio LLC · invoice 2291, March retainer, paid in full. Today, from checking ··4410 to their saved account ··7781. No fees. Read to you in full.", say: "pay it" },
-  auth: { t: "Is this Brent?", s: "Your bank asks. Look at the iPhone on its stand.", say: "", quiet: "A voice or an unlocked Watch isn’t proof. Nothing is paid yet." },
-  vSend: { t: "Paying Kestrel", s: "Not paid yet. Say “stop” to hold it.", say: "stop" },
-  vDone: { t: "Paid Kestrel", s: "Accepted by the bank at 9:44. Receipt filed to Kestrel · Invoices.", say: "", quiet: "It usually arrives in one business day." },
+  auth: { t: "Is this Brent?", s: "Look at the iPhone.", say: "", quiet: "Nothing is paid yet." },
+  vSend: { t: "Paying Kestrel", s: "Not paid yet.", say: "stop" },
+  vDone: { t: "Paid Kestrel", s: "Bank confirmed · 9:44", say: "", quiet: "Receipt filed." },
 };
 function VoiceCard({ voice, step, task = "sam" }: { voice: Voice; step: VStep; task?: "sam" | "pay" }) {
   const phase = step === "vListen" ? "listen" : step === "vSend" ? "think" : step === "vDone" ? "done" : "rest";
@@ -122,12 +122,12 @@ function VoiceCard({ voice, step, task = "sam" }: { voice: Voice; step: VStep; t
     auth: { t: "", s: "", say: "", alt: "" },
     vListen: { t: "“Reply to Sam. Tuesday works…”", s: "Listening", say: "stop", alt: "" },
     approve: { t: "Send to Sam?", s: "“Tuesday at 10 works.” With Signed letter.pdf. Read to you in full.", say: "send it", alt: "or “change” · “cancel”" },
-    vSend: { t: "Sending to Sam", s: "Not sent yet. Say “stop” to hold it.", say: "stop", alt: "" },
-    vDone: { t: "Sent to Sam", s: "Accepted by Gmail at 9:42. Filed to Sam · Letters. Opened: email can’t tell.", say: "", alt: "" },
+    vSend: { t: "Sending to Sam", s: "Not sent yet.", say: "stop", alt: "" },
+    vDone: { t: "Sent to Sam", s: "Delivered · filed · opened unknown", say: "", alt: "" },
   };
   const pay = task === "pay" && step !== "vListen" ? PAY[step] : null;
   const copy = pay ? { t: pay.t, s: pay.s, say: pay.say, alt: step === "approve" ? "or “change” · “cancel”" : "" } : samCopy[step];
-  const quiet = pay?.quiet ?? "I’ll tell you when Sam replies.";
+  const quiet = pay?.quiet ?? "I’ll tell you when he replies.";
   if (voice === "sig") {
     const say = copy.say;
     const t = copy.t;

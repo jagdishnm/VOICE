@@ -1414,3 +1414,6 @@
 .dv-ep-chips { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 .dv-ep-chips li { padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(255,176,102,0.3); font-size: 13px; color: rgba(255,244,227,0.8); }
 .dv-vr.is-emb:has(.dv-ember-pay) .dv-vr-orb { transform: scale(0.6) translateY(70px); }
+/* Minimal titles: one weight, one size, one short line beneath */
+.dv-sm-title, .dv-vr-title { font-size: 30px !important; line-height: 1.12 !important; font-weight: 600 !important; letter-spacing: -0.025em !important; text-wrap: balance; }
+.dv-sm-sub, .dv-vr .dv-vr-sub { margin-top: 8px !important; font-size: 17px !important; line-height: 1.35 !important; max-width: 280px; }
