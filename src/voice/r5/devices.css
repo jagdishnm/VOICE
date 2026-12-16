@@ -474,3 +474,16 @@
 .vcr-acc-sig .dv-wsiri .dv-vo { flex: none; width: 120px; height: 26px; }
 .vcr-acc-sig .dv-wsiri .dv-vo .r5-thread, .vcr-acc-sig .dv-wsiri .dv-vo .r5-thread svg { height: 26px; }
 .vcr-acc-sig .dv-wsiri { width: 150px; align-self: center; }
+
+/* Brent's signature mark */
+.dv-signmark { display: block; }
+.dv-signmark path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.dv-signmark .s-ink { stroke: #f2eee6; stroke-width: 2.4; }
+.dv-signmark .s-tick { stroke: #ff5c39; stroke-width: 3.2; }
+.dv-ov-sigline { align-items: flex-end; height: 76px; gap: 12px; }
+.dv-ov-sigline .dv-signmark { width: 220px; height: 62px; margin-bottom: -6px; }
+.dv-ov-meta { margin-left: auto; padding-bottom: 8px; font-size: 12px; line-height: 1.3; text-align: right; color: rgba(242, 238, 230, 0.55); font-variant-numeric: tabular-nums; }
+.vcr-acc-sig .dv-wsiri { width: 140px; }
+.dv-signmark.is-watch { width: 112px; height: 32px; margin-bottom: -3px; }
+.dv-signmark.is-watch .s-ink { stroke-width: 2; }
+.dv-signmark.is-watch .s-tick { stroke-width: 2.6; }

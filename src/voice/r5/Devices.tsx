@@ -3,6 +3,16 @@ import { Thread, VoiceMark } from "./Signature";
 import { ContourHalo, Tide } from "../VoiceForms";
 
 export type Voice = "sig" | "day" | "emb";
+/** Brent's signature: a looped B that trails into VOICE's tick. Drawn at its own proportions. */
+function SignMark({ className }: { className?: string }) {
+  return (
+    <svg className={`dv-signmark ${className ?? ""}`} viewBox="0 0 260 72" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path className="s-ink" d="M 22 60 C 26 42, 30 24, 35 10 C 62 4, 70 25, 41 33 C 80 33, 82 62, 37 59 C 29 58, 25 56, 31 54 C 52 52, 60 40, 70 44 C 78 48, 72 56, 80 55 C 90 54, 94 42, 102 44 C 110 46, 104 56, 114 56 C 124 56, 128 38, 136 40 C 142 42, 138 56, 148 56 C 160 56, 166 30, 172 30 C 176 30, 172 54, 182 54 C 192 54, 200 49, 208 50" />
+      <path className="s-tick" d="M 208 50 L 220 60 L 246 20" />
+    </svg>
+  );
+}
+
 /** The approval exactly as each direction draws it on the ceiling, set inside an iOS app frame. */
 const TURN_TIDE = ["#ff8fb1", "#ffc48a", "#e2668c", "#c0266d"];
 function ThemedApproval({ voice }: { voice: Voice }) {
@@ -48,7 +58,8 @@ function ThemedApproval({ voice }: { voice: Voice }) {
         <div className="dv-ov dv-ov-sig" aria-label="Signature overlay: your yes signs it">
           <div className="dv-ov-sigline">
             <span className="dv-ov-x" aria-hidden="true">×</span>
-            <Thread state="sign" />
+            <SignMark />
+            <span className="dv-ov-meta">Brent<br />v1 · 9:41</span>
           </div>
           <span className="dv-ov-sigcap">Your yes signs it.</span>
         </div>
@@ -269,7 +280,7 @@ export function R5Watch({ screen, scale = 1, look = "signature", voice }: { scre
               </button>
               {voice ? (
                 <div className="dv-wsiri">
-                  <VoiceObject voice={voice} size="watch" />
+                  {voice === "sig" ? <SignMark className="is-watch" /> : <VoiceObject voice={voice} size="watch" />}
                   <small>Say “send it”</small>
                 </div>
               ) : (
