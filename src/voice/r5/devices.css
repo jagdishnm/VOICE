@@ -1101,3 +1101,34 @@
 .dv-vr.is-sig .dv-vr-foot { flex: 0 0 auto; height: 190px; align-items: center; justify-content: center; padding: 0 30px; }
 .dv-vr.is-sig .dv-vr-say { font-size: 30px; text-align: center; }
 .dv-vr.is-sig .dv-vr-alt { text-align: center; }
+
+/* =====================================================================================
+   Daylight refine: a smaller, clearer light at the optical centre; the count and the tick
+   live inside it; quieter, readable secondary text; the Watch carries the same light.
+   ===================================================================================== */
+.dv-vr.is-day .dv-vr-card { padding: 120px 32px 0 !important; }
+.dv-vr.is-day .dv-vr-title { font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 600; }
+.dv-vr.is-day .dv-vr-sub { margin-top: 10px; font-size: 17px !important; line-height: 1.4; color: #6e6e73 !important; max-width: 290px; }
+.dv-vr.is-day .dv-vr-kick { margin-bottom: 10px; font-size: 15px !important; color: #8e8e93 !important; letter-spacing: 0.01em; }
+.dv-vr.is-day .dv-vr-count { display: none !important; }
+.dv-vr.is-day .dv-vr-orb { height: 300px; margin: auto 0 !important; display: grid; place-items: center; }
+.dv-vr.is-day .dv-vr-orb::before { width: 236px !important; height: 236px !important; filter: blur(22px); opacity: 0.9; }
+.dv-vr.is-day .dv-vr-orb svg.vf-tide { width: 200px !important; height: 80px !important; }
+.dv-vr.is-day.is-vDone .dv-vr-orb::before { opacity: 0.55; }
+.dv-day-n { position: relative; font-size: 88px; font-weight: 600; line-height: 1; letter-spacing: -0.05em; color: #1d1d1f; font-variant-numeric: tabular-nums; }
+.dv-day-tick { position: relative; width: 76px; height: 76px; padding: 10px; border-radius: 50%; background: rgba(255,255,255,0.85); color: #c0266d; box-shadow: 0 8px 30px rgba(192,38,109,0.18); }
+.dv-vr.is-day .dv-vr-foot { padding: 0 0 92px !important; gap: 8px !important; }
+.dv-vr.is-day .dv-vr-say { font-size: 28px !important; color: #1d1d1f !important; }
+.dv-vr.is-day .dv-vr-say.is-quiet { font-size: 17px !important; color: #6e6e73 !important; font-weight: 500; }
+.dv-vr.is-day .dv-vr-alt { font-size: 16px !important; color: #8e8e93 !important; }
+
+/* Watch: the same light on black, smaller and calmer */
+.vcr-acc-day .dv-wv-presence { position: relative; height: 64px !important; margin-bottom: 8px; }
+.vcr-acc-day .dv-wv-presence::before { content: ""; position: absolute; left: 50%; top: 50%; width: 110px; height: 110px; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle at 32% 34%, rgba(143,194,255,0.55), transparent 60%), radial-gradient(circle at 70% 50%, rgba(255,169,204,0.5), transparent 60%), radial-gradient(circle at 48% 78%, rgba(255,208,160,0.4), transparent 62%); filter: blur(14px); }
+.vcr-acc-day .dv-wv-presence svg.vf-tide { position: relative; width: 120px !important; height: 44px !important; }
+/* Daylight: the spoken word sits on the same line on every screen */
+.dv-vr.is-day .dv-vr-foot { flex: 0 0 auto !important; height: 168px !important; padding: 0 !important; justify-content: flex-start !important; }
+.dv-vr.is-day .dv-vr-sub { font-size: 18px !important; max-width: 300px; }
+.dv-vr.is-day .dv-vr-alt { font-size: 17px !important; color: #6e6e73 !important; }
+.dv-vr.is-day .dv-vr-say.is-quiet { margin-top: 10px; }

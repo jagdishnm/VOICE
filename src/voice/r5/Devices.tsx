@@ -40,7 +40,11 @@ function VoiceCard({ voice, step }: { voice: Voice; step: VStep }) {
   const phase = step === "vListen" ? "listen" : step === "vSend" ? "think" : step === "vDone" ? "done" : "rest";
   const presence =
     voice === "sig" ? (step === "vDone" || step === "approve" ? <SignMark /> : <Thread state={step === "vSend" ? "think" : "listen"} />)
-    : voice === "day" ? <Tide width={280} height={110} phase={phase === "rest" ? "listen" : phase} colors={TURN_TIDE} />
+    : voice === "day" ? (
+        step === "vSend" ? <span className="dv-day-n">4</span>
+        : step === "vDone" ? <svg className="dv-day-tick" viewBox="0 0 56 56"><path d="M16 29l8 8 16-18" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        : <Tide width={280} height={110} phase={phase === "rest" ? "listen" : phase} colors={TURN_TIDE} />
+      )
     : <ContourHalo size={150} rings={11} phase={phase} />;
   const copy = {
     vListen: { t: "“Reply to Sam. Tuesday works…”", s: "Listening", say: "stop", alt: "" },
