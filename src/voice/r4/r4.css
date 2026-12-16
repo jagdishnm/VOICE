@@ -523,3 +523,4 @@
 .r4-compare td:last-child { white-space: nowrap; }
 .r4-compare.is-compact td:nth-child(2) { white-space: nowrap; }
 .r4-compare { font-size: 0.94em; }
+.r4-compare.is-compact th, .r4-compare.is-compact td { padding-left: 10px; padding-right: 10px; } .r4-compare.is-compact { font-size: 19px; }

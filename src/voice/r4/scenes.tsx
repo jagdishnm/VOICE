@@ -404,7 +404,7 @@ export function Compare({ compact }: { compact?: boolean } = {}) {
           <tr key={r.k} className={`is-${r.s}`}>
             <th>{r.k}</th>
             {compact ? (
-              <td>{r.a === r.b ? r.a.replace("?", "") : `Claude ${r.a.replace(" days", "")} · Gemini ${r.b}`}</td>
+              <td>{r.a === r.b ? r.a.replace("?", "") : `Claude ${r.a.replace(" days", "")} · Gemini ${r.b.replace(" days", "")}`}</td>
             ) : (
               <>
                 <td>{r.a}</td>
