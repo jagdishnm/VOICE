@@ -871,3 +871,7 @@
 /* Prepared is not done: a quiet hollow mark, never a tick */
 .r5-prep-mark { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; border: 1.6px solid currentColor; opacity: 0.55; }
 .r5-conv-src { min-width: 0; }
+/* Listening mesh ribbons: hairlines, coloured per ribbon, softly lit */
+.r5-thread .t-mesh { stroke-width: 0.8px !important; }
+.r5-thread.is-listen svg { filter: drop-shadow(0 0 6px rgba(125,140,255,0.35)); }
+.r5-thread .t-mesh { stroke-width: 0.6px !important; }

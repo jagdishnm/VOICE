@@ -75,19 +75,30 @@ export type ThreadState = "rest" | "listen" | "think" | "sign" | "done" | "open"
 
 /* Hairline bundles: many fine strands read as one silk ribbon. Many strands resolving into one is the idea. */
 const BANDS: [number, number, number][] = [[30, 250, 1], [290, 540, 0.8], [590, 720, 0.55]];
-const N_LISTEN = 16;
-const LISTEN_STRANDS = Array.from({ length: N_LISTEN }, (_, k) => {
-  const ph = (k - N_LISTEN / 2) * 0.32;
-  const amp = 0.45 + 0.55 * Math.sin((Math.PI * (k + 0.5)) / N_LISTEN);
-  let d = "M0 40";
-  for (let x = 6; x <= 1000; x += 6) {
-    const band = BANDS.find(([a0, z]) => x > a0 && x < z);
-    const g = band ? band[2] * Math.sin((Math.PI * (x - band[0])) / (band[1] - band[0])) : 0;
-    const y = 40 + 24 * g * amp * (Math.sin(x * 0.045 + ph) + 0.4 * Math.sin(x * 0.12 + 1 + ph * 1.6));
-    d += ` L${x} ${y.toFixed(1)}`;
-  }
-  return { d, o: 0.18 + 0.5 * Math.sin((Math.PI * (k + 0.5)) / N_LISTEN) };
-});
+/* Listening, after the reference: three layered mesh ribbons (white, blue, teal) flow across the line,
+   each a bundle of hairlines that swells with Brent's phrases, the lower ones softer, like depth. */
+const RIBBONS = [
+  { c: "#f2eee6", y: 33, amp: 22, f: 2.3, p: 0.4, w: 16, n: 22, o: 0.5 },
+  { c: "#8796ff", y: 41, amp: 18, f: 1.8, p: 2.1, w: 14, n: 20, o: 0.42 },
+  { c: "#5fc7b8", y: 50, amp: 13, f: 2.7, p: 3.6, w: 18, n: 20, o: 0.3 },
+];
+const LISTEN_STRANDS = RIBBONS.flatMap((r) =>
+  Array.from({ length: r.n }, (_, k) => {
+    const u = k / (r.n - 1) - 0.5;
+    let d = "";
+    for (let x = 0; x <= 1000; x += 5) {
+      const t = x / 1000;
+      const band = BANDS.find(([a0, z]) => x > a0 && x < z);
+      const g = band ? band[2] * Math.sin((Math.PI * (x - band[0])) / (band[1] - band[0])) : 0;
+      const env = (0.3 + 0.7 * g) * Math.pow(Math.sin(Math.PI * Math.min(1, Math.max(0, t))), 0.5);
+      const flow = Math.sin(2 * Math.PI * r.f * t + r.p) * 0.75 + Math.sin(2 * Math.PI * r.f * 2.1 * t + r.p * 1.7) * 0.25;
+      const twist = Math.sin(2 * Math.PI * 1.3 * t + r.p);
+      const y = r.y - r.amp * env * flow + r.w * u * twist * (0.5 + 0.5 * env);
+      d += `${x ? " L" : "M"}${x} ${y.toFixed(1)}`;
+    }
+    return { d, o: r.o * (0.35 + 0.65 * (1 - Math.abs(u) * 1.5)), c: r.c };
+  }),
+);
 const THINK_BASE: [number, number, number][] = [[14, 64, 50], [40, 16, 26], [66, 28, 34]];
 const THINK_STRANDS = THINK_BASE.flatMap(([a, b2, c], i) =>
   [-6, -3, 0, 3, 6].map((o) => ({
@@ -105,7 +116,7 @@ export function Thread({ state }: { state: ThreadState }) {
       <svg viewBox="0 0 1000 80" preserveAspectRatio="none">
         {state === "rest" ? <path className="t-main" d="M0 40 C 250 38.6, 500 41.4, 750 40 S 1000 40, 1000 40" /> : null}
         {state === "listen"
-          ? LISTEN_STRANDS.map((st, i) => <path key={i} className="t-hair" d={st.d} style={{ opacity: st.o }} />)
+          ? LISTEN_STRANDS.map((st, i) => <path key={i} className="t-hair t-mesh" d={st.d} style={{ opacity: st.o, stroke: st.c }} />)
           : null}
         {state === "think" ? (
           <>
