@@ -458,3 +458,14 @@
 .r4a.is-yourTurn .r4-letter-body { font-size: 28px; line-height: 1.38; }
 .r4a.is-yourTurn .r4a-split { grid-template-columns: 520px 1fr; gap: 64px; }
 .r4a.is-yourTurn .r4a-card { padding: 36px 44px; }
+
+/* =====================================================================================
+   Consistency pass (aesthetic-usability): one scale for every split screen in Daylight and Ember.
+   Statement 56px, supporting line 22px muted, commands 58px with the primary filled and the rest outlined.
+   ===================================================================================== */
+.r4a .r4a-split .r4-say, .r4c .r4c-split .r4-say { font-size: 56px; line-height: 1.06; }
+.r4a .r4a-split .r4-more, .r4c .r4c-split .r4-more { font-size: 22px; line-height: 1.5; color: var(--muted); max-width: 420px; }
+.r4a .r4-cmd, .r4c .r4-cmd { height: 58px; padding: 0 24px; font-size: 22px; }
+.r4c .r4-cmd:not(.is-primary) { background: none; box-shadow: inset 0 0 0 1.5px #dcd8d0; }
+.r4a .r4-cmd:not(.is-primary) { background: none; box-shadow: inset 0 0 0 1.5px rgba(255, 224, 196, 0.2); }
+.r4a .r4a-voice .r4-cmds { flex-wrap: wrap; gap: 10px; }
