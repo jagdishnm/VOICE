@@ -227,3 +227,4 @@
 .vcr-dev.vcr-dev-row.is-watch .dv-watch { margin-top: 78px; margin-bottom: 78px; }
 .vcr-rules.is-stack { display: grid; grid-template-columns: 1fr; gap: 28px; margin: 0 0 40px; padding: 0 0 0 48px; border-top: 0 !important; box-shadow: inset 1px 0 0 rgba(242,238,230,0.1); }
 .vcr-dev.vcr-dev-row { align-items: flex-start !important; }
+.vcr-dev-h + .vcr-dev.vcr-dev-row + .vcr-dev-h { margin-top: 40px; }

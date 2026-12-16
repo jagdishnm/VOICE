@@ -578,6 +578,29 @@ function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "a
           </>
         ) : null}
       </div>
+      {voice ? (
+        <>
+          <h3 className="vcr-dev-h">iPhone · the payment to Kestrel, a second request</h3>
+          <div className="vcr-dev vcr-dev-row">
+            <figure>
+              <R5Phone screen="pApprove" scale={0.6} look="ios" voice={voice} />
+              <figcaption className="vcr-cap"><b>1 · Read back in full</b><span>Payee, invoice, account and date, then “pay it”.</span></figcaption>
+            </figure>
+            <figure>
+              <R5Phone screen="pAuth" scale={0.6} look="ios" voice={voice} />
+              <figcaption className="vcr-cap"><b>2 · Is this Brent?</b><span>Unlocked Watch or Face ID. A voice alone is not proof.</span></figcaption>
+            </figure>
+            <figure>
+              <R5Phone screen="pSend" scale={0.6} look="ios" voice={voice} />
+              <figcaption className="vcr-cap"><b>3 · Paying</b><span>Not paid yet. Anyone can say “stop” to hold it.</span></figcaption>
+            </figure>
+            <figure>
+              <R5Phone screen="pDone" scale={0.6} look="ios" voice={voice} />
+              <figcaption className="vcr-cap"><b>4 · Paid</b><span>What the bank accepted, and where the receipt is filed.</span></figcaption>
+            </figure>
+          </div>
+        </>
+      ) : null}
       <div className="vcr-dev-bottom">
         <div>
       <h3 className="vcr-dev-h">Apple Watch · one decision at a time</h3>
@@ -588,7 +611,7 @@ function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "a
           </figure>
           <figure>
             <R5Watch screen="wasThatYou" scale={1.0} look="ios" voice={voice} />
-            <figcaption className="vcr-cap"><b>Pay Kestrel · a second request</b><span>Read back in full. Needs his unlocked Watch, otherwise Face ID on iPhone.</span></figcaption>
+            <figcaption className="vcr-cap"><b>Pay Kestrel</b><span>The same payment as on iPhone. Read back in full; his unlocked Watch confirms it’s him.</span></figcaption>
           </figure>
         </div>
         </div>

@@ -1310,3 +1310,6 @@
 /* Watch: one quiet line of context under the question, on every direction */
 .dv-wv-meta { margin: 4px 0 0 !important; font-size: 14px !important; line-height: 1.25; color: rgba(235,235,245,0.62) !important; }
 .dv-wv.is-day .dv-wv-meta, .dv-wv.is-emb .dv-wv-meta { text-align: center; }
+/* Payment: "Is this Brent?" waits like the approval, the signature still a quiet trace */
+.dv-sm.is-auth .dv-signmark .s-ink { stroke: rgba(242,238,230,0.24) !important; stroke-width: 2.4 !important; }
+.dv-sm.is-auth .dv-signmark .s-tick { stroke: transparent; }

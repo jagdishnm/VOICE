@@ -35,8 +35,15 @@ function SignMark({ className }: { className?: string }) {
 const TURN_TIDE = ["#3f97d6", "#4fc0b8", "#f0a24a", "#e2668c"];
 /** Reference-led voice screens: one soft gradient card, calm type, the presence glowing inside,
     and beneath it a single listening puck with the word to say. */
-type VStep = "vListen" | "approve" | "vSend" | "vDone";
-function VoiceCard({ voice, step }: { voice: Voice; step: VStep }) {
+type VStep = "vListen" | "approve" | "auth" | "vSend" | "vDone";
+/** The payment to Kestrel: a second request, read back in full, then proof it is Brent before anything moves. */
+const PAY: Record<Exclude<VStep, "vListen">, { t: string; s: string; say: string; quiet?: string }> = {
+  approve: { t: "Pay Kestrel $2,400?", s: "Invoice 2291 to Kestrel Studio, a verified payee. From checking ··4410, today. Read to you in full.", say: "pay it" },
+  auth: { t: "Is this Brent?", s: "Unlock your Watch, or look at your iPhone for Face ID. Nothing is paid yet.", say: "", quiet: "Nothing moves until it’s you." },
+  vSend: { t: "Paying Kestrel", s: "Not paid yet. Say “stop” to hold it.", say: "stop" },
+  vDone: { t: "Paid Kestrel", s: "Accepted by the bank at 9:44. Receipt filed to Kestrel · Invoices.", say: "", quiet: "It usually arrives in one business day." },
+};
+function VoiceCard({ voice, step, task = "sam" }: { voice: Voice; step: VStep; task?: "sam" | "pay" }) {
   const phase = step === "vListen" ? "listen" : step === "vSend" ? "think" : step === "vDone" ? "done" : "rest";
   const presence =
     voice === "sig" ? (step === "vDone" || step === "approve" ? <SignMark /> : <Thread state={step === "vSend" ? "think" : "listen"} />)
@@ -45,16 +52,20 @@ function VoiceCard({ voice, step }: { voice: Voice; step: VStep }) {
         : <Tide width={280} height={110} phase={phase === "rest" ? "listen" : phase} colors={TURN_TIDE} />
       )
     : <ContourHalo size={150} rings={11} phase={phase} />;
-  const copy = {
+  const samCopy: Record<VStep, { t: string; s: string; say: string; alt: string }> = {
+    auth: { t: "", s: "", say: "", alt: "" },
     vListen: { t: "“Reply to Sam. Tuesday works…”", s: "Listening", say: "stop", alt: "" },
     approve: { t: "Send to Sam?", s: "“Tuesday at 10 works.” With Signed letter.pdf. Read to you in full.", say: "send it", alt: "or “change” · “cancel”" },
     vSend: { t: "Sending to Sam", s: "Not sent yet. Say “stop” to hold it.", say: "stop", alt: "" },
     vDone: { t: "Sent to Sam", s: "Accepted by Gmail at 9:42. Filed to Sam · Letters. Opened: email can’t tell.", say: "", alt: "" },
-  }[step];
+  };
+  const pay = task === "pay" && step !== "vListen" ? PAY[step] : null;
+  const copy = pay ? { t: pay.t, s: pay.s, say: pay.say, alt: step === "approve" ? "or “change” · “cancel”" : "" } : samCopy[step];
+  const quiet = pay?.quiet ?? "I’ll tell you when Sam replies.";
   if (voice === "sig") {
-    const say = step === "approve" ? "send it" : step === "vDone" ? "" : "stop";
-    const t = { vListen: "“Reply to Sam. Tuesday works…”", approve: "Send to Sam?", vSend: "Sending to Sam", vDone: "Sent to Sam" }[step];
-    const sub = { vListen: "", approve: "“Tuesday at 10 works.” With Signed letter.pdf. Read to you in full.", vSend: "Not sent yet. Say “stop” to hold it.", vDone: "Accepted by Gmail at 9:42. Filed to Sam · Letters. Opened: email can’t tell." }[step];
+    const say = copy.say;
+    const t = copy.t;
+    const sub = step === "vListen" ? "" : copy.s;
     return (
       <div className={`dv-sm is-${step}`}>
         <div className="dv-sm-top">
@@ -66,7 +77,7 @@ function VoiceCard({ voice, step }: { voice: Voice; step: VStep }) {
           {step === "vListen" ? <div className="dv-sm-sign dv-sm-thread"><Thread state="listen" /><span className="dv-sm-base is-hidden" /></div> : <div className="dv-sm-sign"><SignMark /><span className="dv-sm-base" /></div>}
         </div>
         <div className="dv-sm-say">
-          {say ? <p>Say <b>“{say}”</b></p> : <p className="is-quiet">I’ll tell you when Sam replies.</p>}
+          {say ? <p>Say <b>“{say}”</b></p> : <p className="is-quiet">{quiet}</p>}
           {step === "approve" ? <span>or “change” · “cancel”</span> : null}
         </div>
       </div>
@@ -102,7 +113,7 @@ function VoiceCard({ voice, step }: { voice: Voice; step: VStep }) {
             <><i /><i /><i /><i /></>
           )}
         </span>
-        {copy.say ? <p className="dv-vr-say">Say <b>“{copy.say}”</b></p> : <p className="dv-vr-say is-quiet">I’ll tell you when Sam replies</p>}
+        {copy.say ? <p className="dv-vr-say">Say <b>“{copy.say}”</b></p> : <p className="dv-vr-say is-quiet">{quiet}</p>}
         {copy.alt ? <p className="dv-vr-alt">{copy.alt}</p> : null}
       </div>
     </div>
@@ -138,7 +149,7 @@ import "./devices.css";
 ---------------------------------------------------------------------------------------------- */
 
 type Look = "signature" | "console" | "auto" | "ios";
-export type PhoneScreen = "lock" | "lockDelivered" | "approve" | "delivered" | "vListen" | "vSend" | "vDone";
+export type PhoneScreen = "lock" | "lockDelivered" | "approve" | "delivered" | "vListen" | "vSend" | "vDone" | "pApprove" | "pAuth" | "pSend" | "pDone";
 export type WatchScreen = "approve" | "wasThatYou" | "check" | "delivered";
 
 function StatusBar() {
@@ -182,7 +193,7 @@ export function R5Phone({ screen, scale = 1, look = "signature", voice }: { scre
       <span className="dv-btn is-power" aria-hidden="true" />
       <span className="dv-btn is-camera" aria-hidden="true" />
       <div className="dv-glass">
-        <div className={`dv-screen is-${screen}`}>
+        <div className={`dv-screen is-${screen === "pApprove" || screen === "pAuth" ? "approve" : screen === "pSend" ? "vSend" : screen === "pDone" ? "vDone" : screen} is-${screen}`}>
           <StatusBar />
           <span className="dv-island" aria-hidden="true" />
           {screen === "lock" || screen === "lockDelivered" ? (
@@ -209,6 +220,8 @@ export function R5Phone({ screen, scale = 1, look = "signature", voice }: { scre
                 </span>
               </div>
             </div>
+          ) : (screen === "pApprove" || screen === "pAuth" || screen === "pSend" || screen === "pDone") && voice ? (
+            <VoiceCard voice={voice} task="pay" step={screen === "pApprove" ? "approve" : screen === "pAuth" ? "auth" : screen === "pSend" ? "vSend" : "vDone"} />
           ) : (screen === "vListen" || screen === "vSend" || screen === "vDone") && voice ? (
             <VoiceFlow voice={voice} step={screen} />
           ) : screen === "approve" && voice ? (
