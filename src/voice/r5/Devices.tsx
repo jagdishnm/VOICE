@@ -33,6 +33,48 @@ function SignMark({ className }: { className?: string }) {
 
 /** The approval exactly as each direction draws it on the ceiling, set inside an iOS app frame. */
 const TURN_TIDE = ["#3f97d6", "#4fc0b8", "#f0a24a", "#e2668c"];
+/** The other voice-only moments on iPhone: listening, the stop window, and the honest outcome. */
+function VoiceFlow({ voice, step }: { voice: Voice; step: "vListen" | "vSend" | "vDone" }) {
+  const presence = (phase: "listen" | "think" | "done" | "rest") =>
+    voice === "sig" ? (phase === "done" ? <SignMark /> : <Thread state={phase === "think" ? "think" : "listen"} />)
+    : voice === "day" ? <Tide width={300} height={130} phase={phase} colors={TURN_TIDE} />
+    : <ContourHalo size={120} rings={11} phase={phase} />;
+  if (step === "vListen")
+    return (
+      <div className={`dv-va is-${voice} is-listen`}>
+        <p className="dv-va-who">VOICE · listening</p>
+        <h2 className="dv-va-heard">“Reply to Sam. Tuesday works. <span>Send him the signed letter…</span>”</h2>
+        <div className="dv-va-presence" aria-hidden="true">{presence("listen")}</div>
+        <p className="dv-va-alt">Say “stop” at any time</p>
+      </div>
+    );
+  if (step === "vSend")
+    return (
+      <div className={`dv-va is-${voice} is-send`}>
+        <p className="dv-va-who">VOICE</p>
+        <h2 className="dv-va-say">Sending to Sam.</h2>
+        <p className="dv-va-count"><b>4</b><span>seconds to stop</span></p>
+        <div className="dv-va-presence" aria-hidden="true">{presence("think")}</div>
+        <p className="dv-va-prompt">Say <b>“stop”</b></p>
+        <p className="dv-va-alt">Anyone nearby can stop it</p>
+      </div>
+    );
+  return (
+    <div className={`dv-va is-${voice} is-done`}>
+      <p className="dv-va-who">VOICE</p>
+      <h2 className="dv-va-say">Sent, delivered and filed.</h2>
+      <ul className="dv-va-facts">
+        <li><i>✓</i>Sent by your mail service</li>
+        <li><i>✓</i>Delivered to Sam</li>
+        <li><i>✓</i>Filed in Correspondence</li>
+        <li className="is-unknown"><i>?</i>Opened · email can’t tell</li>
+      </ul>
+      <div className="dv-va-presence" aria-hidden="true">{presence("done")}</div>
+      <p className="dv-va-alt">I’ll tell you when Sam replies</p>
+    </div>
+  );
+}
+
 function ThemedApproval({ voice }: { voice: Voice }) {
   return (
     <div className={`dv-va is-${voice}`}>
@@ -74,7 +116,7 @@ import "./devices.css";
 ---------------------------------------------------------------------------------------------- */
 
 type Look = "signature" | "console" | "auto" | "ios";
-export type PhoneScreen = "lock" | "lockDelivered" | "approve" | "delivered";
+export type PhoneScreen = "lock" | "lockDelivered" | "approve" | "delivered" | "vListen" | "vSend" | "vDone";
 export type WatchScreen = "approve" | "wasThatYou" | "check" | "delivered";
 
 function StatusBar() {
@@ -145,6 +187,8 @@ export function R5Phone({ screen, scale = 1, look = "signature", voice }: { scre
                 </span>
               </div>
             </div>
+          ) : (screen === "vListen" || screen === "vSend" || screen === "vDone") && voice ? (
+            <VoiceFlow voice={voice} step={screen} />
           ) : screen === "approve" && voice ? (
             <ThemedApproval voice={voice} />
           ) : screen === "approve" ? (

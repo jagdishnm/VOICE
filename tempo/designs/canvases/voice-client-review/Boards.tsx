@@ -579,6 +579,22 @@ function DeviceBoard({ look, n, finish, className, ...p }: P & { look: Look | "a
           </figcaption>
         </figure>
       </div>
+      {voice ? (
+        <div className="vcr-dev vcr-dev-flow">
+          <figure>
+            <R5Phone screen="vListen" scale={0.76} look="ios" voice={voice} />
+            <figcaption className="vcr-cap"><b>iPhone · listening</b><span>His words appear as he speaks.</span></figcaption>
+          </figure>
+          <figure>
+            <R5Phone screen="vSend" scale={0.76} look="ios" voice={voice} />
+            <figcaption className="vcr-cap"><b>iPhone · time to stop</b><span>A real countdown; anyone can say “stop”.</span></figcaption>
+          </figure>
+          <figure>
+            <R5Phone screen="vDone" scale={0.76} look="ios" voice={voice} />
+            <figcaption className="vcr-cap"><b>iPhone · confirmed</b><span>Each fact, and what email can’t tell.</span></figcaption>
+          </figure>
+        </div>
+      ) : null}
       <div className="vcr-rules">
         <div>
           <b>Voice only</b>

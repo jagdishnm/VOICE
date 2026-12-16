@@ -598,3 +598,24 @@
 /* Watch, simplified */
 .dv-wplat ~ .dv-wmeta { display: none; }
 .dv-screen .dv-va-say { font-size: 38px !important; } .dv-screen .dv-va-letter { font-size: 22px !important; } .dv-screen .dv-va-meta { margin-top: 18px !important; font-size: 15px !important; } .dv-screen .dv-va-prompt { font-size: 26px !important; } .dv-screen .dv-va-alt { font-size: 16px !important; }
+
+/* Voice-only flow screens */
+.dv-screen .dv-va-heard { margin: 28px 0 0; font-size: 34px !important; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+.dv-va-heard span { opacity: 0.4; }
+.dv-va-count { margin: 34px 0 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.dv-va-count b { font-size: 96px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; color: var(--signal); }
+.dv-va-count span { font-size: 16px; opacity: 0.6; }
+.dv-va-facts { margin: 30px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; text-align: left; font-size: 20px; }
+.dv-va-facts li { display: flex; align-items: center; gap: 12px; }
+.dv-va-facts i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 14px; font-weight: 700; background: var(--signal); color: #fff; }
+.dv-va.is-sig .dv-va-facts i, .dv-va.is-emb .dv-va-facts i { color: #1a0a04; }
+.dv-va-facts li.is-unknown { opacity: 0.55; }
+.dv-va-facts li.is-unknown i { background: none; box-shadow: inset 0 0 0 1.5px currentColor; color: inherit; }
+.dv-va.is-sig .dv-va-presence .r5-thread { width: 280px; height: 70px; color: #f2eee6; }
+.dv-va.is-sig .dv-va-presence .r5-thread svg { height: 70px; }
+.dv-screen .dv-va-facts { margin-top: 34px !important; gap: 16px !important; } .dv-screen .dv-va-count { margin-top: 40px !important; } .dv-screen .dv-va-count span { margin-top: 6px; }
+.vcr-acc-sig .dv-phone.is-ios .dv-screen:is(.is-vListen, .is-vSend, .is-vDone) { --text: #f2eee6; background: #0e0e0d; }
+.vcr-acc-emb .dv-phone.is-ios .dv-screen:is(.is-vListen, .is-vSend, .is-vDone) { --text: #f7eee6; background: #0c0806; }
+.vcr-acc-day .dv-phone.is-ios .dv-screen:is(.is-vListen, .is-vSend, .is-vDone) { background: #f6f1ea; }
+.dv-va.is-sig .dv-va-presence .r5-thread { color: #f2eee6 !important; }
+.dv-va-facts li.is-unknown i { color: currentColor !important; }

@@ -209,3 +209,5 @@
 
 /* Device board: phones and watches at a calmer relative scale, bottoms aligned */
 .vcr-dev { align-items: flex-end; justify-content: space-around; gap: 24px; }
+
+.vcr-dev.vcr-dev-flow { justify-content: flex-start; gap: 56px; margin-top: 64px; }
