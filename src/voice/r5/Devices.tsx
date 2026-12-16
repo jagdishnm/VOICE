@@ -12,7 +12,7 @@ import "./devices.css";
    and every action can also be spoken. No approval needs a precise or timed gesture.
 ---------------------------------------------------------------------------------------------- */
 
-type Look = "signature" | "console" | "auto";
+type Look = "signature" | "console" | "auto" | "ios";
 export type PhoneScreen = "lock" | "lockDelivered" | "approve" | "delivered";
 export type WatchScreen = "approve" | "wasThatYou" | "check" | "delivered";
 
@@ -43,7 +43,7 @@ function StatusBar() {
 function AppIcon({ look }: { look: Look }) {
   return (
     <span className="dv-appicon" aria-hidden="true">
-      <VoiceMark size={22} tick={look === "console" ? "#5b9bff" : look === "auto" ? "var(--signal)" : "#ff5c39"} />
+      <VoiceMark size={22} tick={look === "console" ? "#5b9bff" : look === "ios" ? "#0a84ff" : look === "auto" ? "var(--signal)" : "#ff5c39"} />
     </span>
   );
 }

@@ -179,3 +179,13 @@
 .dv-ios-msg { font-size: 22px; line-height: 1.38; }
 .dv-ios-group > li { font-size: 18px; min-height: 54px; }
 .dv-ios-head h2 { font-size: 36px; }
+
+/* ---------- Standard iOS / watchOS appearance (no product theme) ---------- */
+.dv-phone.is-ios, .dv-watch.is-ios { --sys: -apple-system, "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif; --app: var(--sys); }
+.dv-phone.is-ios { --frame: #8f8a84; --frame-hi: #c9c4bd; --ground: #f2f2f7; --wall: #f2f2f7; --text: #000000; --muted: rgba(60, 60, 67, 0.6); --signal: #007aff; --on-signal: #ffffff; --card: #ffffff; --hair: rgba(60, 60, 67, 0.16); --paper: #ffffff; --paper-ink: #000000; --paper-muted: rgba(60, 60, 67, 0.6); }
+.dv-phone.is-ios .dv-screen.is-lock { --text: #ffffff; --muted: rgba(255, 255, 255, 0.72); --card: rgba(58, 58, 64, 0.62); --hair: rgba(255, 255, 255, 0.08); background: linear-gradient(170deg, #2c3e57 0%, #1a2433 45%, #0d1118 100%); }
+.dv-phone.is-ios .dv-screen.is-lock .dv-notif { -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+.dv-phone.is-ios .dv-ios-kicker { color: rgba(60, 60, 67, 0.6); }
+.dv-phone.is-ios .dv-ios-kicker i { background: #007aff; }
+.dv-phone.is-ios .dv-ios-listen i { background: #007aff; }
+.dv-watch.is-ios { --case: #1d1d1f; --case-hi: #48484a; --band: #1c1c1e; --band-hi: #2c2c2e; --text: #ffffff; --muted: rgba(235, 235, 245, 0.6); --signal: #0a84ff; --on-signal: #ffffff; }
