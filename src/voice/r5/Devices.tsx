@@ -35,27 +35,15 @@ function SignMark({ className }: { className?: string }) {
 const TURN_TIDE = ["#3f97d6", "#4fc0b8", "#f0a24a", "#e2668c"];
 /** Reference-led voice screens: one soft gradient card, calm type, the presence glowing inside,
     and beneath it a single listening puck with the word to say. */
-/** Signature's listening mark: his voice written as one fine line of ink, the pen still moving. */
-const INK_VOICE = (() => {
-  const pts: string[] = [];
-  const W = 250;
-  for (let i = 0; i <= 125; i++) {
-    const x = i * 2;
-    const t = x / W;
-    const env = Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.02)), 0.7) * (0.35 + 0.65 * Math.abs(Math.sin(t * 7.2 + 0.4)));
-    const y = 50 + env * 30 * Math.sin(x * 0.1 + Math.sin(x * 0.023) * 1.6);
-    pts.push(`${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(2)}`);
-  }
-  return pts.join(" ");
-})();
+/** Signature's listening mark: a live waveform, the newest sound in vermilion. */
 function InkVoice() {
+  // A proper live waveform: rounded bars, louder in the middle of the phrase, quiet at the edges.
+  const H = [6, 10, 18, 28, 20, 34, 46, 30, 52, 38, 24, 44, 58, 40, 26, 36, 22, 14, 20, 10, 6];
   return (
     <svg className="dv-ink-voice" viewBox="0 0 340 100" aria-hidden="true">
-      <defs><linearGradient id="ivFade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#f2eee6" stopOpacity="0" /><stop offset="0.35" stopColor="#f2eee6" stopOpacity="0.9" /><stop offset="1" stopColor="#f2eee6" /></linearGradient></defs>
-      <line x1="262" y1="50" x2="340" y2="50" className="iv-rest" />
-      <path d={INK_VOICE} className="iv-ink" stroke="url(#ivFade)" />
-      <circle cx="252" cy="50" r="10" className="iv-glow" />
-      <circle cx="252" cy="50" r="4.2" className="iv-nib" />
+      {H.map((h, i) => (
+        <rect key={i} x={i * 13} y={50 - h / 2} width="6" height={h} rx="3" className={i >= 17 ? "iv-bar is-live" : "iv-bar"} />
+      ))}
     </svg>
   );
 }
