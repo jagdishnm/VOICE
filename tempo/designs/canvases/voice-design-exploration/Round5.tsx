@@ -33,20 +33,6 @@ export function R5Landscape({ className, style }: P) {
           </div>
         ))}
       </div>
-      <div className="r5b-own">
-        <div>
-          <b>A line, not an orb</b>
-          <span>One horizontal line across the ceiling carries every state: Brent’s voice, the work, the stops, the signature.</span>
-        </div>
-        <div>
-          <b>A voice in type</b>
-          <span>One typeface, Atkinson Hyperlegible Next, made for low vision. VOICE speaks in SemiBold; Brent’s words are Regular and quoted. No serif anywhere; the letter is set on paper in the same face.</span>
-        </div>
-        <div>
-          <b>One colour, one meaning</b>
-          <span>Night, bone and stone. Vermilion appears only when something is waiting for Brent’s yes, so it can never be ignored.</span>
-        </div>
-      </div>
     </div>
   );
 }

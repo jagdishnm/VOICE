@@ -118,3 +118,5 @@
 .dv-band { width: 152px; margin-left: -76px; height: 120px; }
 .dv-band.is-top { top: -78px; } .dv-band.is-bottom { bottom: -78px; }
 .dv-watch { margin: 78px 14px 78px 0; }
+.dv-wcheck.is-wait { color: var(--muted) !important; }
+.dv-wfoot { margin-top: auto !important; font-size: 16px !important; color: var(--text) !important; text-align: left !important; }

@@ -650,7 +650,7 @@ function SceneBody({ screen, s, look }: { screen: R4Screen; s: Scene; look: Look
   if (screen === "message") return <R5Chat />;
   if (screen === "permissions") return <R5Access />;
   if (screen === "away") return <R5Away look={look} />;
-  if (screen === "notSure") return <R5Watch screen="wasThatYou" scale={1.45} look={look} />;
+  if (screen === "notSure") return <R5Watch screen="check" scale={1.2} look={look} />;
   return <SceneObject obj={s.obj} />;
 }
 

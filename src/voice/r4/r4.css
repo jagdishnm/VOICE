@@ -230,7 +230,7 @@
 .r4b .r4-letter-body { font-size: 27px; line-height: 1.35; margin: 16px 0; padding-left: 68px; }
 .r4b .r4-letter footer { padding-left: 68px; }
 .r4b .r4-av { background: var(--raised); color: var(--text); }
-.r4b .r4-badge { background: rgba(160, 148, 255, 0.18); color: #c6beff; }
+.r4b .r4-badge { background: rgba(79, 216, 160, 0.14); color: #8fe8c3; }
 .r4b .r4-letter ins { background: var(--accent); color: #0b0c18; }
 .r4b .r4-now { text-decoration-color: var(--accent); }
 .r4b .r4-steps li { background: var(--panel); padding: 18px 22px; border-radius: 18px; max-width: 900px; }
@@ -278,7 +278,7 @@
 .r4c-v1 { position: absolute; z-index: 1; left: -36px; top: -72px; width: 960px; height: 220px; padding: 18px 28px; border-radius: 26px; background: rgba(255, 255, 255, 0.6); box-shadow: 0 0 0 1px rgba(20, 22, 27, 0.08), 0 2px 6px rgba(20, 22, 27, 0.05); transform: rotate(-2.5deg); font-size: 18px; font-weight: 600; color: var(--faint); }
 .r4c .r4-letter-body { font-family: var(--read); font-size: 36px; line-height: 1.22; }
 .r4c .r4-av { background: #ffe2d4; color: var(--text); }
-.r4c .r4-badge { background: #f1eefe; color: #4b3cc9; }
+.r4c .r4-badge { background: #e4f0f9; color: #14558f; }
 .r4c.tone-turn .r4-badge { background: #fde9f1; color: #a51d5c; }
 .r4c .r4-letter ins { background: #ffe1a6; color: var(--text); }
 .r4c .r4-now { text-decoration-color: var(--o2); }
@@ -333,3 +333,11 @@
 
 /* Archive house rules: sentence case, no tracked labels. */
 .r4b-mark { letter-spacing: 0; }
+
+/* Clean-up pass: Ember keeps its three commands on one line */
+.r4a-voice .r4-cmds { flex-wrap: nowrap; gap: 10px; }
+.r4a-voice .r4-cmd { padding: 0 22px; font-size: 24px; }
+.r4a-voice .r4-cmds { flex-wrap: wrap; }
+.r4a-voice .r4-cmds .r4-hint { flex-basis: 100%; margin-top: 8px; }
+/* No cards inside cards: ruled decision rows in Ember and Daylight */
+.r4a .r4-dec, .r4c .r4-dec { background: none !important; border-radius: 0; padding: 18px 0; border-bottom: 1px solid var(--line); }

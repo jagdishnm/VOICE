@@ -71,7 +71,7 @@ export default function VoiceDesignExplorationCanvas() {
       <Storyboard id="TeamIdeas" name="Archive · From the team’s explorations" component={TeamIdeas} layout={{ x: 1600, y: 0 }} />
       <Storyboard id="Research" name="Archive · What competitors do" component={Research} layout={{ x: 3200, y: 0 }} />
       <Storyboard id="System" name="Archive · Five states" component={System} layout={{ x: 4800, y: 0 }} />
-      <Storyboard id="VoiceConcepts" name="Voice concepts · one per variation" component={VoiceConcepts} layout={{ x: 6400, y: 0 }} />
+      <Storyboard id="VoiceConcepts" name="Voice concepts · one per variation" component={VoiceConcepts} layout={{ x: 8000, y: 0 }} />
 
       <Storyboard id="DirA" name="Round 1 · Read-back · direction" component={DirA} layout={{ x: 0, y: 1100 }} />
       <Storyboard id="Rest" name="A · Resting" component={Rest} layout={{ x: 1600, y: 1100 }} />

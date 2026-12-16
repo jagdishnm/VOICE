@@ -14,7 +14,7 @@ import "./devices.css";
 
 type Look = "signature" | "console";
 export type PhoneScreen = "lock" | "approve" | "delivered";
-export type WatchScreen = "approve" | "wasThatYou" | "delivered";
+export type WatchScreen = "approve" | "wasThatYou" | "check" | "delivered";
 
 function StatusBar() {
   return (
@@ -156,7 +156,7 @@ export function R5Phone({ screen, scale = 1, look = "signature" }: { screen: Pho
 
 export function R5Watch({ screen, scale = 1, look = "signature" }: { screen: WatchScreen; scale?: number; look?: Look }) {
   return (
-    <div className={`dv-watch is-${look}`} style={{ zoom: scale }} role="img" aria-label={`Apple Watch Series 10 showing VOICE, ${screen === "approve" ? "send to Sam" : screen === "wasThatYou" ? "payment, waiting for your spoken yes" : "delivered"}`}>
+    <div className={`dv-watch is-${look}`} style={{ zoom: scale }} role="img" aria-label={`Apple Watch Series 10 showing VOICE, ${screen === "approve" ? "send to Sam" : screen === "wasThatYou" ? "payment, waiting for your spoken yes" : screen === "check" ? "payment, waiting to confirm it is Brent" : "delivered"}`}>
       <span className="dv-band is-top" aria-hidden="true" />
       <span className="dv-band is-bottom" aria-hidden="true" />
       <span className="dv-crown" aria-hidden="true" />
@@ -164,7 +164,7 @@ export function R5Watch({ screen, scale = 1, look = "signature" }: { screen: Wat
       <div className="dv-case">
         <div className={`dv-wscreen is-${screen}`}>
           <header className="dv-wbar">
-            <b className={screen === "delivered" ? "is-done" : ""}>{screen === "approve" ? "Your turn" : screen === "wasThatYou" ? "Payment" : "Done"}</b>
+            <b className={screen === "delivered" ? "is-done" : ""}>{screen === "approve" ? "Your turn" : screen === "wasThatYou" || screen === "check" ? "Payment" : "Done"}</b>
             <span>9:41</span>
           </header>
           {screen === "approve" ? (
@@ -175,6 +175,16 @@ export function R5Watch({ screen, scale = 1, look = "signature" }: { screen: Wat
                 Send it
               </button>
               <small>Or say “send it”</small>
+            </>
+          ) : screen === "check" ? (
+            <>
+              <h3>Is this you, Brent?</h3>
+              <p>Pay Kestrel $2,400</p>
+              <p className="dv-wcheck is-wait">
+                <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeDasharray="2.4 2.2" /></svg>
+                Waiting for your Watch
+              </p>
+              <small className="dv-wfoot">Nothing is paid yet</small>
             </>
           ) : screen === "wasThatYou" ? (
             <>

@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { SCENES, Letter, Decisions } from "../../../../src/voice/r4/scenes";
+import { SCENES, Letter, Decisions, Commands } from "../../../../src/voice/r4/scenes";
 import type { R4Screen } from "../../../../src/voice/r4/scenes";
 import { Signature, StatusMark, TheLine, Thread, type Look, type ThreadState } from "../../../../src/voice/r5/Signature";
 import { CoreJourney } from "../../../../src/voice/r5/Prototype";
@@ -24,8 +24,8 @@ function Board({ n, title, lede, wide, children, className, style }: P & { n: st
 
 function Thumb({ scale, children }: { scale: number; children: ReactNode }) {
   return (
-    <div className="vcr-thumb" style={{ width: 1440 * scale, height: 900 * scale }}>
-      <div style={{ zoom: scale }}>{children}</div>
+    <div className="vcr-thumb" style={{ width: 1440 * scale, height: 900 * scale, flex: "none", overflow: "hidden" }}>
+      <div style={{ zoom: scale, width: 1440, height: 900 }}>{children}</div>
     </div>
   );
 }
@@ -194,7 +194,7 @@ export function Foundations(p: P) {
                 <b>Radius</b> 12 paper · 14 rows · 28 surfaces · pills for actions.
               </span>
               <span>
-                <b>Elevation</b> Only the paper casts a shadow. No glows, no gradients.
+                <b>Elevation</b> Nothing floats at rest: the paper is one tone step from night. No glows, no gradients.
               </span>
             </div>
           </div>
@@ -264,10 +264,10 @@ export function Components(p: P) {
         <section>
           <header>
             <b>Approval summary (the paper)</b>
-            <span>The exact recipient, words, attachment and destination. The only light object. Variants: waiting, reading, version 2, draft.</span>
+            <span>The exact recipient, words, attachment and destination: the only light object. Variants: waiting, reading, version 2, draft.</span>
           </header>
           <div className="vcr-demo">
-            <div className="r5-sheet" style={{ zoom: 0.55, width: 740 }}>
+            <div className="r5-sheet" style={{ zoom: 0.74, width: 740 }}>
               <Letter mode="changed" />
             </div>
           </div>
@@ -275,15 +275,10 @@ export function Components(p: P) {
         <section>
           <header>
             <b>Spoken action control</b>
-            <span>Vermilion only for a spoken yes. Bone for a safety action like Stop. Outline for everything else. Always also sayable.</span>
+            <span>One “Say” for the group, every word quoted. Vermilion only for a spoken yes; outline for everything else.</span>
           </header>
-          <div className="vcr-demo">
-            <span className="r4-cmd is-spoken is-primary">
-              <small>Say</small>“Send it”
-            </span>
-            <span className="r4-cmd is-primary">Stop</span>
-            <span className="r4-cmd">Change</span>
-            <span className="r4-cmd is-off">Unavailable</span>
+          <div className="vcr-demo r5 tone-turn">
+            <Commands cmds={[{ word: "Send it", spoken: true, primary: true }, { word: "Change", spoken: true }, { word: "Cancel", spoken: true }]} />
           </div>
         </section>
         <section>
@@ -320,7 +315,7 @@ export function Components(p: P) {
         <section>
           <header>
             <b>Brief item</b>
-            <span>One decision per row, numbered so Brent can say “one” or the name. Not for things that can wait.</span>
+            <span>One decision per row, each with the words that start it. Things that can wait stay on one quiet line.</span>
           </header>
           <div style={{ zoom: 0.8 }}>
             <Decisions />
@@ -429,11 +424,11 @@ export function E5Timeout(p: P) { return <Screen {...p} screen="timeout" look="c
 const BORROW = [
   ["Keep from Signature", "One decision at a time, the paper approval, the signature line, outcome stations, the calm resting room."],
   ["Borrow from Console", "Task organisation and status clarity: “2 more waiting”, a contextual switcher Brent asks for, honest stops per task."],
-  ["Leave behind", "A permanent sidebar and dashboard density. Lying down, every extra panel is something Brent has to process."],
+  ["Leave behind", "Status chrome on every screen. Lying down, every extra bar or label is something Brent has to process."],
 ];
 export function Recommendation(p: P) {
   return (
-    <Board {...p} n="09 — Recommendation" title="Build Signature. Borrow Console’s order, not its dashboard." lede="Signature is the more distinctive, calmer and more readable foundation for an overhead screen. The differentiator isn’t the line or the dot clock; it’s that VOICE never acts on an assumption and always proves what happened.">
+    <Board {...p} n="09 — Recommendation" title="Build Signature. Borrow Console’s order, not its dashboard." lede="Signature is the more distinctive, calmer and more readable foundation for an overhead screen. The differentiator isn’t the line itself; it’s that VOICE never acts on an assumption and always proves what happened.">
       <div className="vcr-pr vcr-rec">
         {BORROW.map(([t, d]) => (
           <div key={t}>
@@ -442,7 +437,11 @@ export function Recommendation(p: P) {
           </div>
         ))}
       </div>
-      <p className="vcr-note">Next: test the five voice scenarios with Brent (send, maybe later, change, misheard word, stop) using a scripted voice prototype. The clickable journey here is a simulation: clicks stand in for his voice.</p>
+      <div className="vcr-next">
+        <b>Next step</b>
+        <p>Test the five voice scenarios with Brent (send, maybe later, change, misheard word, stop) on a real overhead screen with a scripted voice prototype.</p>
+        <span>The clickable journey on this canvas is a simulation: clicks stand in for his voice.</span>
+      </div>
     </Board>
   );
 }
@@ -637,7 +636,7 @@ export function Recovery(p: P) {
   return (
     <Board {...p} wide="is-xwide" n="11 — When things go wrong" title="Never a completed state for a job that’s only partly done." lede="Each failure says what happened, what didn’t, and one spoken way forward. The outcome stations only show a tick where a service confirmed it. Every one is a full ceiling screen in both directions (rows 13 and 14).">
       <div className="vcr-rec5">
-        {RECOVER.map(([t, say, st, next], i) => (
+        {RECOVER.map(([t, , st, next], i) => (
           <section key={t}>
             <div className="vcr-rec-mini" aria-hidden="true">
               <div style={{ zoom: 0.258 }}>
@@ -645,7 +644,6 @@ export function Recovery(p: P) {
               </div>
             </div>
             <b>{t}</b>
-            <p>{say}</p>
             <small>{st}</small>
             <em>{next}</em>
           </section>
