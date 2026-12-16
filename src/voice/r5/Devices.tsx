@@ -36,6 +36,17 @@ const TURN_TIDE = ["#3f97d6", "#4fc0b8", "#f0a24a", "#e2668c"];
 /** Reference-led voice screens: one soft gradient card, calm type, the presence glowing inside,
     and beneath it a single listening puck with the word to say. */
 type VStep = "vListen" | "approve" | "auth" | "vSend" | "vDone";
+/** Email read-back after Notion Mail and Outlook: who it goes to, the words themselves, the file as a chip. */
+function MailRows() {
+  return (
+    <div className="dv-mail">
+      <p className="dv-mail-to"><span>To</span>Sam Whitfield</p>
+      <blockquote className="dv-mail-body">“Tuesday works. Let’s meet at 10 in my office.”</blockquote>
+      <p className="dv-mail-file"><i>PDF</i><span><b>Signed letter to the board</b><small>2 pages · signed Dec 14</small></span></p>
+      <p className="dv-pay-note">Read to you in full</p>
+    </div>
+  );
+}
 /** Payment read-back as a short ledger: amount first, then one fact per row, the payee marked verified. */
 function PayRows() {
   const rows: [string, string, boolean?][] = [
@@ -94,7 +105,7 @@ function VoiceCard({ voice, step, task = "sam" }: { voice: Voice; step: VStep; t
       <div className={`dv-sm is-${step}`}>
         <div className="dv-sm-top">
           <h2 className="dv-sm-title">{t}</h2>
-          {pay && step === "approve" ? <PayRows /> : sub ? <p className="dv-sm-sub">{sub}</p> : null}
+          {pay && step === "approve" ? <PayRows /> : step === "approve" ? <MailRows /> : sub ? <p className="dv-sm-sub">{sub}</p> : null}
           {step === "vSend" ? <span className="dv-sm-bar" aria-label="Sending, still possible to hold"><i /></span> : null}
         </div>
         <div className="dv-sm-mark" aria-hidden="true">
@@ -113,7 +124,7 @@ function VoiceCard({ voice, step, task = "sam" }: { voice: Voice; step: VStep; t
         <div className="dv-vr-text">
           {copy.s && step === "vListen" ? <p className="dv-vr-kick">{copy.s}</p> : null}
           <h2 className="dv-vr-title">{copy.t}</h2>
-          {pay && step === "approve" ? <PayRows /> : copy.s && step !== "vListen" ? <p className="dv-vr-sub">{copy.s}</p> : null}
+          {pay && step === "approve" ? <PayRows /> : step === "approve" ? <MailRows /> : copy.s && step !== "vListen" ? <p className="dv-vr-sub">{copy.s}</p> : null}
         </div>
         <div className="dv-vr-orb" aria-hidden="true">
           {voice === "sig" ? (
