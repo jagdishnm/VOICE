@@ -1197,3 +1197,26 @@
 .dv-sm-say b { font-weight: 600; color: #ff5c39; }
 .dv-sm-say p.is-quiet { font-size: 19px; font-weight: 500; }
 .dv-sm-say span { font-size: 17px; color: rgba(242,238,230,0.45); }
+
+/* =====================================================================================
+   Daylight polish: an even, luminous light (conic colour with a white core) instead of
+   blotchy blobs; a whisper of morning in the background; readable quiet lines.
+   ===================================================================================== */
+.vcr-acc-day .dv-phone.is-ios .dv-screen:is(.is-approve, .is-vListen, .is-vSend, .is-vDone) { background: linear-gradient(180deg, #ffffff 0%, #fbfbfd 55%, #f4f5fa 100%) !important; }
+.dv-vr.is-day { background: transparent !important; }
+.dv-vr.is-day .dv-vr-orb::before { width: 230px !important; height: 230px !important; opacity: 0.72 !important; filter: blur(30px) !important;
+  background: radial-gradient(circle, rgba(255,255,255,0.95) 0 16%, rgba(255,255,255,0) 44%), conic-gradient(from 210deg, #8fc2ff, #b9a8ff, #ff9fc6, #ffc996, #9fe3d4, #8fc2ff) !important; }
+.dv-vr.is-day .dv-vr-orb::after { content: ""; position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.7), rgba(255,255,255,0) 70%); filter: blur(10px); }
+.dv-vr.is-day .dv-vr-orb svg.vf-tide { z-index: 1; width: 176px !important; height: 66px !important; }
+.dv-vr.is-day.is-vDone .dv-vr-orb::before { opacity: 0.5 !important; }
+.dv-day-tick { z-index: 1; width: 72px; height: 72px; background: #fff; box-shadow: 0 0 0 1px rgba(192,38,109,0.12), 0 10px 30px rgba(192,38,109,0.16); }
+.dv-vr.is-day .dv-vr-kick { color: #c0266d !important; font-weight: 600; font-size: 15px !important; letter-spacing: 0.02em; }
+.dv-vr.is-day .dv-vr-title { color: #1d1d1f; }
+.dv-vr.is-day .dv-vr-sub { color: #6e6e73 !important; }
+.dv-vr.is-day .dv-vr-alt { color: #6e6e73 !important; font-size: 17px !important; }
+.dv-vr.is-day .dv-vr-say.is-quiet { font-size: 19px !important; color: #6e6e73 !important; }
+
+/* Watch: the same even light, smaller */
+.vcr-acc-day .dv-wv-presence::before { width: 96px !important; height: 96px !important; opacity: 0.55; filter: blur(16px) !important;
+  background: radial-gradient(circle, rgba(255,255,255,0.5) 0 14%, rgba(255,255,255,0) 44%), conic-gradient(from 210deg, #8fc2ff, #b9a8ff, #ff9fc6, #ffc996, #9fe3d4, #8fc2ff) !important; }
+.vcr-acc-day .dv-wv-presence svg.vf-tide { width: 104px !important; height: 40px !important; }
