@@ -501,10 +501,10 @@ export function Folio({ mode }: { mode: FolioMode }) {
 type Conv = { k: string; c: string; g: string; st: "verified" | "diverge" | "open"; src: string; q: string };
 const CONV: Conv[] = [
   { k: "Fee", c: "$4,500 a month", g: "$4,500 a month", st: "verified", src: "Contract, clause 4.1", q: "“a monthly fee of $4,500”" },
-  { k: "Company", c: "Northwind Ltd", g: "Northwind Ltd", st: "verified", src: "Arizona Corporation Commission", q: "Entity 23104455, active" },
-  { k: "Notice", c: "90 days", g: "60 days", st: "diverge", src: "Contract, clause 7.2", q: "“ninety (90) days’ written notice”" },
-  { k: "Sales tax", c: "Excluded", g: "Excluded", st: "open", src: "No evidence", q: "Not in the contract or your files" },
-  { k: "Schedule 2", c: "Not attached", g: "Not attached", st: "open", src: "Missing", q: "Named in clause 3, not attached" },
+  { k: "Company", c: "Northwind Ltd", g: "Northwind Ltd", st: "verified", src: "State register", q: "Active, entity 23104455" },
+  { k: "Notice", c: "90 days", g: "60 days", st: "diverge", src: "Contract, clause 7.2", q: "“ninety (90) days”" },
+  { k: "Sales tax", c: "Excluded", g: "Excluded", st: "open", src: "No evidence", q: "Not in contract or files" },
+  { k: "Schedule 2", c: "Not attached", g: "Not attached", st: "open", src: "Missing", q: "Named in clause 3" },
 ];
 function ConvPaths({ st }: { st: Conv["st"] }) {
   return (
@@ -547,7 +547,7 @@ export function Convergence() {
         <div key={r.k} className={`r5-conv-row is-${r.st}`}>
           <div className="r5-conv-k">
             <b>{r.k}</b>
-            <small>{r.c === r.g ? `Both read: ${r.c}` : `${r.c} · ${r.g}`}</small>
+            <small>{r.c === r.g ? r.c : `${r.c} · ${r.g}`}</small>
           </div>
           <ConvPaths st={r.st} />
           <span className="r5-conv-src">
@@ -556,11 +556,6 @@ export function Convergence() {
           </span>
         </div>
       ))}
-      <p className="r5-conv-key">
-        <span><i className="k-v" />Converged and verified</span>
-        <span><i className="k-d" />Divergent</span>
-        <span><i className="k-o" />Unresolved: agreement alone never closes a thread</span>
-      </p>
     </div>
   );
 }

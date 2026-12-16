@@ -840,3 +840,7 @@
 .r5-ed-cols .is-done { opacity: 0.72; }
 .r5-ed-cols .is-done .r5-ed-item span { font-size: 18px; }
 .r5-ed-cols .is-done .r5-ed-item { align-items: center; }
+
+/* Convergence map, decluttered: no key, one-line evidence, more air per row */
+.r5-conv-src { white-space: nowrap; }
+.r5-conv-src small { white-space: nowrap; }
