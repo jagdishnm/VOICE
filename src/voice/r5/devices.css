@@ -827,3 +827,4 @@
 /* Ember countdown: number on the hearth, ember centre hidden behind it */
 .dv-va.is-emb.is-send .dv-va-count { top: 48% !important; }
 .dv-va.is-emb.is-send .dv-va-count b { display: grid; place-items: center; width: 96px; height: 96px; margin: 0 auto; border-radius: 50%; background: #0c0806; font-size: 64px !important; }
+.dv-wv-presence { height: 40px !important; margin-bottom: 10px; } .dv-wv-presence svg.vf-halo { width: 40px !important; height: 40px !important; } .dv-wv-presence .dv-signmark.is-watch { height: 34px !important; } .dv-wv-presence svg.vf-tide { height: 50px !important; }
