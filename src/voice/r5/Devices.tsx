@@ -25,8 +25,8 @@ function MiniSilk() {
 function SignMark({ className }: { className?: string }) {
   return (
     <svg className={`dv-signmark ${className ?? ""}`} viewBox="0 0 260 72" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <path className="s-ink" d="M 22 60 C 26 42, 30 24, 35 10 C 62 4, 70 25, 41 33 C 80 33, 82 62, 37 59 C 29 58, 25 56, 31 54 C 52 52, 60 40, 70 44 C 78 48, 72 56, 80 55 C 90 54, 94 42, 102 44 C 110 46, 104 56, 114 56 C 124 56, 128 38, 136 40 C 142 42, 138 56, 148 56 C 160 56, 166 30, 172 30 C 176 30, 172 54, 182 54 C 192 54, 200 49, 208 50" />
-      <path className="s-tick" d="M 208 50 L 220 60 L 246 20" />
+      <path className="s-ink" pathLength={100} d="M 22 60 C 26 42, 30 24, 35 10 C 62 4, 70 25, 41 33 C 80 33, 82 62, 37 59 C 29 58, 25 56, 31 54 C 52 52, 60 40, 70 44 C 78 48, 72 56, 80 55 C 90 54, 94 42, 102 44 C 110 46, 104 56, 114 56 C 124 56, 128 38, 136 40 C 142 42, 138 56, 148 56 C 160 56, 166 30, 172 30 C 176 30, 172 54, 182 54 C 192 54, 200 49, 208 50" />
+      <path className="s-tick" pathLength={100} d="M 208 50 L 220 60 L 246 20" />
     </svg>
   );
 }
@@ -63,7 +63,7 @@ function VoiceCard({ voice, step }: { voice: Voice; step: VStep }) {
           {step === "vSend" ? <span className="dv-sm-bar" aria-label="4 seconds to stop"><i /></span> : null}
         </div>
         <div className="dv-sm-mark" aria-hidden="true">
-          {step === "vListen" ? <Thread state="listen" /> : step === "vDone" ? <SignMark /> : null}
+          {step === "vListen" ? <Thread state="listen" /> : <div className="dv-sm-sign"><SignMark /><span className="dv-sm-base" /></div>}
         </div>
         <div className="dv-sm-say">
           {say ? <p>Say <b>“{say}”</b></p> : <p className="is-quiet">I’ll tell you when Sam replies.</p>}

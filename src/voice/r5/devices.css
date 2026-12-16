@@ -1220,3 +1220,28 @@
 .vcr-acc-day .dv-wv-presence::before { width: 96px !important; height: 96px !important; opacity: 0.55; filter: blur(16px) !important;
   background: radial-gradient(circle, rgba(255,255,255,0.5) 0 14%, rgba(255,255,255,0) 44%), conic-gradient(from 210deg, #8fc2ff, #b9a8ff, #ff9fc6, #ffc996, #9fe3d4, #8fc2ff) !important; }
 .vcr-acc-day .dv-wv-presence svg.vf-tide { width: 104px !important; height: 40px !important; }
+
+/* =====================================================================================
+   Signature, the ink: his signature is the hero. Waiting, it is a ghost on the line;
+   his yes draws it in vermilion (the stop window is the ink still drawing); sent, it glows.
+   ===================================================================================== */
+.dv-sm-mark { align-items: center !important; padding-bottom: 0 !important; }
+.dv-sm-sign { position: relative; width: 100%; }
+.dv-sm-sign .dv-signmark { width: 100% !important; height: 112px !important; }
+.dv-sm-sign .dv-signmark .s-ink { stroke-width: 2.6; }
+.dv-sm-sign .dv-signmark .s-tick { stroke-width: 3.4; }
+.dv-sm-base { display: block; margin-top: 10px; height: 1px; background: rgba(242,238,230,0.18); }
+/* waiting: a ghost of the signature, the tick not yet made */
+.dv-sm.is-approve .dv-signmark .s-ink { stroke: rgba(242,238,230,0.22); stroke-dasharray: 1.2 1.6; }
+.dv-sm.is-approve .dv-signmark .s-tick { stroke: rgba(255,92,57,0.0); }
+/* sending: the ink is being drawn */
+.dv-sm.is-vSend .dv-signmark .s-ink { stroke: #ff5c39; stroke-dasharray: 72 100; filter: drop-shadow(0 0 10px rgba(255,92,57,0.55)); }
+.dv-sm.is-vSend .dv-signmark .s-tick { stroke: transparent; }
+.dv-sm.is-vSend .dv-sm-bar { display: none; }
+/* sent: signed in full */
+.dv-sm.is-vDone .dv-signmark .s-ink { stroke: #ff5c39; filter: drop-shadow(0 0 12px rgba(255,92,57,0.5)); }
+.dv-sm.is-vDone .dv-signmark .s-tick { stroke: #f2eee6; }
+.dv-sm.is-vDone .dv-sm-base, .dv-sm.is-vSend .dv-sm-base { background: rgba(255,92,57,0.35); }
+.dv-sm-mark .r5-thread, .dv-sm-mark .r5-thread svg { height: 96px !important; opacity: 1; }
+.dv-sm.is-vSend .dv-signmark .s-ink { stroke-dasharray: 86 100; }
+.dv-sm.is-approve .dv-signmark .s-ink { stroke: rgba(242,238,230,0.3); stroke-dasharray: 0.5 1.1; stroke-width: 2.2; }
