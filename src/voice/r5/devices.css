@@ -705,3 +705,51 @@
 .dv-wv-say { font-size: 17px !important; font-weight: 600; }
 .vcr-acc-day .dv-wscreen.is-approve, .vcr-acc-day .dv-wscreen.is-wasThatYou,
 .vcr-acc-emb .dv-wscreen.is-approve, .vcr-acc-emb .dv-wscreen.is-wasThatYou { background: #000 !important; }
+
+/* =====================================================================================
+   Three structures, not three colours.
+   ===================================================================================== */
+
+/* ---------- Signature · the folio: thread as letterhead, words at the foot, left ---------- */
+.dv-va.is-sig { justify-content: flex-end !important; padding: 72px 28px 60px !important; }
+.dv-va.is-sig .dv-va-presence { order: -2; position: absolute; left: 0; right: 0; top: 70px; height: 70px !important; margin: 0 !important; padding: 0 28px; display: flex !important; justify-content: flex-start; align-items: center; border-bottom: 1px solid rgba(242,238,230,0.12); }
+.dv-va.is-sig .dv-va-presence .r5-thread { width: 100% !important; height: 50px !important; }
+.dv-va.is-sig .dv-va-presence .r5-thread svg { height: 50px !important; }
+.dv-va.is-sig .dv-va-presence .dv-signmark { width: 170px !important; height: 50px !important; }
+.dv-va.is-sig .dv-va-who { margin-top: auto !important; }
+.dv-screen .dv-va.is-sig .dv-va-say, .dv-screen .dv-va.is-sig .dv-va-heard { font-size: 46px !important; line-height: 1.02 !important; letter-spacing: -0.035em !important; }
+.dv-va.is-sig .dv-va-count { order: -1; position: absolute; right: 28px; top: 160px; margin: 0 !important; align-items: flex-end !important; }
+.dv-va.is-sig .dv-va-count b { font-size: 160px !important; line-height: 0.85; }
+.dv-va.is-sig .dv-va-prompt { margin-top: 28px !important; padding-top: 18px; border-top: 1px solid rgba(242,238,230,0.12); align-self: stretch !important; }
+
+/* ---------- Daylight · the glowing panel: words in white on morning light ---------- */
+.dv-va.is-day { padding: 66px 14px 40px !important; justify-content: flex-start; }
+.dv-va.is-day::after { content: ""; position: absolute; z-index: 0; left: 12px; right: 12px; top: 62px; bottom: 120px; border-radius: 44px;
+  background: radial-gradient(70% 45% at 50% 82%, rgba(255,255,255,0.55), rgba(255,255,255,0) 70%),
+              radial-gradient(90% 60% at 20% 15%, #7fc4ee 0%, rgba(127,196,238,0) 70%),
+              radial-gradient(90% 70% at 85% 40%, #f3a9c4 0%, rgba(243,169,196,0) 70%),
+              radial-gradient(90% 70% at 50% 100%, #f6c08a 0%, rgba(246,192,138,0) 70%), #b9c9ee; }
+.dv-va.is-day > * { position: relative; z-index: 1; }
+.dv-va.is-day .dv-va-who { margin-top: 44px !important; color: rgba(255,255,255,0.85) !important; }
+.dv-va.is-day .dv-va-say, .dv-va.is-day .dv-va-heard, .dv-va.is-day .dv-va-count b, .dv-va.is-day .dv-va-facts { color: #fff !important; text-shadow: 0 1px 12px rgba(40,60,120,0.18); }
+.dv-va.is-day .dv-va-letter, .dv-va.is-day .dv-va-meta, .dv-va.is-day .dv-va-heard span, .dv-va.is-day .dv-va-count span { color: rgba(255,255,255,0.82) !important; }
+.dv-va.is-day .dv-va-letter, .dv-va.is-day .dv-va-meta, .dv-va.is-day .dv-va-say, .dv-va.is-day .dv-va-heard { padding: 0 22px; }
+.dv-va.is-day .dv-va-facts i { background: #fff !important; color: #c0266d !important; }
+.dv-va.is-day .dv-va-presence { margin-top: auto !important; margin-bottom: 150px !important; }
+.dv-va.is-day .dv-va-presence svg.vf-tide { width: 280px !important; height: 120px !important; filter: saturate(1.2) brightness(1.05); }
+.dv-va.is-day .dv-va-prompt { position: absolute; left: 0; right: 0; bottom: 58px; margin: 0 !important; color: #14161b; }
+.dv-va.is-day .dv-va-alt { position: absolute; left: 0; right: 0; bottom: 34px; margin: 0 !important; color: rgba(60,60,67,0.6) !important; }
+
+/* ---------- Ember · the hearth: a large ember at the centre, words above ---------- */
+.dv-va.is-emb { justify-content: flex-start; padding-top: 92px !important; background: radial-gradient(60% 34% at 50% 56%, rgba(255,140,60,0.22), rgba(12,8,6,0) 70%), #0c0806 !important; }
+.dv-screen .dv-va.is-emb .dv-va-say, .dv-screen .dv-va.is-emb .dv-va-heard { font-size: 26px !important; font-weight: 500 !important; line-height: 1.25 !important; letter-spacing: -0.01em !important; }
+.dv-va.is-emb .dv-va-letter { font-size: 17px !important; }
+.dv-va.is-emb .dv-va-presence { position: absolute; left: 0; right: 0; top: 52%; transform: translateY(-50%); height: 240px !important; margin: 0 !important; }
+.dv-va.is-emb .dv-va-presence svg { width: 220px !important; height: 220px !important; }
+.dv-va.is-emb .dv-va-count { position: absolute; left: 0; right: 0; top: 52%; transform: translateY(-50%); margin: 0 !important; z-index: 2; }
+.dv-va.is-emb .dv-va-count b { font-size: 72px !important; text-shadow: 0 0 30px rgba(12,8,6,0.9); }
+.dv-va.is-emb .dv-va-count span { display: none; }
+.dv-va.is-emb .dv-va-facts { position: absolute; left: 0; right: 0; bottom: 120px; margin: 0 auto !important; width: max-content; }
+.dv-va.is-emb.is-done .dv-va-presence { top: 40%; }
+.dv-va.is-emb .dv-va-prompt { margin-top: auto !important; }
+.dv-screen .dv-va.is-emb .dv-va-say, .dv-screen .dv-va.is-emb .dv-va-heard { font-size: 30px !important; }
