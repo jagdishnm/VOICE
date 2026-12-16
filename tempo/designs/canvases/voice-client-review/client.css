@@ -137,7 +137,7 @@
 .vcr-thread-draw { display: flex; align-items: center; height: 96px; margin-bottom: 8px; }
 .vcr-thread-cell b { font-size: 26px; font-weight: 600; }
 .vcr-thread-cell span { font-size: 18px; line-height: 1.45; color: var(--muted); }
-.vcr-thread-cell em { font-style: normal; font-size: 15px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text); }
+.vcr-thread-cell em { font-style: normal; font-size: 16px; font-weight: 700; color: var(--text); }
 .vcr-thread-cell.is-sign em { color: var(--signal); }
 .vcr-sub { margin: 56px 0 24px; font-size: 24px; font-weight: 600; }
 .vcr-seq { gap: 0; }
@@ -146,7 +146,9 @@
 .vcr-rec5 b { font-size: 22px; font-weight: 600; }
 .vcr-rec5 p { margin: 0; font-size: 18px; line-height: 1.45; color: var(--text, #f2eee6); }
 .vcr-rec5 small { font-size: 15px; color: #a39e94; }
-.vcr-rec5 em { font-style: normal; font-size: 15px; font-weight: 600; color: #ff5c39; }
+.vcr-rec5 em { font-style: normal; font-size: 15px; font-weight: 600; color: var(--text, #f2eee6); }
+.vcr-rec5 section { padding-top: 0; overflow: hidden; }
+.vcr-rec-mini { margin: 0 -26px 10px; height: 232px; overflow: hidden; border-bottom: 1px solid rgba(242, 238, 230, 0.08); }
 .vcr-script { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 40px; }
 .vcr-script section { display: flex; flex-direction: column; gap: 10px; padding: 24px; border-radius: 20px; background: #161614; }
 .vcr-script b { font-size: 20px; font-weight: 600; }

@@ -82,7 +82,7 @@ export function ContourHalo({ size = 260, rings = 14, calm, phase }: { size?: nu
 }
 
 /** Daylight · Tide. listen: three tints swell. think: they braid across each other. done: they settle into one calm band. */
-export function Tide({ width = 900, height = 200, calm, phase, colors = ["#7a6cf0", "#f0a24a", "#e2668c"] }: { width?: number; height?: number; calm?: boolean; phase?: Phase; colors?: string[] }) {
+export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d6", "#f0a24a", "#e2668c"] }: { width?: number; height?: number; calm?: boolean; phase?: Phase; colors?: string[] }) {
   const ph: Phase = phase ?? (calm ? "rest" : "listen");
   const mid = height / 2;
   const layer = (i: number) => {

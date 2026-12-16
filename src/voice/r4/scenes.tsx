@@ -10,9 +10,10 @@ import { Phone, Watch } from "../Devices";
 export type R4Screen =
   | "rest" | "listening" | "working" | "readback" | "yourTurn" | "changing" | "changed" | "notAYes"
   | "notSure" | "sending" | "delivered" | "failed" | "morning" | "crossCheck" | "payment" | "away"
-  | "clarify" | "paused" | "partial" | "calendar" | "message" | "permissions";
+  | "clarify" | "paused" | "partial" | "calendar" | "message" | "permissions"
+  | "network" | "expired" | "duplicate" | "timeout";
 
-export const R4_ORDER: R4Screen[] = ["rest", "listening", "working", "readback", "yourTurn", "changing", "changed", "notAYes", "notSure", "sending", "delivered", "failed", "morning", "crossCheck", "payment", "away", "clarify", "paused", "partial", "calendar", "message", "permissions"];
+export const R4_ORDER: R4Screen[] = ["rest", "listening", "working", "readback", "yourTurn", "changing", "changed", "notAYes", "notSure", "sending", "delivered", "failed", "morning", "crossCheck", "payment", "away", "clarify", "paused", "partial", "calendar", "message", "permissions", "network", "expired", "duplicate", "timeout"];
 
 export type Tone = "idle" | "listen" | "work" | "turn" | "done" | "fail";
 export type StepState = "done" | "now" | "next" | "unknown" | "fail";
@@ -75,7 +76,7 @@ export const SCENES: Record<R4Screen, Scene> = {
   readback: { status: "Reading to you", tone: "work", right: STOP, say: "Tuesday works. Let’s meet at 10 in my office.", more: "Reading line 2 of 4. Say “stop” to change anything.", obj: { kind: "letter", mode: "reading" }, hint: "Say “stop” to change anything.", rail: 1 },
   yourTurn: {
     status: "Your turn", tone: "turn", right: NOW, say: "Your reply to Sam is ready.", more: "Nothing is sent until you say yes.", obj: { kind: "letter", mode: "plain" },
-    cmds: [{ word: "Send it", spoken: true, primary: true }, { word: "Change" }, { word: "Cancel" }], hint: "Brent approves. Anyone can pause.", rail: 2,
+    cmds: [{ word: "Send it", spoken: true, primary: true }, { word: "Change" }, { word: "Cancel" }], hint: "Only your voice can say yes. Anyone can say “stop”.", rail: 2,
   },
   changing: {
     status: "Changing only the time", tone: "work", right: STOP, say: "Changing the time. Everything else stays as it is.", more: "You said “change the meeting time to 11”.",
@@ -104,7 +105,7 @@ export const SCENES: Record<R4Screen, Scene> = {
     cmds: [{ word: "Cancel", primary: true }], hint: "A voice I recognise isn’t proof. Nothing happens until you confirm.", rail: 2,
   },
   sending: {
-    status: "Sending · you can still stop it", tone: "work", right: STOP, say: "Sending to Sam.", more: "Your mail service holds it for 30 seconds before it leaves. Say “stop” any time until then. Once it leaves, it can’t be unsent.",
+    status: "Sending · you can still stop it", tone: "work", right: STOP, say: "Sending to Sam.", more: "I heard “send it” in your voice. Your mail service holds it for 30 seconds; anyone in the room can say “stop” until then. After that it can’t be unsent.",
     obj: { kind: "journey", count: 30, steps: [
       { label: "Approved", sub: "By Brent, 9:41", state: "done" },
       { label: "Held", sub: "Stoppable · mail service’s undo window", state: "now" },
@@ -140,13 +141,45 @@ export const SCENES: Record<R4Screen, Scene> = {
       { label: "Filed", sub: "Folder is read-only", state: "fail" },
     ] }, cmds: [{ word: "File it in Inbox archive", spoken: true, primary: true }, { word: "Leave it" }], hint: "Or say it your own way.", rail: 4, railFail: true,
   },
+  network: {
+    status: "Not sent · connection lost", tone: "fail", right: NOW, say: "Nothing left your outbox.", more: "I lost the connection before your mail service took it. Sam has nothing. Version 2 is kept, and your yes still covers it.",
+    obj: { kind: "journey", steps: [
+      { label: "Approved", sub: "By you, 9:41", state: "done" },
+      { label: "Sent", sub: "Connection lost before sending", state: "fail" },
+      { label: "Delivered", sub: "Nothing to deliver", state: "next" },
+    ] }, cmds: [{ word: "Try again", spoken: true, primary: true }, { word: "Wait until it’s back" }], hint: "“Wait” sends it the moment the connection returns.", rail: 3, railFail: true,
+  },
+  expired: {
+    status: "Not sent · Documents access expired", tone: "fail", right: NOW, say: "I couldn’t attach the letter.", more: "My access to your Documents ended yesterday, so I can’t reach the signed letter. Nothing was sent. Renew it on your iPhone and I’ll carry on from here.",
+    obj: { kind: "journey", steps: [
+      { label: "Written", sub: "Reply to Sam, version 2", state: "done" },
+      { label: "Attached", sub: "Documents access expired Dec 14", state: "fail" },
+      { label: "Sent", sub: "Waiting on you", state: "next" },
+    ] }, cmds: [{ word: "Renew on my iPhone", spoken: true, primary: true }, { word: "Send without it" }], hint: "Sending without the letter is a new version, so it needs a new yes.", rail: 1, railFail: true,
+  },
+  duplicate: {
+    status: "Held · already sent", tone: "idle", right: NOW, say: "You already sent this to Sam.", more: "The same reply went at 9:41 and was delivered. I’m holding the second send so Sam doesn’t get it twice.",
+    obj: { kind: "journey", steps: [
+      { label: "First send", sub: "Delivered 9:41", state: "done" },
+      { label: "Second send", sub: "Held by me, not sent", state: "now" },
+    ] }, cmds: [{ word: "Don’t send it again", spoken: true, primary: true }, { word: "Send it again" }], hint: "Sending it again needs your yes.", rail: 4,
+  },
+  timeout: {
+    status: "Sent · delivery not confirmed", tone: "work", right: NOW, say: "It’s sent. Delivery isn’t confirmed yet.", more: "Sam’s mail service hasn’t answered for two minutes. That usually clears on its own. I won’t call it delivered until it says so.",
+    obj: { kind: "journey", steps: [
+      { label: "Approved", sub: "By you, 9:41", state: "done" },
+      { label: "Sent", sub: "Your mail service confirmed", state: "done" },
+      { label: "Delivered", sub: "No answer yet · still checking", state: "unknown" },
+      { label: "Filed", sub: "After delivery", state: "next" },
+    ] }, cmds: [{ word: "Tell me when you know", spoken: true, primary: true }, { word: "Send a link instead" }], hint: "Nothing is sent twice unless you say so.", rail: 3,
+  },
   calendar: {
     status: "Your turn, calendar", tone: "turn", right: NOW, say: "Move Dr. Patel to Thursday at 3:30?", more: "You asked for Thursday afternoon. You’re free from 2 to 5, and the clinic has 3:30 open. I’ll update your calendar and email the clinic.",
-    obj: { kind: "none" }, cmds: [{ word: "Move it", spoken: true, primary: true }, { word: "Another time" }, { word: "Cancel" }], hint: "Brent approves. Anyone can pause.", rail: 2,
+    obj: { kind: "none" }, cmds: [{ word: "Move it", spoken: true, primary: true }, { word: "Another time" }, { word: "Cancel" }], hint: "Only your voice can say yes. Anyone can say “stop”.", rail: 2,
   },
   message: {
     status: "Your turn, Messages", tone: "turn", right: NOW, say: "Your text to Priya is ready.", more: "A text, not an email. Messages can tell you when Priya reads it, if she shares read receipts.",
-    obj: { kind: "none" }, cmds: [{ word: "Send it", spoken: true, primary: true }, { word: "Change" }, { word: "Cancel" }], hint: "Brent approves. Anyone can pause.", rail: 2,
+    obj: { kind: "none" }, cmds: [{ word: "Send it", spoken: true, primary: true }, { word: "Change" }, { word: "Cancel" }], hint: "Only your voice can say yes. Anyone can say “stop”.", rail: 2,
   },
   permissions: {
     status: "What VOICE can reach", tone: "idle", right: NOW, say: "What I can see, and what needs your yes.", more: "Five accounts, connected during setup on your iPhone. You can change any of them by voice, and changes apply at once.",

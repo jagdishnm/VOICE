@@ -60,9 +60,13 @@ const LINE: Record<R4Screen, LineSpec> = {
   clarify: { kind: "thread", state: "listen", label: "One word unclear" },
   paused: { kind: "sign", style: "draft", label: "Paused. Not signed" },
   partial: { kind: "stations", steps: [] },
-  calendar: { kind: "sign", style: "turn", label: "Waiting for your yes. Your yes moves it." },
-  message: { kind: "sign", style: "turn", label: "Waiting for your yes. Your yes sends it." },
+  calendar: { kind: "sign", style: "turn", label: "Your yes moves it." },
+  message: { kind: "sign", style: "turn", label: "Your yes sends it." },
   permissions: { kind: "thread", state: "rest", label: "Every action still needs your yes" },
+  network: { kind: "stations", steps: [] },
+  expired: { kind: "stations", steps: [] },
+  duplicate: { kind: "stations", steps: [] },
+  timeout: { kind: "stations", steps: [] },
 };
 
 /* ---------- The Living Thread: one fine line that is VOICE's understanding of Brent ---------- */
@@ -618,7 +622,7 @@ const OVERRIDE: Partial<Record<R4Screen, Partial<Scene>>> = {
 };
 
 /* ---------- The look ---------- */
-const STAGE: R4Screen[] = ["rest", "listening", "clarify", "working", "changing", "sending", "delivered", "failed", "partial"];
+const STAGE: R4Screen[] = ["rest", "listening", "clarify", "working", "changing", "sending", "delivered", "failed", "partial", "network", "expired", "duplicate", "timeout"];
 
 export function StatusMark({ done }: { done?: boolean }) {
   return (
@@ -635,7 +639,7 @@ export function StatusMark({ done }: { done?: boolean }) {
 export type Look = "signature" | "console";
 
 /** The Quiet Room: three intensities. Nothing needs Brent: nearly invisible. VOICE needs him: gentle focus. A decision: full contrast. */
-const QUIET: Partial<Record<R4Screen, "quiet" | "attend" | "decide">> = { rest: "quiet", permissions: "attend", delivered: "attend" };
+const QUIET: Partial<Record<R4Screen, "quiet" | "attend" | "decide">> = { rest: "quiet", permissions: "attend", delivered: "attend", duplicate: "decide", timeout: "attend" };
 
 function SceneBody({ screen, s, look }: { screen: R4Screen; s: Scene; look: Look }) {
   if (screen === "payment") return <R5Keys />;

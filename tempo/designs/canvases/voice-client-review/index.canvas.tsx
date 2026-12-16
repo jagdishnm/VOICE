@@ -34,6 +34,16 @@ import {
   Presence,
   Recovery,
   VoiceTests,
+  D1Partial,
+  D2Network,
+  D3Expired,
+  D4Duplicate,
+  D5Timeout,
+  E1Partial,
+  E2Network,
+  E3Expired,
+  E4Duplicate,
+  E5Timeout,
 } from "./Boards";
 
 // VOICE · client review. Two complete directions (Signature, recommended; Console), the same six core
@@ -81,6 +91,18 @@ export default function VoiceClientReviewCanvas() {
       <Storyboard id="Presence" name="10 — States of presence" component={Presence} layout={{ x: 0, y: 10700 }} />
       <Storyboard id="Recovery" name="11 — When things go wrong" component={Recovery} layout={{ x: 2400, y: 10700 }} />
       <Storyboard id="VoiceTests" name="12 — Voice-only test script and accessibility sheet" component={VoiceTests} layout={{ x: 4800, y: 10700 }} />
+
+      <Storyboard id="D1Partial" name="13 — Signature · Failure · Sent, not filed" component={D1Partial} layout={{ x: 0, y: 12500 }} />
+      <Storyboard id="D2Network" name="13 — Signature · Failure · Connection lost" component={D2Network} layout={{ x: 1600, y: 12500 }} />
+      <Storyboard id="D3Expired" name="13 — Signature · Failure · Access expired" component={D3Expired} layout={{ x: 3200, y: 12500 }} />
+      <Storyboard id="D4Duplicate" name="13 — Signature · Failure · Duplicate request held" component={D4Duplicate} layout={{ x: 4800, y: 12500 }} />
+      <Storyboard id="D5Timeout" name="13 — Signature · Failure · Delivery not confirmed" component={D5Timeout} layout={{ x: 6400, y: 12500 }} />
+
+      <Storyboard id="E1Partial" name="14 — Console · Failure · Sent, not filed" component={E1Partial} layout={{ x: 0, y: 14000 }} />
+      <Storyboard id="E2Network" name="14 — Console · Failure · Connection lost" component={E2Network} layout={{ x: 1600, y: 14000 }} />
+      <Storyboard id="E3Expired" name="14 — Console · Failure · Access expired" component={E3Expired} layout={{ x: 3200, y: 14000 }} />
+      <Storyboard id="E4Duplicate" name="14 — Console · Failure · Duplicate request held" component={E4Duplicate} layout={{ x: 4800, y: 14000 }} />
+      <Storyboard id="E5Timeout" name="14 — Console · Failure · Delivery not confirmed" component={E5Timeout} layout={{ x: 6400, y: 14000 }} />
     </Canvas>
   );
 }

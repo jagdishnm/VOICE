@@ -796,3 +796,22 @@
 /* Vermilion is only "your yes": Signature's mic dot is bone; Console's is its one live blue. */
 .r5:not(.r5c) .r5-mic { background: var(--text); box-shadow: 0 0 0 4px color-mix(in srgb, var(--text) 16%, transparent); }
 .r5c .r5-mic { background: var(--signal); box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 18%, transparent); }
+/* Vermilion is only "your yes": outside a decision, Signature's main command is bone on night. */
+.r5:not(.r5c):not(.tone-turn) .r4-cmd.is-spoken.is-primary { background: var(--text); color: var(--ground); }
+/* Console's statement: the sentence VOICE says is the headline, not a label beside the sheet. */
+.r5c .r5-split .r5-say, .r5c .r5-paper .r5-say { font-size: 54px; line-height: 1.06; letter-spacing: -0.028em; }
+.r5c.is-crossCheck .r5-split .r5-say { font-size: 40px; }
+
+/* The signature moment: when a job finishes, the outcome plays in the order it happened.
+   Each station ticks only after the one before it, and the line draws through to it. */
+@keyframes r5-tick { from { opacity: 0; transform: scale(0.4); } 60% { opacity: 1; transform: scale(1.12); } to { transform: none; } }
+@keyframes r5-run { from { transform: scaleX(0); } to { transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .r5-stations li i { animation: r5-tick 520ms var(--ease) both; }
+  .r5-stations li::after { transform-origin: 0 50%; animation: r5-run 420ms var(--ease) both; }
+  .r5-stations li:nth-child(1) i { animation-delay: 300ms; } .r5-stations li:nth-child(1)::after { animation-delay: 420ms; }
+  .r5-stations li:nth-child(2) i { animation-delay: 620ms; } .r5-stations li:nth-child(2)::after { animation-delay: 740ms; }
+  .r5-stations li:nth-child(3) i { animation-delay: 940ms; } .r5-stations li:nth-child(3)::after { animation-delay: 1060ms; }
+  .r5-stations li:nth-child(4) i { animation-delay: 1260ms; } .r5-stations li:nth-child(4)::after { animation-delay: 1380ms; }
+  .r5-stations li:nth-child(5) i { animation-delay: 1580ms; }
+}

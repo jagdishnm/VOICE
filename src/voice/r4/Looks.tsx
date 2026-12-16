@@ -65,7 +65,7 @@ export function Ember({ screen }: { screen: R4Screen }) {
 
 /* ---------------------------------------------------------------------------------------------
    B · Console. Brent’s day as a queue VOICE works through, the current task as a rail of stops,
-   and a voice bar that always carries what VOICE is saying. Navy, one violet for “now”.
+   and a voice bar that always carries what VOICE is saying. Graphite, one mint for “now”.
    Signature: the queue is spoken (“next”, “go to Maria”) and shares its status shapes with the rail.
 ---------------------------------------------------------------------------------------------- */
 const QUEUE = [
@@ -136,7 +136,7 @@ export function Console({ screen }: { screen: R4Screen }) {
             <DotField cols={9} rows={7} width={60} height={42} phase={phaseOf(screen)} />
           </span>
           <div className="r4b-caption">
-            <b>{s.who ?? "VOICE"}</b>
+            <b>VOICE</b>
             <span>{s.obj.kind === "heard" ? s.more : s.hint ?? s.status}</span>
           </div>
           <Commands cmds={s.cmds} hint={s.hint} />
@@ -148,7 +148,7 @@ export function Console({ screen }: { screen: R4Screen }) {
 
 /* ---------------------------------------------------------------------------------------------
    C · Daylight. Morning light, paper and an iridescent presence.
-   Signature: the orb’s colour is the status (violet listening, amber working, rose your turn,
+   Signature: the orb’s colour is the status (sky blue listening, amber working, rose your turn,
    green done, red failed), and versions are real paper: Version 1 is fanned out behind Version 2.
 ---------------------------------------------------------------------------------------------- */
 const DAY_CENTER: R4Screen[] = ["rest", "listening", "working", "changing"];
@@ -188,7 +188,7 @@ export function Daylight({ screen }: { screen: R4Screen }) {
       <footer className="r4c-dock">
         <Tide width={96} height={44} phase={phaseOf(screen)} />
         <div className="r4c-caption">
-          <b>{letter ? `${s.who ?? "VOICE"} · ${s.say}` : (s.who ?? "VOICE")}</b>
+          <b>{letter ? `VOICE · ${s.say}` : "VOICE"}</b>
           <span>{centered || letter ? (s.more ?? s.say) : s.hint ?? s.status}</span>
         </div>
         <Commands cmds={s.cmds} />

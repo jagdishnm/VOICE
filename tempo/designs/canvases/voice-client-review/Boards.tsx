@@ -413,6 +413,18 @@ export function C4Calendar(p: P) { return <Screen {...p} screen="calendar" look=
 export function C5Message(p: P) { return <Screen {...p} screen="message" look="signature" />; }
 export function C6Access(p: P) { return <Screen {...p} screen="permissions" look="signature" />; }
 
+/* ---------- 13 / 14 Failure states as full screens, in each direction ---------- */
+export function D1Partial(p: P) { return <Screen {...p} screen="partial" look="signature" />; }
+export function D2Network(p: P) { return <Screen {...p} screen="network" look="signature" />; }
+export function D3Expired(p: P) { return <Screen {...p} screen="expired" look="signature" />; }
+export function D4Duplicate(p: P) { return <Screen {...p} screen="duplicate" look="signature" />; }
+export function D5Timeout(p: P) { return <Screen {...p} screen="timeout" look="signature" />; }
+export function E1Partial(p: P) { return <Screen {...p} screen="partial" look="console" />; }
+export function E2Network(p: P) { return <Screen {...p} screen="network" look="console" />; }
+export function E3Expired(p: P) { return <Screen {...p} screen="expired" look="console" />; }
+export function E4Duplicate(p: P) { return <Screen {...p} screen="duplicate" look="console" />; }
+export function E5Timeout(p: P) { return <Screen {...p} screen="timeout" look="console" />; }
+
 /* ---------- 08 Recommendation ---------- */
 const BORROW = [
   ["Keep from Signature", "One decision at a time, the paper approval, the signature line, outcome stations, the calm resting room."],
@@ -613,6 +625,7 @@ export function Presence(p: P) {
 }
 
 /* ---------- Recovery catalogue ---------- */
+const RECOVER_SCREEN: R4Screen[] = ["partial", "network", "expired", "duplicate", "timeout"];
 const RECOVER: [string, string, string, string][] = [
   ["Partly done", "“Sam got it. Filing didn’t work: the folder is read-only. I’ll try once more at 9:46.”", "Sent ✓ · Delivered ✓ · Filed ✕, retry scheduled", "“File it in Inbox archive” · “Leave it”"],
   ["Network failure", "“I lost the connection before sending. Nothing left your outbox.”", "Approved ✓ · Sent ✕ · version 2 kept", "“Try again” · “Wait until it’s back”"],
@@ -622,10 +635,15 @@ const RECOVER: [string, string, string, string][] = [
 ];
 export function Recovery(p: P) {
   return (
-    <Board {...p} wide="is-xwide" n="11 — When things go wrong" title="Never a completed state for a job that’s only partly done." lede="Each failure says what happened, what didn’t, and one spoken way forward. The outcome stations only show a tick where a service confirmed it.">
+    <Board {...p} wide="is-xwide" n="11 — When things go wrong" title="Never a completed state for a job that’s only partly done." lede="Each failure says what happened, what didn’t, and one spoken way forward. The outcome stations only show a tick where a service confirmed it. Every one is a full ceiling screen in both directions (rows 13 and 14).">
       <div className="vcr-rec5">
-        {RECOVER.map(([t, say, st, next]) => (
+        {RECOVER.map(([t, say, st, next], i) => (
           <section key={t}>
+            <div className="vcr-rec-mini" aria-hidden="true">
+              <div style={{ zoom: 0.258 }}>
+                <Signature screen={RECOVER_SCREEN[i]} look="signature" />
+              </div>
+            </div>
             <b>{t}</b>
             <p>{say}</p>
             <small>{st}</small>
