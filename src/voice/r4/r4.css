@@ -473,3 +473,8 @@
 
 /* Ember: with nothing to say, VOICE still says what happens next */
 .r4a-next { margin: 18px 0 0; font-size: 22px; color: var(--accent); font-weight: 500; }
+
+/* Letter metadata: a quiet line, not buttons */
+.r4-letter footer.r4-chips { gap: 32px; padding-top: 22px; }
+.r4-letter footer.r4-chips > span.r4-chip { height: auto; padding: 0; background: none; border-radius: 0; font-size: 18px; color: var(--muted); gap: 10px; }
+.r4-letter footer.r4-chips .r4-chip-ico { width: 16px; height: 18px; margin: 0; flex: none; color: var(--faint, var(--muted)); }

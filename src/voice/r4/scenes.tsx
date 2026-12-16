@@ -280,8 +280,10 @@ export function Letter({ mode }: { mode: "plain" | "reading" | "changed" | "draf
       </div>
       <footer className="r4-chips">
         <span className="r4-chip">
-          <i className="r4-chip-pdf" aria-hidden="true">PDF</i>
-          Signed letter to the board · 2 pages
+          <svg className="r4-chip-ico" viewBox="0 0 16 20" aria-hidden="true">
+            <path d="M2.5 1.5h7l4 4v12a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z M9.5 1.5v4h4" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+          </svg>
+          Signed letter to the board, PDF
         </span>
         <span className="r4-chip">
           <svg className="r4-chip-ico" viewBox="0 0 20 16" aria-hidden="true">
