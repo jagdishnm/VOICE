@@ -107,11 +107,10 @@ function tidePetal(t: number, i: number) {
     as Brent speaks, overlap into new colours and taper to a point at each end, over a soft halo.
     listen: strands swell. think: they braid low and close. done: they join into one calm band. */
 const TIDE_STRANDS = [
-  { f: 3.2, p: 0.2, a: 1 },
-  { f: 4.4, p: 1.6, a: 0.78 },
-  { f: 2.6, p: 2.7, a: 0.88 },
-  { f: 5.1, p: 4.1, a: 0.6 },
-  { f: 3.8, p: 5.3, a: 0.7 },
+  { f: 2.8, p: 0.3, a: 1 },
+  { f: 3.6, p: 1.9, a: 0.8 },
+  { f: 2.3, p: 3.4, a: 0.9 },
+  { f: 4.1, p: 5.0, a: 0.66 },
 ];
 export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d6", "#4fc0b8", "#f0a24a", "#e2668c"] }: { width?: number; height?: number; calm?: boolean; phase?: Phase; colors?: string[] }) {
   const ph: Phase = phase ?? (calm ? "rest" : "listen");
@@ -202,7 +201,7 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
           )}
           <g className="f-tints" mask={small ? undefined : `url(#${uid}soften)`}>
             {strands.map((i) => (
-              <path key={i} d={lens(i)} fill={`url(#${uid}c${i % colors.length})`} opacity={0.78} />
+              <path key={i} d={lens(i)} fill={`url(#${uid}c${i % colors.length})`} opacity={0.68} />
             ))}
           </g>
           {small ? null : (
