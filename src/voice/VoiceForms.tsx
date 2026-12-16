@@ -162,6 +162,9 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
           <stop offset="0.5" stopColor="#ffffff" stopOpacity={0.05} />
           <stop offset="1" stopColor="#ffffff" stopOpacity={0} />
         </linearGradient>
+        <filter id={`${uid}soft`} x="-10%" y="-40%" width="120%" height="180%">
+          <feGaussianBlur stdDeviation={height * 0.01} />
+        </filter>
         <filter id={`${uid}blur`} x="-20%" y="-60%" width="140%" height="220%">
           <feGaussianBlur stdDeviation={height * 0.09} />
         </filter>
@@ -181,19 +184,19 @@ export function Tide({ width = 900, height = 200, calm, phase, colors = ["#3f97d
               ))}
             </g>
           )}
-          <g className="f-tints">
+          <g className="f-tints" filter={small ? undefined : `url(#${uid}soft)`}>
             {strands.map((i) => (
-              <path key={i} d={lens(i)} fill={`url(#${uid}c${i % colors.length})`} opacity={0.62} />
+              <path key={i} d={lens(i)} fill={`url(#${uid}c${i % colors.length})`} opacity={0.7} />
             ))}
           </g>
           {small ? null : (
-            <g className="f-glass">
+            <g className="f-glass" opacity={0.45} filter={`url(#${uid}soft)`}>
               {strands.map((i) => (
-                <path key={i} d={lens(i)} fill={`url(#${uid}sheen)`} stroke="#ffffff" strokeOpacity={0.5} strokeWidth={0.8} opacity={0.6} />
+                <path key={i} d={lens(i)} fill={`url(#${uid}sheen)`} />
               ))}
             </g>
           )}
-          <path d={`M${width * 0.04} ${mid} H${width * 0.96}`} stroke="#ffffff" strokeOpacity={0.7} strokeWidth={small ? 0.8 : 1.5} strokeLinecap="round" />
+          <path d={`M${width * 0.04} ${mid} H${width * 0.96}`} stroke="#ffffff" strokeOpacity={0.35} strokeWidth={small ? 0.8 : 1.5} strokeLinecap="round" />
         </>
       )}
     </svg>
