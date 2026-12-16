@@ -191,12 +191,12 @@ export const SCENES: Record<R4Screen, Scene> = {
   },
   morning: {
     status: "Good morning · A light day", tone: "idle", right: MORNING.date, say: "Good morning, Brent. Two decisions for you.", more: "Physio at 9:30, board prep with Sam at 11, Dr. Patel at 2. Three things can wait.", sayShort: "Good morning, Brent.", short: "Two decisions today. Otherwise a light day.",
-    obj: { kind: "decisions" }, cmds: [{ word: "Start with Sam", spoken: true, primary: true }, { word: "Ask about Maria", spoken: true }], hint: "Or say it your own way.", rail: -1,
+    obj: { kind: "decisions" }, cmds: [{ word: "Start with Sam", spoken: true, primary: true }, { word: "Ask about Maria", spoken: true }], hint: "Say a name to begin.", rail: -1,
   },
   crossCheck: {
     status: "Contract read · 2 open questions", tone: "turn", right: "Wed, Dec 16 · 7:52 am MST", say: "Two details need checking before you sign.", more: "You asked what changed in the Northwind contract. Claude and Gemini read it separately; your files and Arizona Corporation Commission settle three points. I can’t give legal advice.",
     short: "Claude and Gemini read the Northwind contract separately. Your files settle three points. I can’t give legal advice.",
-    obj: { kind: "compare" }, cmds: [{ word: "Ask Sam about Schedule 2", spoken: true, primary: true }, { word: "Read me clause 7" }, { word: "Not now" }], hint: "Or say it your own way.", rail: -1,
+    obj: { kind: "compare" }, cmds: [{ word: "Ask Sam about Schedule 2", spoken: true, primary: true }, { word: "Read me clause 7" }, { word: "Not now" }], hint: "Nothing signs without you.", rail: -1,
   },
   payment: {
     status: "Your turn, payment", tone: "turn", right: "Wed, Dec 16 · 9:52 am MST", say: "Pay $2,400 to Kestrel?", more: "Invoice 2291, from your business checking account ending 4410, to the same bank details as the last three payments.",
