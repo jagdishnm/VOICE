@@ -59,11 +59,11 @@ export function ContourHalo({ size = 260, rings = 14, calm, phase }: { size?: nu
   const c = size / 2;
   const small = size < 160;
   const lines = small ? 9 : Math.max(16, Math.round(rings * 1.4));
-  const W0 = c * (ph === "listen" ? 0.44 : ph === "think" ? 0.3 : ph === "done" ? 0.07 : 0.12);
-  const wob = ph === "listen" ? 0.1 : ph === "think" ? 0.06 : 0.015;
+  const W0 = c * (ph === "listen" ? 0.44 : ph === "think" ? 0.3 : ph === "done" ? 0.16 : 0.12);
+  const wob = ph === "listen" ? 0.1 : ph === "think" ? 0.06 : 0;
   const turn = ph === "think" ? 0.9 : 0;
   /* two ribbons, offset in phase, so they cross and interlace like the reference */
-  const RIBBONS = ph === "done" || ph === "rest" ? [{ R: 0.66, ph0: 0, W: 1 }] : [{ R: 0.62, ph0: 0, W: 1 }, { R: 0.58, ph0: 2.1, W: 0.75 }];
+  const RIBBONS = ph === "done" || ph === "rest" ? [{ R: 0.72, ph0: 0, W: 1 }] : [{ R: 0.62, ph0: 0, W: 1 }, { R: 0.58, ph0: 2.1, W: 0.75 }];
   const paths = RIBBONS.flatMap((rb, ri) =>
     Array.from({ length: lines }, (_, i) => {
       const u = i / (lines - 1) - 0.5;
@@ -75,7 +75,7 @@ export function ContourHalo({ size = 260, rings = 14, calm, phase }: { size?: nu
         const base = c * rb.R * (1 + wob * Math.sin(2 * th + 0.6 + turn + rb.ph0) + wob * 0.4 * Math.sin(3 * th - 1.1 + rb.ph0));
         const rr = base + W * u * Math.cos(tw);
         const lift = W * u * Math.sin(tw) * 0.5;
-        d += `${a ? "L" : "M"}${(c + rr * Math.cos(th)).toFixed(2)} ${(c + rr * Math.sin(th) * 0.92 + lift).toFixed(2)}`;
+        d += `${a ? "L" : "M"}${(c + rr * Math.cos(th)).toFixed(2)} ${(c + rr * Math.sin(th) * (ph === "done" ? 1 : 0.92) + lift).toFixed(2)}`;
       }
       const edge = 1 - Math.abs(u) * 1.3;
       return <path key={`${ri}-${i}`} d={d + "Z"} style={{ fill: "none", stroke: `url(#${uid}gold)`, strokeWidth: small ? 0.6 : 0.8, opacity: (ri ? 0.6 : 0.95) * (0.45 + 0.55 * edge) }} />;
@@ -94,12 +94,12 @@ export function ContourHalo({ size = 260, rings = 14, calm, phase }: { size?: nu
           <feGaussianBlur stdDeviation={size * 0.02} />
         </filter>
       </defs>
-      <g filter={`url(#${uid}glow)`} opacity={ph === "rest" ? 0.15 : 0.3}>{paths}</g>
+      <g filter={`url(#${uid}glow)`} opacity={ph === "rest" ? 0.15 : ph === "done" ? 0.2 : 0.3}>{paths}</g>
       <g opacity={ph === "rest" ? 0.55 : 1}>{paths}</g>
       {ph === "done" ? (
         <>
-          <circle cx={c} cy={c} r={c * 0.26} className="f-core" style={{ fill: `url(#${uid}gold)` }} />
-          <path d={`M${c - c * 0.11} ${c + 1} l${c * 0.08} ${c * 0.08} l${c * 0.15} ${-c * 0.17}`} className="f-tick" />
+          <circle cx={c} cy={c} r={c * 0.34} style={{ fill: `url(#${uid}gold)`, filter: `drop-shadow(0 0 ${size * 0.04}px rgba(246,196,83,0.45))` }} />
+          <path d={`M${c - c * 0.14} ${c + c * 0.01} l${c * 0.1} ${c * 0.1} l${c * 0.19} ${-c * 0.21}`} style={{ fill: "none", stroke: "#1a1006", strokeWidth: Math.max(2.2, size * 0.028), strokeLinecap: "round", strokeLinejoin: "round" }} />
         </>
       ) : null}
     </svg>
