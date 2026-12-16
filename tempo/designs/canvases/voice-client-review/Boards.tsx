@@ -723,15 +723,16 @@ const RECOVER: [string, string, string, string][] = [
   ["Duplicate request", "“You asked me to send this to Sam at 9:41 and it was delivered. Send it again?”", "Already delivered · second send held", "“Don’t send it again” · “Send it again”"],
   ["Service timeout", "“Sam’s mail service hasn’t answered for two minutes. It’s sent, but I can’t confirm delivery yet.”", "Sent ✓ · Delivered ? · still checking", "“Tell me when you know” · “Send a link instead”"],
 ];
-export function Recovery(p: P) {
+function RecoveryBoard({ dir, n, ...p }: P & { dir: "sig" | "day" | "emb"; n: string }) {
+  const mini = (k: R4Screen) => (dir === "day" ? <Daylight screen={k} /> : dir === "emb" ? <Ember screen={k} /> : <Signature screen={k} look="signature" />);
   return (
-    <Board {...p} wide="is-xwide" n="06 — Shared · When things go wrong" title="Never a completed state for a job that’s only partly done." lede="Each failure says what happened, what didn’t, and one spoken way forward. The outcome stations only show a tick where a service confirmed it. Each one is a full screen in every direction’s section above.">
+    <Board {...p} wide="is-xwide" n={n} title="Never a completed state for a job that’s only partly done." lede="Each failure says what happened, what didn’t, and one spoken way forward. A tick appears only where a service confirmed it.">
       <div className="vcr-rec5">
         {RECOVER.map(([t, , st, next], i) => (
           <section key={t}>
             <div className="vcr-rec-mini" aria-hidden="true">
               <div style={{ zoom: 0.258 }}>
-                <Signature screen={RECOVER_SCREEN[i]} look="signature" />
+                {mini(RECOVER_SCREEN[i])}
               </div>
             </div>
             <b>{t}</b>
@@ -743,6 +744,10 @@ export function Recovery(p: P) {
     </Board>
   );
 }
+
+export function Recovery(p: P) { return <RecoveryBoard {...p} dir="sig" n="03 — Signature · When things go wrong" />; }
+export function RecoveryDay(p: P) { return <RecoveryBoard {...p} dir="day" n="04 — Daylight · When things go wrong" />; }
+export function RecoveryEmb(p: P) { return <RecoveryBoard {...p} dir="emb" n="05 — Ember · When things go wrong" />; }
 
 /* ---------- Voice-only test script and accessibility sheet ---------- */
 const SCRIPT: [string, string, string][] = [

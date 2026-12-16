@@ -93,11 +93,11 @@ export const SCENES: Record<R4Screen, Scene> = {
   },
   changed: {
     status: "Changed. Your turn again", tone: "turn", right: NOW, say: "I changed only the time, from 10 to 11.", more: "It’s a new version, so I need your yes again.", obj: { kind: "letter", mode: "changed" },
-    cmds: [{ word: "Send it", spoken: true, primary: true }, { word: "Change" }, { word: "Cancel" }], hint: "Or say it your own way.", rail: 2,
+    cmds: [{ word: "Send it", spoken: true, primary: true }, { word: "Change" }, { word: "Cancel" }], hint: "The old yes no longer counts.", rail: 2,
   },
   notAYes: {
     status: "Nothing sent, draft kept", tone: "idle", right: NOW, say: "“Maybe later” isn’t a yes.", more: "So I haven’t sent anything. Version 2 is kept as a draft, exactly as you left it.", obj: { kind: "letter", mode: "draft" },
-    cmds: [{ word: "Send it", spoken: true, primary: true }, { word: "Ask me at noon" }, { word: "Cancel" }], hint: "Or say it your own way.", rail: 2,
+    cmds: [{ word: "Send it", spoken: true, primary: true }, { word: "Ask me at noon" }, { word: "Cancel" }], hint: "The draft is kept as it was.", rail: 2,
   },
   paused: {
     status: "Paused by someone in the room", tone: "idle", right: NOW, say: "Paused. Nothing was sent.", more: "Someone said “stop”. Version 2 is here, unchanged, and still needs your yes. Only you can resume or send it.",
@@ -134,7 +134,7 @@ export const SCENES: Record<R4Screen, Scene> = {
       { label: "Sent", sub: "9:41", state: "done" },
       { label: "Delivered", sub: "Rejected: file too large", state: "fail" },
       { label: "Opened", sub: "Not possible", state: "next" },
-    ] }, cmds: [{ word: "Send a link instead", spoken: true, primary: true }, { word: "Leave it" }], hint: "Or say it your own way.", rail: 4, railFail: true,
+    ] }, cmds: [{ word: "Send a link instead", spoken: true, primary: true }, { word: "Leave it" }], hint: "Nothing was sent.", rail: 4, railFail: true,
   },
   partial: {
     status: "Sent, but not filed", tone: "fail", right: NOW, say: "Sam got it. Filing didn’t work.", more: "Your reply was sent and delivered. I couldn’t save a copy to 01 Executive Office / Correspondence, because that folder is now read-only. Nothing else is affected. I’ll try once more at 9:46 and tell you either way.",
@@ -143,7 +143,7 @@ export const SCENES: Record<R4Screen, Scene> = {
       { label: "Sent", sub: "Your mail service", state: "done" },
       { label: "Delivered", sub: "Sam’s mail service", state: "done" },
       { label: "Filed", sub: "Folder is read-only", state: "fail" },
-    ] }, cmds: [{ word: "File it in Inbox archive", spoken: true, primary: true }, { word: "Leave it" }], hint: "Or say it your own way.", rail: 4, railFail: true,
+    ] }, cmds: [{ word: "File it in Inbox archive", spoken: true, primary: true }, { word: "Leave it" }], hint: "Sam has it. Only the filing failed.", rail: 4, railFail: true,
   },
   network: {
     status: "Not sent · connection lost", tone: "fail", right: NOW, say: "Nothing left your outbox.", more: "I lost the connection before your mail service took it. Sam has nothing. Version 2 is kept, and your yes still covers it.",

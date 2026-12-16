@@ -32,6 +32,9 @@ import {
   Recommendation,
   VoicePair,
   VoiceTests,
+  Recovery,
+  RecoveryDay,
+  RecoveryEmb,
 } from "./Boards";
 
 // VOICE · client review. The three directions, each with exactly the six moments the brief asks for:
@@ -59,6 +62,7 @@ export default function VoiceClientReviewCanvas() {
       <Storyboard id="A4Progress" name="03 — Signature · 4 · Progress and confirmation" component={A4Progress} layout={{ x: 4800, y: 4300 }} />
       <Storyboard id="A5CrossCheck" name="03 — Signature · 5 · Two-AI cross-check" component={A5CrossCheck} layout={{ x: 6400, y: 4300 }} />
       <Storyboard id="A6Devices" name="03 — Signature · 6 · Approval on iPhone and Apple Watch" component={A6Devices} layout={{ x: 8000, y: 4300 }} />
+      <Storyboard id="Recovery" name="03 — Signature · When things go wrong" component={Recovery} layout={{ x: 9720, y: 4300 }} />
 
       <Storyboard id="DayIntro" name="04 — Daylight · The idea" component={DayIntro} layout={{ x: 0, y: 5840 }} />
 
@@ -68,6 +72,7 @@ export default function VoiceClientReviewCanvas() {
       <Storyboard id="B4Progress" name="04 — Daylight · 4 · Progress and confirmation" component={B4Progress} layout={{ x: 4800, y: 7040 }} />
       <Storyboard id="B5CrossCheck" name="04 — Daylight · 5 · Two-AI cross-check" component={B5CrossCheck} layout={{ x: 6400, y: 7040 }} />
       <Storyboard id="B6Devices" name="04 — Daylight · 6 · Approval on iPhone and Apple Watch" component={B6Devices} layout={{ x: 8000, y: 7040 }} />
+      <Storyboard id="RecoveryDay" name="04 — Daylight · When things go wrong" component={RecoveryDay} layout={{ x: 9720, y: 7040 }} />
 
       <Storyboard id="EmbIntro" name="05 — Ember · The idea" component={EmbIntro} layout={{ x: 0, y: 8580 }} />
 
@@ -77,6 +82,7 @@ export default function VoiceClientReviewCanvas() {
       <Storyboard id="F4Progress" name="05 — Ember · 4 · Progress and confirmation" component={F4Progress} layout={{ x: 4800, y: 9780 }} />
       <Storyboard id="F5CrossCheck" name="05 — Ember · 5 · Two-AI cross-check" component={F5CrossCheck} layout={{ x: 6400, y: 9780 }} />
       <Storyboard id="F6Devices" name="05 — Ember · 6 · Approval on iPhone and Apple Watch" component={F6Devices} layout={{ x: 8000, y: 9780 }} />
+      <Storyboard id="RecoveryEmb" name="05 — Ember · When things go wrong" component={RecoveryEmb} layout={{ x: 9720, y: 9780 }} />
 
       <Storyboard id="Journey" name="06 — Playable Sam flow · simulated prototype (clicks stand in for voice)" component={Journey} layout={{ x: 0, y: 11320 }} />
       <Storyboard id="Recommendation" name="06 — Recommendation" component={Recommendation} layout={{ x: 1600, y: 11320 }} />
