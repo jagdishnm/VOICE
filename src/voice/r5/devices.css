@@ -363,3 +363,34 @@
 .dv-ta-voice.is-dock > svg.vf-tide { width: 240px; height: 44px; }
 .dv-ta-voice.is-dock > svg.vf-halo { width: 48px; height: 48px; }
 .dv-ta-cmds { margin-top: auto; }
+
+/* =====================================================================================
+   Siri-style overlay: an edge rim around the screen and a floating voice panel at the bottom,
+   drawn over the app. Each direction keeps its own rim and panel material.
+   ===================================================================================== */
+.dv-ta { position: relative; padding-bottom: 116px; }
+.dv-ta::before { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; border-radius: 0; }
+.dv-ta-voice.is-dock { position: absolute; z-index: 5; left: 14px; right: 14px; bottom: 34px; margin: 0; flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 64px; padding: 10px 18px 10px 14px; border-radius: 32px; -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); }
+.dv-ta-voice.is-dock .r5-thread { width: 96px; height: 36px; flex: none; }
+.dv-ta-voice.is-dock .r5-thread svg { height: 36px; }
+.dv-ta-voice.is-dock > svg.vf-tide { width: 96px; height: 36px; flex: none; }
+.dv-ta-voice.is-dock > svg.vf-halo { width: 40px; height: 40px; flex: none; }
+.dv-ta-voice.is-dock .dv-ta-cap { font-size: 16px; text-align: left; }
+/* Signature: a thin vermilion rim (no glow), a night-glass panel */
+.dv-ta.is-sig::before { box-shadow: inset 0 0 0 2px rgba(255, 92, 57, 0.85); }
+.dv-ta.is-sig .dv-ta-voice.is-dock { background: rgba(28, 27, 24, 0.82); box-shadow: inset 0 0 0 1px rgba(242, 238, 230, 0.12); }
+/* Daylight: the aurora runs round the edge, as Siri's does; a paper-glass panel */
+.dv-ta.is-day::before { padding: 5px; background: conic-gradient(from 200deg, #3f97d6, #4fc0b8, #f0a24a, #e2668c, #c0266d, #3f97d6); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; filter: blur(3px); opacity: 0.9; }
+.dv-ta.is-day .dv-ta-voice.is-dock { background: rgba(255, 255, 255, 0.78); box-shadow: 0 8px 28px rgba(20, 22, 27, 0.12), inset 0 0 0 1px rgba(20, 22, 27, 0.06); }
+/* Ember: a warm amber glow at the edge; a dark-glass panel */
+.dv-ta.is-emb::before { box-shadow: inset 0 0 0 2px rgba(255, 159, 69, 0.7), inset 0 0 26px rgba(255, 140, 60, 0.35); }
+.dv-ta.is-emb .dv-ta-voice.is-dock { background: rgba(31, 21, 14, 0.82); box-shadow: inset 0 0 0 1px rgba(255, 214, 178, 0.12); }
+
+/* Watch: the same overlay, rim plus a floating pill over the bottom of the face */
+.dv-wscreen { position: relative; overflow: hidden; }
+.dv-wscreen:has(.dv-wsiri)::before { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; pointer-events: none; }
+.vcr-acc-sig .dv-wscreen:has(.dv-wsiri)::before { box-shadow: inset 0 0 0 2px rgba(255, 92, 57, 0.85); }
+.vcr-acc-day .dv-wscreen:has(.dv-wsiri)::before { padding: 4px; background: conic-gradient(from 200deg, #3f97d6, #4fc0b8, #f0a24a, #e2668c, #c0266d, #3f97d6); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; filter: blur(2px); }
+.vcr-acc-emb .dv-wscreen:has(.dv-wsiri)::before { box-shadow: inset 0 0 0 2px rgba(255, 159, 69, 0.7), inset 0 0 18px rgba(255, 140, 60, 0.35); }
+.dv-wsiri { margin-top: 10px; padding: 6px 12px; border-radius: 999px; background: rgba(44, 44, 46, 0.86); align-self: center; }
+.dv-ta::before { border-radius: 58px; }
