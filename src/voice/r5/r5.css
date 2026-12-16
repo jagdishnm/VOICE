@@ -822,3 +822,7 @@
 .r5b-lede { margin-top: 20px !important; }
 .r5b-grid { margin-top: 48px !important; }
 .r5b-cell { padding-top: 32px !important; padding-bottom: 32px !important; }
+
+/* Signature · cross-check, decluttered: a shorter lede set smaller, so the evidence leads */
+.r5.r5s.is-crossCheck .r5-split > section:first-child .r5-say, .r5:not(.r5c).is-crossCheck .r5-split > section:first-child .r5-say { font-size: 54px; line-height: 1.06; }
+.r5:not(.r5c).is-crossCheck .r5-split > section:first-child .r5-more { font-size: 22px; line-height: 1.5; max-width: 380px; }

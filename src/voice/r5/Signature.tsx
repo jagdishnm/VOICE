@@ -763,7 +763,7 @@ export function Signature({ screen, look = "signature", onCommand, count }: Sign
       <main className="r5-split">
         <section>
           <h1 className="r5-say">{s.say}</h1>
-          {s.more ? <p className="r5-more">{s.more}</p> : null}
+          {s.short ?? s.more ? <p className="r5-more">{s.short ?? s.more}</p> : null}
         </section>
         <section className="r5-object">
           <SceneBody screen={screen} s={s} look={look} />
